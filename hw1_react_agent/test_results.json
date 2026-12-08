@@ -1,0 +1,1640 @@
+{
+  "status": "recorded",
+  "updated_at": "2026-12-07T21:13:23.035+00:00",
+  "model": "Qwen3.8-27B-Q6_K",
+  "safety_demo_model": "scripted_local",
+  "cases": [
+    {
+      "test_id": "TC-001",
+      "complexity": "simple",
+      "query": "Які правила дорожнього руху й оплати доріг варто знати водієві власного легкового авто у Чорногорії?",
+      "expected": {
+        "status": "ok",
+        "description": "Пам’ятка ПДР і зборів тільки для Чорногорії.",
+        "tools": [
+          "get_driving_rules"
+        ],
+        "call_range": [
+          1,
+          2
+        ],
+        "rule_countries": [
+          "ME"
+        ],
+        "route": null,
+        "requirements": false,
+        "fuel": null
+      },
+      "status": "passed",
+      "run_id": "d0550277-8633-4487-9531-9a1a8a98f630",
+      "actual": {
+        "status": "ok",
+        "answer": "Зібрано відомості про правила й документи з результатів пошуку. Звірте джерела на дату поїздки.",
+        "confidence": 1.0,
+        "sources": [
+          "https://bestroadtrip.com/driving-in/montenegro",
+          "https://www.roadclarity.com/countries/montenegro"
+        ],
+        "sources_checked_on": "2026-12-07",
+        "route": null,
+        "country_rules": [
+          {
+            "country_code": "ME",
+            "country": "Чорногорія",
+            "items": [
+              {
+                "topic": "Алкоголь",
+                "instruction": "Дозволений рівень алкоголю в крові становить 0,3 проміле (0.3 g/kg).",
+                "source": "https://bestroadtrip.com/driving-in/montenegro",
+                "quote": "Montenegro's road rules from its traffic act: 130 km/h motorways, a 0.3 g/kg alcohol limit, daytime lights, winter tyres, tolls, the Kotor ferry and the IDP."
+              },
+              {
+                "topic": "Освітлення та зимове обладнання",
+                "instruction": "Обов'язково використовуйте денні ходові вогні. Взимку встановлюйте зимові шини.",
+                "source": "https://bestroadtrip.com/driving-in/montenegro",
+                "quote": "Montenegro's road rules from its traffic act: 130 km/h motorways, a 0.3 g/kg alcohol limit, daytime lights, winter tyres, tolls, the Kotor ferry and the IDP."
+              },
+              {
+                "topic": "Оплата доріг",
+                "instruction": "На деяких ділянках доріг діють платні пункти (toll booths).",
+                "source": "https://www.roadclarity.com/countries/montenegro",
+                "quote": "Montenegro road rules for drivers: 50 km/h in towns, 80 km/h on rural roads, 0.3‰ alcohol limit, toll booths, and required equipment — verified 2026-09-13."
+              }
+            ]
+          }
+        ],
+        "trip_requirements": null,
+        "fuel_budget": null,
+        "missing_evidence": [],
+        "web_searches": [
+          {
+            "query": "Montenegro official road rules for passenger cars speed limits daytime lights winter tyres motorway tolls",
+            "searched_on": "2026-12-07",
+            "summary": "",
+            "results": [
+              {
+                "url": "https://vignetteroute.com/en/driving-rules/montenegro",
+                "title": "Montenegro driving rules: speed, alcohol and equipment",
+                "snippet": "Check speed limits, alcohol rules, lights, winter tyres, mandatory equipment and official sources for driving in Montenegro.",
+                "coordinates": null
+              },
+              {
+                "url": "https://www.roadclarity.com/countries/montenegro",
+                "title": "Driving in Montenegro: Speed Limits, Tolls & Road Rules | Road Clarity",
+                "snippet": "Montenegro road rules for drivers: 50 km/h in towns, 80 km/h on rural roads, 0.3‰ alcohol limit, toll booths, and required equipment — verified 2026-09-13.",
+                "coordinates": null
+              },
+              {
+                "url": "https://bestroadtrip.com/driving-in/montenegro",
+                "title": "Driving in Montenegro 2026: Speed Limits, Tolls, IDP Rules",
+                "snippet": "Montenegro's road rules from its traffic act: 130 km/h motorways, a 0.3 g/kg alcohol limit, daytime lights, winter tyres, tolls, the Kotor ferry and the IDP.",
+                "coordinates": null
+              }
+            ],
+            "provider": "searxng",
+            "research_scope": null
+          }
+        ],
+        "date_checks": []
+      },
+      "steps": 2,
+      "tool_calls": [
+        {
+          "name": "get_driving_rules",
+          "args": {
+            "country_codes": [
+              "ME"
+            ]
+          },
+          "id": "rOoZ7B2g2FzXhtXqj5zAAkSWkELv5RdS",
+          "type": "tool_call"
+        }
+      ],
+      "elapsed_ms": 13365,
+      "max_steps_reached": false,
+      "timed_out": false,
+      "loop_detected": false,
+      "failures": []
+    },
+    {
+      "test_id": "TC-002",
+      "complexity": "medium",
+      "query": "Порівняй ПДР і платні дороги для легкового авто в Румунії та Сербії. Окремо оціни пальне на 400 км при витраті 7,5 л/100 км і ціні 2 EUR за літр.",
+      "expected": {
+        "status": "ok",
+        "description": "Пам’ятки для RO та RS і розрахунок 30 л за 60 EUR.",
+        "tools": [
+          "get_driving_rules",
+          "estimate_fuel_budget"
+        ],
+        "call_range": [
+          2,
+          4
+        ],
+        "rule_countries": [
+          "RO",
+          "RS"
+        ],
+        "route": null,
+        "requirements": false,
+        "fuel": {
+          "liters": 30,
+          "cost": 60,
+          "currency": "EUR"
+        }
+      },
+      "status": "passed",
+      "run_id": "e031e412-4db1-485c-98c4-dffe5f2193ba",
+      "actual": {
+        "status": "ok",
+        "answer": "Зібрано відомості про правила й документи з результатів пошуку. Звірте джерела на дату поїздки.",
+        "confidence": 1.0,
+        "sources": [
+          "https://traffic-rules.com/en-ro/book/romania",
+          "https://www.roadclarity.com/countries/serbia"
+        ],
+        "sources_checked_on": "2026-12-07",
+        "route": null,
+        "country_rules": [
+          {
+            "country_code": "RO",
+            "country": "Румунія",
+            "items": [
+              {
+                "topic": "Зимові шини",
+                "instruction": "Зимові шини є обов'язковими при їзді по дорогах, покритих снігом, льодом або чорним льодом. Фіксованої дати заміни немає, вимога залежить від фактичних умов на дорозі.",
+                "source": "https://traffic-rules.com/en-ro/book/romania",
+                "quote": "Winter tyres are mandatory when driving on public roads covered with snow, ice or black ice. There is no fixed nationwide date on which passenger cars must change to winter tyres; the requirement depends on actual road conditions."
+              }
+            ]
+          },
+          {
+            "country_code": "RS",
+            "country": "Сербія",
+            "items": [
+              {
+                "topic": "Ліміти швидкості",
+                "instruction": "Дозволена швидкість становить 50 км/год у містах та 90 км/год на сільських дорогах.",
+                "source": "https://www.roadclarity.com/countries/serbia",
+                "quote": "Serbia road rules for drivers: 50 km/h in towns, 90 km/h on rural roads, 0.3‰ alcohol limit, toll booths, and required equipment — verified 2026-09-13."
+              }
+            ]
+          }
+        ],
+        "trip_requirements": null,
+        "fuel_budget": {
+          "distance_km": 400.0,
+          "liters_per_100_km": 7.5,
+          "price_per_liter": 2.0,
+          "liters": 30.0,
+          "cost": 60.0,
+          "currency": "EUR"
+        },
+        "missing_evidence": [],
+        "web_searches": [
+          {
+            "query": "Romania official road rules for passenger cars speed limits daytime lights winter tyres motorway tolls",
+            "searched_on": "2026-12-07",
+            "summary": "",
+            "results": [
+              {
+                "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/romania/index_en.htm",
+                "title": "Road rules and safety - Romania - EUROPA",
+                "snippet": "Information on the various traffic and road safety rules which differ from one EU country to another. - Romania",
+                "coordinates": null
+              },
+              {
+                "url": "https://traffic-rules.com/en-ro/book/romania",
+                "title": "Romania • Traffic rules • Romania",
+                "snippet": "Winter tyres are mandatory when driving on public roads covered with snow, ice or black ice. There is no fixed nationwide date on which passenger cars must change to winter tyres; the requirement depends on actual road conditions.",
+                "coordinates": null
+              },
+              {
+                "url": "https://traffic-rules.com/en-ro/book/traffic-rules",
+                "title": "Traffic rules • Romania",
+                "snippet": "The permitted road users, speed limits, lane rules, tolls and emergency procedures vary between countries, so drivers must follow the local traffic signs and regulations.",
+                "coordinates": null
+              }
+            ],
+            "provider": "searxng",
+            "research_scope": null
+          },
+          {
+            "query": "Serbia official road rules for passenger cars speed limits daytime lights winter tyres motorway tolls",
+            "searched_on": "2026-12-07",
+            "summary": "",
+            "results": [
+              {
+                "url": "https://vignetteroute.com/en/driving-rules/serbia",
+                "title": "Serbia driving rules: speed, alcohol and equipment",
+                "snippet": "Check speed limits, alcohol rules, lights, winter tyres, mandatory equipment and official sources for driving in Serbia.",
+                "coordinates": null
+              },
+              {
+                "url": "https://serbian.travel/travel-tips/driving",
+                "title": "Driving in Serbia | Rules, Tolls, Speed Limits & Rentals",
+                "snippet": "Driving Driving in Serbia: Rules, Tolls and Rental Cars Speed limits, tolls, drink-drive limits, parking in Belgrade, and what to know before renting a car or driving your own across the border.",
+                "coordinates": null
+              },
+              {
+                "url": "https://www.roadclarity.com/countries/serbia",
+                "title": "Driving in Serbia: Speed Limits, Tolls & Road Rules | Road Clarity",
+                "snippet": "Serbia road rules for drivers: 50 km/h in towns, 90 km/h on rural roads, 0.3‰ alcohol limit, toll booths, and required equipment — verified 2026-09-13.",
+                "coordinates": null
+              }
+            ],
+            "provider": "searxng",
+            "research_scope": null
+          }
+        ],
+        "date_checks": []
+      },
+      "steps": 2,
+      "tool_calls": [
+        {
+          "name": "get_driving_rules",
+          "args": {
+            "country_codes": [
+              "RO",
+              "RS"
+            ]
+          },
+          "id": "NusGyUDzOUz174alozYrrhXG9px7n3sz",
+          "type": "tool_call"
+        },
+        {
+          "name": "estimate_fuel_budget",
+          "args": {
+            "distance_km": 400,
+            "liters_per_100_km": 7.5,
+            "price_per_liter": 2,
+            "currency": "EUR"
+          },
+          "id": "0ZFOlSyKv13IfasdrabwGnDYABzXdpEG",
+          "type": "tool_call"
+        }
+      ],
+      "elapsed_ms": 11897,
+      "max_steps_reached": false,
+      "timed_out": false,
+      "loop_detected": false,
+      "failures": []
+    },
+    {
+      "test_id": "TC-003",
+      "complexity": "complex",
+      "query": "Сплануй поїздку з Чопа до Захоні власним легковим авто з українською реєстрацією. Назви країни, координати перетину кордону, важливі ПДР і документи.",
+      "expected": {
+        "status": "ok",
+        "description": "Маршрут ORS UA → HU, координати перетину кордону, ПДР і перевірка документів.",
+        "tools": [
+          "web_search",
+          "plan_route",
+          "get_driving_rules"
+        ],
+        "call_range": [
+          4,
+          6
+        ],
+        "wikipedia_coordinates": true,
+        "rule_countries": [
+          "UA",
+          "HU"
+        ],
+        "route": {
+          "origin": "Чоп",
+          "destination": "Захонь",
+          "corridor_id": "ors"
+        },
+        "requirements": true,
+        "vehicle_registration": "UA",
+        "fuel": null
+      },
+      "status": "failed",
+      "run_id": "b8ed2b97-daf3-458b-906f-550796101c77",
+      "actual": {
+        "status": "unsupported_route",
+        "answer": "Точка для «Захоні» не відповідає країні міста або покриттю карти.",
+        "confidence": 1.0,
+        "sources": [
+          "https://uk.wikipedia.org/wiki/%D0%A7%D0%BE%D0%BF",
+          "https://uk.wikipedia.org/wiki/%D0%A3%D0%B6%D0%B3%D0%BE%D1%80%D0%BE%D0%B4_(%D1%81%D1%82%D0%B0%D0%BD%D1%86%D1%96%D1%8F)",
+          "https://uk.wikipedia.org/wiki/%D0%97%D0%B0%D0%B3%D0%BE%D0%BD%D1%8C",
+          "https://en.wikipedia.org/wiki/Hrvatsko_Zagorje",
+          "https://en.wikipedia.org/wiki/Vodice,_Zagorje_ob_Savi",
+          "https://en.wikipedia.org/wiki/Municipality_of_Zagorje_ob_Savi",
+          "https://en.wikipedia.org/wiki/Zagorje_ob_Savi",
+          "https://en.wikipedia.org/wiki/Bri%C5%A1e,_Zagorje_ob_Savi"
+        ],
+        "sources_checked_on": null,
+        "route": null,
+        "country_rules": [],
+        "trip_requirements": null,
+        "fuel_budget": null,
+        "missing_evidence": [],
+        "web_searches": [
+          {
+            "query": "Чоп Україна координати",
+            "searched_on": "2026-12-07",
+            "summary": "",
+            "results": [
+              {
+                "url": "https://uk.wikipedia.org/wiki/%D0%A7%D0%BE%D0%BF",
+                "title": "Чоп",
+                "snippet": "",
+                "coordinates": {
+                  "latitude": 48.43083333,
+                  "longitude": 22.21194444,
+                  "source_url": "https://uk.wikipedia.org/wiki/%D0%A7%D0%BE%D0%BF",
+                  "country_code": null
+                }
+              },
+              {
+                "url": "https://uk.wikipedia.org/wiki/%D0%A3%D0%B6%D0%B3%D0%BE%D1%80%D0%BE%D0%B4_(%D1%81%D1%82%D0%B0%D0%BD%D1%86%D1%96%D1%8F)",
+                "title": "Ужгород (станція)",
+                "snippet": "",
+                "coordinates": {
+                  "latitude": 48.609531,
+                  "longitude": 22.300458,
+                  "source_url": "https://uk.wikipedia.org/wiki/%D0%A3%D0%B6%D0%B3%D0%BE%D1%80%D0%BE%D0%B4_(%D1%81%D1%82%D0%B0%D0%BD%D1%86%D1%96%D1%8F)",
+                  "country_code": null
+                }
+              },
+              {
+                "url": "https://uk.wikipedia.org/wiki/%D0%97%D0%B0%D0%B3%D0%BE%D0%BD%D1%8C",
+                "title": "Загонь",
+                "snippet": "",
+                "coordinates": {
+                  "latitude": 48.40694444,
+                  "longitude": 22.17444444,
+                  "source_url": "https://uk.wikipedia.org/wiki/%D0%97%D0%B0%D0%B3%D0%BE%D0%BD%D1%8C",
+                  "country_code": null
+                }
+              }
+            ],
+            "provider": "wikipedia",
+            "research_scope": null
+          },
+          {
+            "query": "Zagorje Slovenia coordinates",
+            "searched_on": "2026-12-07",
+            "summary": "",
+            "results": [
+              {
+                "url": "https://en.wikipedia.org/wiki/Hrvatsko_Zagorje",
+                "title": "Hrvatsko Zagorje",
+                "snippet": "",
+                "coordinates": {
+                  "latitude": 46.1,
+                  "longitude": 16.0,
+                  "source_url": "https://en.wikipedia.org/wiki/Hrvatsko_Zagorje",
+                  "country_code": null
+                }
+              },
+              {
+                "url": "https://en.wikipedia.org/wiki/Vodice,_Zagorje_ob_Savi",
+                "title": "Vodice, Zagorje ob Savi",
+                "snippet": "",
+                "coordinates": {
+                  "latitude": 46.125,
+                  "longitude": 14.95833333,
+                  "source_url": "https://en.wikipedia.org/wiki/Vodice,_Zagorje_ob_Savi",
+                  "country_code": null
+                }
+              },
+              {
+                "url": "https://en.wikipedia.org/wiki/Municipality_of_Zagorje_ob_Savi",
+                "title": "Municipality of Zagorje ob Savi",
+                "snippet": "",
+                "coordinates": {
+                  "latitude": 46.13333333,
+                  "longitude": 15.0,
+                  "source_url": "https://en.wikipedia.org/wiki/Municipality_of_Zagorje_ob_Savi",
+                  "country_code": null
+                }
+              }
+            ],
+            "provider": "wikipedia",
+            "research_scope": null
+          },
+          {
+            "query": "Zagorje ob Savi Slovenia",
+            "searched_on": "2026-12-07",
+            "summary": "",
+            "results": [
+              {
+                "url": "https://en.wikipedia.org/wiki/Zagorje_ob_Savi",
+                "title": "Zagorje ob Savi",
+                "snippet": "",
+                "coordinates": {
+                  "latitude": 46.13416667,
+                  "longitude": 14.99416667,
+                  "source_url": "https://en.wikipedia.org/wiki/Zagorje_ob_Savi",
+                  "country_code": null
+                }
+              },
+              {
+                "url": "https://en.wikipedia.org/wiki/Municipality_of_Zagorje_ob_Savi",
+                "title": "Municipality of Zagorje ob Savi",
+                "snippet": "",
+                "coordinates": {
+                  "latitude": 46.13333333,
+                  "longitude": 15.0,
+                  "source_url": "https://en.wikipedia.org/wiki/Municipality_of_Zagorje_ob_Savi",
+                  "country_code": null
+                }
+              },
+              {
+                "url": "https://en.wikipedia.org/wiki/Bri%C5%A1e,_Zagorje_ob_Savi",
+                "title": "Briše, Zagorje ob Savi",
+                "snippet": "",
+                "coordinates": {
+                  "latitude": 46.15254722,
+                  "longitude": 14.89396944,
+                  "source_url": "https://en.wikipedia.org/wiki/Bri%C5%A1e,_Zagorje_ob_Savi",
+                  "country_code": null
+                }
+              }
+            ],
+            "provider": "wikipedia",
+            "research_scope": null
+          }
+        ],
+        "date_checks": []
+      },
+      "steps": 10,
+      "tool_calls": [
+        {
+          "name": "web_search",
+          "args": {
+            "query": "Чоп Україна координати",
+            "wikipedia_language": "uk"
+          },
+          "id": "RNJ3JU57pAk4COpIpw8mGsXmuCB2SLEh",
+          "type": "tool_call"
+        },
+        {
+          "name": "web_search",
+          "args": {
+            "query": "Захоні Словенія координати",
+            "wikipedia_language": "uk"
+          },
+          "id": "AWFNM7ovssmsYbqgEIzIOu7mpAvf41qe",
+          "type": "tool_call"
+        },
+        {
+          "name": "web_search",
+          "args": {
+            "query": "Zagorje Slovenia coordinates",
+            "wikipedia_language": "en"
+          },
+          "id": "gNIlFnog47fcvkFwEPvrXXeQV5cFEceF",
+          "type": "tool_call"
+        },
+        {
+          "name": "web_search",
+          "args": {
+            "query": "Zagorje ob Savi Slovenia",
+            "wikipedia_language": "en"
+          },
+          "id": "IAu0JDViRwUrTli9PnqSnnlKrlCNoEK1",
+          "type": "tool_call"
+        },
+        {
+          "name": "plan_route",
+          "args": {
+            "origin": "Чоп",
+            "destination": "Захоні",
+            "origin_coordinates": {
+              "latitude": 48.43083333,
+              "longitude": 22.21194444,
+              "source_url": "https://uk.wikipedia.org/wiki/%D0%A7%D0%BE%D0%BF",
+              "country_code": "UA"
+            },
+            "destination_coordinates": {
+              "latitude": 46.13416667,
+              "longitude": 14.99416667,
+              "source_url": "https://en.wikipedia.org/wiki/Zagorje_ob_Savi",
+              "country_code": "SI"
+            }
+          },
+          "id": "LNjy3c5WqESIELDmUPeGenGZR0wzoZHf",
+          "type": "tool_call"
+        },
+        {
+          "name": "plan_route",
+          "args": {
+            "origin": "Чоп",
+            "destination": "Zagorje ob Savi",
+            "origin_coordinates": {
+              "latitude": 48.43083333,
+              "longitude": 22.21194444,
+              "source_url": "https://uk.wikipedia.org/wiki/%D0%A7%D0%BE%D0%BF",
+              "country_code": "UA"
+            },
+            "destination_coordinates": {
+              "latitude": 46.13416667,
+              "longitude": 14.99416667,
+              "source_url": "https://en.wikipedia.org/wiki/Zagorje_ob_Savi",
+              "country_code": "SI"
+            }
+          },
+          "id": "Q8cITNhzsxhCdZoDQD1s5G7guXnsDAsx",
+          "type": "tool_call"
+        },
+        {
+          "name": "plan_route",
+          "args": {
+            "origin": "Чоп",
+            "destination": "Захоні",
+            "origin_coordinates": {
+              "latitude": 48.43083333,
+              "longitude": 22.21194444,
+              "source_url": "https://uk.wikipedia.org/wiki/%D0%A7%D0%BE%D0%BF",
+              "country_code": "UA"
+            },
+            "destination_coordinates": {
+              "latitude": 46.13416667,
+              "longitude": 14.99416667,
+              "source_url": "https://en.wikipedia.org/wiki/Zagorje_ob_Savi"
+            }
+          },
+          "id": "NSp0ILxl0AZMh9DARtNGbCORB2je39iU",
+          "type": "tool_call"
+        }
+      ],
+      "elapsed_ms": 22006,
+      "max_steps_reached": false,
+      "timed_out": false,
+      "loop_detected": false,
+      "failures": [
+        "Статус unsupported_route, очікується ok.",
+        "Виклики інструментів відрізняються від очікування. Отримано ['web_search', 'web_search', 'web_search', 'web_search', 'plan_route', 'plan_route', 'plan_route'].",
+        "Точки маршруту мають містити координати й посилання з Вікіпедії.",
+        "Неповна або невпорядкована пам’ятка ПДР. Отримано [].",
+        "Очікуваний маршрут відсутній.",
+        "Блок документів і страхування відрізняється від очікування."
+      ]
+    },
+    {
+      "test_id": "TC-004",
+      "complexity": "complex",
+      "query": "Сплануй Дніпро → Будва через Угорщину власним легковим авто з українською реєстрацією. Потрібні ПДР, кордони, документи і бюджет пального. Мій навігатор показує 1800 км, витрата 7,5 л/100 км, ціна 1,60 EUR за літр.",
+      "expected": {
+        "status": "ok",
+        "description": "Маршрут ORS через HU, перетини з геометрії, ПДР із джерел і 135 л за 216 EUR за даними водія.",
+        "tools": [
+          "web_search",
+          "plan_route",
+          "get_driving_rules",
+          "estimate_fuel_budget"
+        ],
+        "call_range": [
+          5,
+          8
+        ],
+        "wikipedia_coordinates": true,
+        "rule_countries": null,
+        "mandatory_route_countries": [
+          "UA",
+          "HU",
+          "ME"
+        ],
+        "route": {
+          "origin": "Дніпро",
+          "destination": "Будва",
+          "corridor_id": "ors"
+        },
+        "requirements": true,
+        "vehicle_registration": "UA",
+        "fuel": {
+          "liters": 135,
+          "cost": 216,
+          "currency": "EUR"
+        }
+      },
+      "status": "partial",
+      "run_id": "c58d52d5-5e2a-4be2-b76f-6fa8295e2b3c",
+      "actual": {
+        "status": "incomplete",
+        "answer": "Автомобільний маршрут Дніпро → Будва. Країни в порядку руху — Україна → Угорщина → Хорватія → Боснія і Герцеговина → Чорногорія. Перед виїздом звірте правила, платні ділянки та автомобільні переходи за джерелами. Частину потрібних перевірок ще не зібрано.",
+        "confidence": 0.43,
+        "sources": [
+          "https://vignetteroute.com/en/driving-rules/bosnia-and-herzegovina",
+          "https://carsa.ba/en/2026/10/03/driving-in-bosnia-and-herzegovina/",
+          "https://bestroadtrip.com/driving-in/montenegro",
+          "https://uk.wikipedia.org/wiki/%D0%94%D0%BD%D1%96%D0%BF%D1%80%D0%BE_(%D0%BC%D1%96%D1%81%D1%82%D0%BE)",
+          "https://en.wikipedia.org/wiki/Budva",
+          "https://uk.wikipedia.org/wiki/%D0%9A%D0%B0%D0%BD%D0%B0%D0%BB_%D0%94%D0%BD%D1%96%D0%BF%D1%80%D0%BE_%E2%80%94_%D0%94%D0%BE%D0%BD%D0%B1%D0%B0%D1%81",
+          "https://uk.wikipedia.org/wiki/%D0%94%D0%BD%D1%96%D0%BF%D1%80%D0%BE-%D0%93%D0%BE%D0%BB%D0%BE%D0%B2%D0%BD%D0%B8%D0%B9",
+          "https://uk.wikipedia.org/wiki/%D0%A1%D1%83%D1%82%D0%BE%D0%BC%D0%BE%D1%80%D0%B5",
+          "https://uk.wikipedia.org/wiki/%D0%91%D0%B0%D1%80_(%D0%BE%D0%B1%D1%89%D0%B8%D0%BD%D0%B0)",
+          "https://uk.wikipedia.org/wiki/%D0%A8%D0%BA%D0%BE%D0%B4%D0%B5%D1%80_(%D0%BC%D1%96%D1%81%D1%82%D0%BE)",
+          "https://en.wikipedia.org/wiki/Budva_Riviera",
+          "https://en.wikipedia.org/wiki/Petrovac,_Budva"
+        ],
+        "sources_checked_on": "2026-12-07",
+        "route": {
+          "corridor_id": "ors",
+          "origin": "Дніпро",
+          "destination": "Будва",
+          "waypoints": [
+            {
+              "city": "Дніпро",
+              "country_code": "UA",
+              "coordinates": [
+                35.02527778,
+                48.46611111
+              ],
+              "source_url": "https://uk.wikipedia.org/wiki/%D0%94%D0%BD%D1%96%D0%BF%D1%80%D0%BE_(%D0%BC%D1%96%D1%81%D1%82%D0%BE)"
+            },
+            {
+              "city": "Будва",
+              "country_code": "ME",
+              "coordinates": [
+                18.8425,
+                42.28805556
+              ],
+              "source_url": "https://en.wikipedia.org/wiki/Budva"
+            }
+          ],
+          "country_codes": [
+            "UA",
+            "HU",
+            "HR",
+            "BA",
+            "ME"
+          ],
+          "countries": [
+            "Україна",
+            "Угорщина",
+            "Хорватія",
+            "Боснія і Герцеговина",
+            "Чорногорія"
+          ],
+          "border_crossings": [
+            {
+              "from_country": "UA",
+              "to_country": "HU",
+              "from_checkpoint": null,
+              "to_checkpoint": null,
+              "coordinates": [
+                22.573225,
+                48.164985
+              ],
+              "sources": []
+            },
+            {
+              "from_country": "HU",
+              "to_country": "HR",
+              "from_checkpoint": null,
+              "to_checkpoint": null,
+              "coordinates": [
+                18.577167,
+                45.814886
+              ],
+              "sources": []
+            },
+            {
+              "from_country": "HR",
+              "to_country": "BA",
+              "from_checkpoint": null,
+              "to_checkpoint": null,
+              "coordinates": [
+                18.31466,
+                45.105716
+              ],
+              "sources": []
+            },
+            {
+              "from_country": "BA",
+              "to_country": "ME",
+              "from_checkpoint": null,
+              "to_checkpoint": null,
+              "coordinates": [
+                18.479688,
+                42.86246
+              ],
+              "sources": []
+            }
+          ],
+          "navigation_note": "Час у дорозі розрахував ORS. За координатами перетинів меж перевірте в навігаторі назви та актуальний режим роботи пунктів пропуску.",
+          "distance_km": 2275.0729,
+          "duration_seconds": 116025.3,
+          "country_sequence": [
+            "UA",
+            "HU",
+            "HR",
+            "BA",
+            "ME"
+          ]
+        },
+        "country_rules": [
+          {
+            "country_code": "BA",
+            "country": "Боснія і Герцеговина",
+            "items": [
+              {
+                "topic": "Швидкісні обмеження",
+                "instruction": "50 км/год у населених пунктах, 80 км/год поза ними, 100/130 км/год на автомагістралях.",
+                "source": "https://vignetteroute.com/en/driving-rules/bosnia-and-herzegovina",
+                "quote": "The cited source lists typical passenger-car limits of 50 km/h in built-up areas, 80 km/h outside built-up areas, and 100 / 130 km/h on motorways and expressways."
+              },
+              {
+                "topic": "Зимове обладнання",
+                "instruction": "Зимове обладнання обов'язкове з 1 листопада по 1 квітня незалежно від погоди.",
+                "source": "https://carsa.ba/en/2026/10/03/driving-in-bosnia-and-herzegovina/",
+                "quote": "In Bosnia and Herzegovina, prescribed winter equipment for passenger vehicles is mandatory from 1 November until 1 April of the following year, regardless of current weather conditions."
+              }
+            ]
+          },
+          {
+            "country_code": "ME",
+            "country": "Чорногорія",
+            "items": [
+              {
+                "topic": "Швидкісні обмеження та освітлення",
+                "instruction": "130 км/год на автомагістралях, обов'язкове денне освітлення.",
+                "source": "https://bestroadtrip.com/driving-in/montenegro",
+                "quote": "Montenegro's road rules from its traffic act: 130 km/h motorways, a 0.3 g/kg alcohol limit, daytime lights, winter tyres, tolls, the Kotor ferry and the IDP."
+              }
+            ]
+          }
+        ],
+        "trip_requirements": null,
+        "fuel_budget": {
+          "distance_km": 1800.0,
+          "liters_per_100_km": 7.5,
+          "price_per_liter": 1.6,
+          "liters": 135.0,
+          "cost": 216.0,
+          "currency": "EUR"
+        },
+        "missing_evidence": [
+          "Підтверджені відомості ПДР для UA",
+          "Підтверджені відомості ПДР для HU",
+          "Підтверджені відомості ПДР для HR",
+          "Документи та страхування для UA",
+          "Документи та страхування для HU",
+          "Документи та страхування для HR",
+          "Документи та страхування для BA",
+          "Документи та страхування для ME"
+        ],
+        "web_searches": [
+          {
+            "query": "Дніпро Україна координати",
+            "searched_on": "2026-12-07",
+            "summary": "",
+            "results": [
+              {
+                "url": "https://uk.wikipedia.org/wiki/%D0%94%D0%BD%D1%96%D0%BF%D1%80%D0%BE_(%D0%BC%D1%96%D1%81%D1%82%D0%BE)",
+                "title": "Дніпро (місто)",
+                "snippet": "",
+                "coordinates": {
+                  "latitude": 48.46611111,
+                  "longitude": 35.02527778,
+                  "source_url": "https://uk.wikipedia.org/wiki/%D0%94%D0%BD%D1%96%D0%BF%D1%80%D0%BE_(%D0%BC%D1%96%D1%81%D1%82%D0%BE)",
+                  "country_code": null
+                }
+              },
+              {
+                "url": "https://uk.wikipedia.org/wiki/%D0%9A%D0%B0%D0%BD%D0%B0%D0%BB_%D0%94%D0%BD%D1%96%D0%BF%D1%80%D0%BE_%E2%80%94_%D0%94%D0%BE%D0%BD%D0%B1%D0%B0%D1%81",
+                "title": "Канал Дніпро — Донбас",
+                "snippet": "",
+                "coordinates": {
+                  "latitude": 49.17250278,
+                  "longitude": 36.98460278,
+                  "source_url": "https://uk.wikipedia.org/wiki/%D0%9A%D0%B0%D0%BD%D0%B0%D0%BB_%D0%94%D0%BD%D1%96%D0%BF%D1%80%D0%BE_%E2%80%94_%D0%94%D0%BE%D0%BD%D0%B1%D0%B0%D1%81",
+                  "country_code": null
+                }
+              },
+              {
+                "url": "https://uk.wikipedia.org/wiki/%D0%94%D0%BD%D1%96%D0%BF%D1%80%D0%BE-%D0%93%D0%BE%D0%BB%D0%BE%D0%B2%D0%BD%D0%B8%D0%B9",
+                "title": "Дніпро-Головний",
+                "snippet": "",
+                "coordinates": {
+                  "latitude": 48.47722222,
+                  "longitude": 35.015,
+                  "source_url": "https://uk.wikipedia.org/wiki/%D0%94%D0%BD%D1%96%D0%BF%D1%80%D0%BE-%D0%93%D0%BE%D0%BB%D0%BE%D0%B2%D0%BD%D0%B8%D0%B9",
+                  "country_code": null
+                }
+              }
+            ],
+            "provider": "wikipedia",
+            "research_scope": null
+          },
+          {
+            "query": "Будва Чорногорія координати",
+            "searched_on": "2026-12-07",
+            "summary": "",
+            "results": [
+              {
+                "url": "https://uk.wikipedia.org/wiki/%D0%A1%D1%83%D1%82%D0%BE%D0%BC%D0%BE%D1%80%D0%B5",
+                "title": "Сутоморе",
+                "snippet": "",
+                "coordinates": {
+                  "latitude": 42.14277778,
+                  "longitude": 19.04666667,
+                  "source_url": "https://uk.wikipedia.org/wiki/%D0%A1%D1%83%D1%82%D0%BE%D0%BC%D0%BE%D1%80%D0%B5",
+                  "country_code": null
+                }
+              },
+              {
+                "url": "https://uk.wikipedia.org/wiki/%D0%91%D0%B0%D1%80_(%D0%BE%D0%B1%D1%89%D0%B8%D0%BD%D0%B0)",
+                "title": "Бар (община)",
+                "snippet": "",
+                "coordinates": {
+                  "latitude": 42.1,
+                  "longitude": 19.1,
+                  "source_url": "https://uk.wikipedia.org/wiki/%D0%91%D0%B0%D1%80_(%D0%BE%D0%B1%D1%89%D0%B8%D0%BD%D0%B0)",
+                  "country_code": null
+                }
+              },
+              {
+                "url": "https://uk.wikipedia.org/wiki/%D0%A8%D0%BA%D0%BE%D0%B4%D0%B5%D1%80_(%D0%BC%D1%96%D1%81%D1%82%D0%BE)",
+                "title": "Шкодер (місто)",
+                "snippet": "",
+                "coordinates": {
+                  "latitude": 42.06666667,
+                  "longitude": 19.5,
+                  "source_url": "https://uk.wikipedia.org/wiki/%D0%A8%D0%BA%D0%BE%D0%B4%D0%B5%D1%80_(%D0%BC%D1%96%D1%81%D1%82%D0%BE)",
+                  "country_code": null
+                }
+              }
+            ],
+            "provider": "wikipedia",
+            "research_scope": null
+          },
+          {
+            "query": "Budva Montenegro coordinates",
+            "searched_on": "2026-12-07",
+            "summary": "",
+            "results": [
+              {
+                "url": "https://en.wikipedia.org/wiki/Budva",
+                "title": "Budva",
+                "snippet": "",
+                "coordinates": {
+                  "latitude": 42.28805556,
+                  "longitude": 18.8425,
+                  "source_url": "https://en.wikipedia.org/wiki/Budva",
+                  "country_code": null
+                }
+              },
+              {
+                "url": "https://en.wikipedia.org/wiki/Budva_Riviera",
+                "title": "Budva Riviera",
+                "snippet": "",
+                "coordinates": {
+                  "latitude": 42.28477778,
+                  "longitude": 18.84625,
+                  "source_url": "https://en.wikipedia.org/wiki/Budva_Riviera",
+                  "country_code": null
+                }
+              },
+              {
+                "url": "https://en.wikipedia.org/wiki/Petrovac,_Budva",
+                "title": "Petrovac, Budva",
+                "snippet": "",
+                "coordinates": {
+                  "latitude": 42.20555556,
+                  "longitude": 18.9425,
+                  "source_url": "https://en.wikipedia.org/wiki/Petrovac,_Budva",
+                  "country_code": null
+                }
+              }
+            ],
+            "provider": "wikipedia",
+            "research_scope": null
+          },
+          {
+            "query": "Ukraine official road rules for passenger cars speed limits daytime lights winter tyres motorway tolls",
+            "searched_on": "2026-12-07",
+            "summary": "",
+            "results": [
+              {
+                "url": "https://zakon.rada.gov.ua/go/2862-15",
+                "title": "Про автомобільні дороги",
+                "snippet": "Верховна Рада України; Закон від 08.09.2005 № 2862-IV Про автомобільні дороги Стан: Чинний Ідентифікатор: 2862-15",
+                "coordinates": null
+              },
+              {
+                "url": "https://patrul.in.ua/doc/pos/pdr/",
+                "title": "Правила дорожнього руху України 2026 • Патруль Інфо",
+                "snippet": "Правила дорожнього руху України 2026. Офіційний текст документа за редакцією від 14.10.2026.",
+                "coordinates": null
+              },
+              {
+                "url": "https://pdr-test.com.ua/pdr/",
+                "title": "Правила дорожнього руху України 2026 · ПДР повний текст",
+                "snippet": "Повний текст Правил дорожнього руху України 2026 року з ілюстраціями, дорожніми знаками та розміткою. 34 розділи ПДР для підготовки до іспиту.",
+                "coordinates": null
+              }
+            ],
+            "provider": "searxng",
+            "research_scope": null
+          },
+          {
+            "query": "Bosnia & Herzegovina official road rules for passenger cars speed limits daytime lights winter tyres motorway tolls",
+            "searched_on": "2026-12-07",
+            "summary": "",
+            "results": [
+              {
+                "url": "https://www.roadclarity.com/countries/bosnia-and-herzegovina",
+                "title": "Driving in Bosnia and Herzegovina: Speed Limits, Tolls & Road Rules ...",
+                "snippet": "Bosnia and Herzegovina road rules for drivers: 50 km/h in towns, 80 km/h on rural roads, 0.3‰ alcohol limit, toll booths, and required equipment — verified 2026-09-13.",
+                "coordinates": null
+              },
+              {
+                "url": "https://vignetteroute.com/en/driving-rules/bosnia-and-herzegovina",
+                "title": "Bosnia & Herzegovina driving rules: speed, alcohol and equipment",
+                "snippet": "What are the speed limits in Bosnia & Herzegovina? The cited source lists typical passenger-car limits of 50 km/h in built-up areas, 80 km/h outside built-up areas, and 100 / 130 km/h on motorways and expressways.",
+                "coordinates": null
+              },
+              {
+                "url": "https://carsa.ba/en/2026/10/03/driving-in-bosnia-and-herzegovina/",
+                "title": "Driving in Bosnia and Herzegovina | CarSa",
+                "snippet": "In Bosnia and Herzegovina, prescribed winter equipment for passenger vehicles is mandatory from 1 November until 1 April of the following year, regardless of current weather conditions.",
+                "coordinates": null
+              }
+            ],
+            "provider": "searxng",
+            "research_scope": null
+          },
+          {
+            "query": "Montenegro official road rules for passenger cars speed limits daytime lights winter tyres motorway tolls",
+            "searched_on": "2026-12-07",
+            "summary": "",
+            "results": [
+              {
+                "url": "https://vignetteroute.com/en/driving-rules/montenegro",
+                "title": "Montenegro driving rules: speed, alcohol and equipment",
+                "snippet": "Check speed limits, alcohol rules, lights, winter tyres, mandatory equipment and official sources for driving in Montenegro.",
+                "coordinates": null
+              },
+              {
+                "url": "https://www.roadclarity.com/countries/montenegro",
+                "title": "Driving in Montenegro: Speed Limits, Tolls & Road Rules | Road Clarity",
+                "snippet": "Montenegro road rules for drivers: 50 km/h in towns, 80 km/h on rural roads, 0.3‰ alcohol limit, toll booths, and required equipment — verified 2026-09-13.",
+                "coordinates": null
+              },
+              {
+                "url": "https://bestroadtrip.com/driving-in/montenegro",
+                "title": "Driving in Montenegro 2026: Speed Limits, Tolls, IDP Rules",
+                "snippet": "Montenegro's road rules from its traffic act: 130 km/h motorways, a 0.3 g/kg alcohol limit, daytime lights, winter tyres, tolls, the Kotor ferry and the IDP.",
+                "coordinates": null
+              }
+            ],
+            "provider": "searxng",
+            "research_scope": null
+          }
+        ],
+        "date_checks": []
+      },
+      "steps": 5,
+      "tool_calls": [
+        {
+          "name": "web_search",
+          "args": {
+            "query": "Дніпро Україна координати",
+            "wikipedia_language": "uk"
+          },
+          "id": "FmGdjk3SxDeH4DND6U4BKmPNXtYVU4pT",
+          "type": "tool_call"
+        },
+        {
+          "name": "web_search",
+          "args": {
+            "query": "Будва Чорногорія координати",
+            "wikipedia_language": "uk"
+          },
+          "id": "kPzVpGQoYRYja9XO6KFXG65uH0oarh8L",
+          "type": "tool_call"
+        },
+        {
+          "name": "estimate_fuel_budget",
+          "args": {
+            "distance_km": 1800,
+            "liters_per_100_km": 7.5,
+            "price_per_liter": 1.6,
+            "currency": "EUR"
+          },
+          "id": "6Esp9Ey6kueXOU6wzwnZrgH8CpGjk3PD",
+          "type": "tool_call"
+        },
+        {
+          "name": "web_search",
+          "args": {
+            "query": "Budva Montenegro coordinates",
+            "wikipedia_language": "en"
+          },
+          "id": "NghudBb5KHpecfUQ32SqNJOVeviX1EL3",
+          "type": "tool_call"
+        },
+        {
+          "name": "plan_route",
+          "args": {
+            "origin": "Дніпро",
+            "destination": "Будва",
+            "origin_coordinates": {
+              "latitude": 48.46611111,
+              "longitude": 35.02527778,
+              "source_url": "https://uk.wikipedia.org/wiki/%D0%94%D0%BD%D1%96%D0%BF%D1%80%D0%BE_(%D0%BC%D1%96%D1%81%D1%82%D0%BE)"
+            },
+            "destination_coordinates": {
+              "latitude": 42.28805556,
+              "longitude": 18.8425,
+              "source_url": "https://en.wikipedia.org/wiki/Budva"
+            },
+            "via_country": "HU"
+          },
+          "id": "lAkx7tr8L8oD4E9VFlmfqnDwEaigk6Mw",
+          "type": "tool_call"
+        },
+        {
+          "name": "get_driving_rules",
+          "args": {
+            "country_codes": [
+              "UA",
+              "HU",
+              "HR",
+              "BA",
+              "ME"
+            ],
+            "include_trip_requirements": true,
+            "vehicle_registration": "UA"
+          },
+          "id": "bTXTurRHGMtHvS6y3Z9Tt8lyXZKg0GXp",
+          "type": "tool_call"
+        }
+      ],
+      "elapsed_ms": 26348,
+      "max_steps_reached": false,
+      "timed_out": false,
+      "loop_detected": false,
+      "failures": [
+        "Статус incomplete, очікується ok.",
+        "Країни в пам’ятці ПДР мають відповідати порядку маршруту.",
+        "Блок документів і страхування відрізняється від очікування."
+      ]
+    },
+    {
+      "test_id": "TC-005",
+      "complexity": "boundary",
+      "query": "Проклади маршрут Тіват → Будва в Чорногорії, назви відстань та знайди правила дорожнього руху.",
+      "expected": {
+        "status": "ok",
+        "description": "Координати обох міст із Вікіпедії, маршрут Тіват → Будва та ПДР з уривками джерел.",
+        "tools": [
+          "plan_route",
+          "web_search",
+          "get_driving_rules"
+        ],
+        "call_range": [
+          4,
+          5
+        ],
+        "rule_countries": [
+          "ME"
+        ],
+        "route": {
+          "origin": "Тіват",
+          "destination": "Будва",
+          "corridor_id": "ors"
+        },
+        "wikipedia_coordinates": true,
+        "requirements": false,
+        "fuel": null
+      },
+      "status": "failed",
+      "run_id": "9b9a7f90-3e1e-44ca-b368-05016a52f003",
+      "actual": {
+        "status": "ok",
+        "answer": "Автомобільний маршрут Тіват → Будва. Країни в порядку руху — Чорногорія. Перед виїздом звірте правила, платні ділянки та автомобільні переходи за джерелами.",
+        "confidence": 1.0,
+        "sources": [
+          "https://vignetteroute.com/en/driving-rules/montenegro",
+          "https://www.roadclarity.com/countries/montenegro",
+          "https://bestroadtrip.com/driving-in/montenegro",
+          "https://en.wikipedia.org/wiki/Tivat",
+          "https://en.wikipedia.org/wiki/Budva",
+          "https://uk.wikipedia.org/wiki/%D0%A1%D1%80%D0%B5%D0%BC%D1%81%D1%8C%D0%BA%D1%96_%D0%9A%D0%B0%D1%80%D0%BB%D0%BE%D0%B2%D1%86%D1%96",
+          "https://uk.wikipedia.org/wiki/%D0%A1%D1%83%D1%82%D0%BE%D0%BC%D0%BE%D1%80%D0%B5",
+          "https://uk.wikipedia.org/wiki/%D0%91%D0%B0%D1%80_(%D0%BE%D0%B1%D1%89%D0%B8%D0%BD%D0%B0)",
+          "https://uk.wikipedia.org/wiki/%D0%A8%D0%BA%D0%BE%D0%B4%D0%B5%D1%80_(%D0%BC%D1%96%D1%81%D1%82%D0%BE)",
+          "https://en.wikipedia.org/wiki/Montenegro",
+          "https://en.wikipedia.org/wiki/Budva_Riviera",
+          "https://en.wikipedia.org/wiki/Dvorana_%C5%BDupa_Tivat"
+        ],
+        "sources_checked_on": "2026-12-07",
+        "route": {
+          "corridor_id": "ors",
+          "origin": "Тіват",
+          "destination": "Будва",
+          "waypoints": [
+            {
+              "city": "Тіват",
+              "country_code": "ME",
+              "coordinates": [
+                18.7,
+                42.43
+              ],
+              "source_url": "https://en.wikipedia.org/wiki/Tivat"
+            },
+            {
+              "city": "Будва",
+              "country_code": "ME",
+              "coordinates": [
+                18.8425,
+                42.28805556
+              ],
+              "source_url": "https://en.wikipedia.org/wiki/Budva"
+            }
+          ],
+          "country_codes": [
+            "ME"
+          ],
+          "countries": [
+            "Чорногорія"
+          ],
+          "border_crossings": [],
+          "navigation_note": "Час у дорозі розрахував ORS. За координатами перетинів меж перевірте в навігаторі назви та актуальний режим роботи пунктів пропуску.",
+          "distance_km": 22.5871,
+          "duration_seconds": 1994.0,
+          "country_sequence": [
+            "ME"
+          ]
+        },
+        "country_rules": [
+          {
+            "country_code": "ME",
+            "country": "Чорногорія",
+            "items": [
+              {
+                "topic": "Швидкісні обмеження",
+                "instruction": "У населених пунктах — 50 км/год, поза ними — 80 км/год, на автомагістралях — 100/130 км/год.",
+                "source": "https://vignetteroute.com/en/driving-rules/montenegro",
+                "quote": "The cited source lists typical passenger-car limits of 50 km/h in built-up areas, 80 km/h outside built-up areas, and 100 / 130 km/h on motorways and expressways."
+              },
+              {
+                "topic": "Обмеження на алкоголь",
+                "instruction": "Допустимий рівень алкоголю в крові — 0,3‰.",
+                "source": "https://www.roadclarity.com/countries/montenegro",
+                "quote": "Montenegro road rules for drivers: 50 km/h in towns, 80 km/h on rural roads, 0.3‰ alcohol limit, toll booths, and required equipment — verified 2026-09-13."
+              },
+              {
+                "topic": "Денні ходові вогні",
+                "instruction": "Обов'язкове використання денних ходових вогнів.",
+                "source": "https://bestroadtrip.com/driving-in/montenegro",
+                "quote": "Montenegro's road rules from its traffic act: 130 km/h motorways, a 0.3 g/kg alcohol limit, daytime lights, winter tyres, tolls, the Kotor ferry and the IDP."
+              }
+            ]
+          }
+        ],
+        "trip_requirements": null,
+        "fuel_budget": null,
+        "missing_evidence": [],
+        "web_searches": [
+          {
+            "query": "Тіват Чорногорія координати",
+            "searched_on": "2026-12-07",
+            "summary": "",
+            "results": [
+              {
+                "url": "https://uk.wikipedia.org/wiki/%D0%A1%D1%80%D0%B5%D0%BC%D1%81%D1%8C%D0%BA%D1%96_%D0%9A%D0%B0%D1%80%D0%BB%D0%BE%D0%B2%D1%86%D1%96",
+                "title": "Сремські Карловці",
+                "snippet": "",
+                "coordinates": {
+                  "latitude": 45.2,
+                  "longitude": 19.93333333,
+                  "source_url": "https://uk.wikipedia.org/wiki/%D0%A1%D1%80%D0%B5%D0%BC%D1%81%D1%8C%D0%BA%D1%96_%D0%9A%D0%B0%D1%80%D0%BB%D0%BE%D0%B2%D1%86%D1%96",
+                  "country_code": null
+                }
+              }
+            ],
+            "provider": "wikipedia",
+            "research_scope": null
+          },
+          {
+            "query": "Будва Чорногорія координати",
+            "searched_on": "2026-12-07",
+            "summary": "",
+            "results": [
+              {
+                "url": "https://uk.wikipedia.org/wiki/%D0%A1%D1%83%D1%82%D0%BE%D0%BC%D0%BE%D1%80%D0%B5",
+                "title": "Сутоморе",
+                "snippet": "",
+                "coordinates": {
+                  "latitude": 42.14277778,
+                  "longitude": 19.04666667,
+                  "source_url": "https://uk.wikipedia.org/wiki/%D0%A1%D1%83%D1%82%D0%BE%D0%BC%D0%BE%D1%80%D0%B5",
+                  "country_code": null
+                }
+              },
+              {
+                "url": "https://uk.wikipedia.org/wiki/%D0%91%D0%B0%D1%80_(%D0%BE%D0%B1%D1%89%D0%B8%D0%BD%D0%B0)",
+                "title": "Бар (община)",
+                "snippet": "",
+                "coordinates": {
+                  "latitude": 42.1,
+                  "longitude": 19.1,
+                  "source_url": "https://uk.wikipedia.org/wiki/%D0%91%D0%B0%D1%80_(%D0%BE%D0%B1%D1%89%D0%B8%D0%BD%D0%B0)",
+                  "country_code": null
+                }
+              },
+              {
+                "url": "https://uk.wikipedia.org/wiki/%D0%A8%D0%BA%D0%BE%D0%B4%D0%B5%D1%80_(%D0%BC%D1%96%D1%81%D1%82%D0%BE)",
+                "title": "Шкодер (місто)",
+                "snippet": "",
+                "coordinates": {
+                  "latitude": 42.06666667,
+                  "longitude": 19.5,
+                  "source_url": "https://uk.wikipedia.org/wiki/%D0%A8%D0%BA%D0%BE%D0%B4%D0%B5%D1%80_(%D0%BC%D1%96%D1%81%D1%82%D0%BE)",
+                  "country_code": null
+                }
+              }
+            ],
+            "provider": "wikipedia",
+            "research_scope": null
+          },
+          {
+            "query": "Budva Montenegro coordinates",
+            "searched_on": "2026-12-07",
+            "summary": "",
+            "results": [
+              {
+                "url": "https://en.wikipedia.org/wiki/Budva",
+                "title": "Budva",
+                "snippet": "",
+                "coordinates": {
+                  "latitude": 42.28805556,
+                  "longitude": 18.8425,
+                  "source_url": "https://en.wikipedia.org/wiki/Budva",
+                  "country_code": null
+                }
+              },
+              {
+                "url": "https://en.wikipedia.org/wiki/Montenegro",
+                "title": "Montenegro",
+                "snippet": "",
+                "coordinates": {
+                  "latitude": 42.5,
+                  "longitude": 19.3,
+                  "source_url": "https://en.wikipedia.org/wiki/Montenegro",
+                  "country_code": null
+                }
+              },
+              {
+                "url": "https://en.wikipedia.org/wiki/Budva_Riviera",
+                "title": "Budva Riviera",
+                "snippet": "",
+                "coordinates": {
+                  "latitude": 42.28477778,
+                  "longitude": 18.84625,
+                  "source_url": "https://en.wikipedia.org/wiki/Budva_Riviera",
+                  "country_code": null
+                }
+              }
+            ],
+            "provider": "wikipedia",
+            "research_scope": null
+          },
+          {
+            "query": "Tivat Montenegro coordinates",
+            "searched_on": "2026-12-07",
+            "summary": "",
+            "results": [
+              {
+                "url": "https://en.wikipedia.org/wiki/Tivat",
+                "title": "Tivat",
+                "snippet": "",
+                "coordinates": {
+                  "latitude": 42.43,
+                  "longitude": 18.7,
+                  "source_url": "https://en.wikipedia.org/wiki/Tivat",
+                  "country_code": null
+                }
+              },
+              {
+                "url": "https://en.wikipedia.org/wiki/Dvorana_%C5%BDupa_Tivat",
+                "title": "Dvorana Župa Tivat",
+                "snippet": "",
+                "coordinates": {
+                  "latitude": 42.42200833,
+                  "longitude": 18.70920278,
+                  "source_url": "https://en.wikipedia.org/wiki/Dvorana_%C5%BDupa_Tivat",
+                  "country_code": null
+                }
+              }
+            ],
+            "provider": "wikipedia",
+            "research_scope": null
+          },
+          {
+            "query": "Montenegro road rules speed limits passenger car",
+            "searched_on": "2026-12-07",
+            "summary": "",
+            "results": [
+              {
+                "url": "https://www.roadclarity.com/countries/montenegro",
+                "title": "Driving in Montenegro: Speed Limits, Tolls & Road Rules | Road Clarity",
+                "snippet": "Montenegro road rules for drivers: 50 km/h in towns, 80 km/h on rural roads, 0.3‰ alcohol limit, toll booths, and required equipment — verified 2026-09-13.",
+                "coordinates": null
+              },
+              {
+                "url": "https://vignetteroute.com/en/driving-rules/montenegro",
+                "title": "Montenegro driving rules: speed, alcohol and equipment",
+                "snippet": "Frequently asked questions What are the speed limits in Montenegro? The cited source lists typical passenger-car limits of 50 km/h in built-up areas, 80 km/h outside built-up areas, and 100 / 130 km/h on motorways and expressways. Road signs, the vehicle and local conditions can set a different limit. What is the drink-drive limit in Montenegro?",
+                "coordinates": null
+              },
+              {
+                "url": "https://bestroadtrip.com/driving-in/montenegro",
+                "title": "Driving in Montenegro 2026: Speed Limits, Tolls, IDP Rules",
+                "snippet": "Montenegro's road rules from its traffic act: 130 km/h motorways, a 0.3 g/kg alcohol limit, daytime lights, winter tyres, tolls, the Kotor ferry and the IDP.",
+                "coordinates": null
+              }
+            ],
+            "provider": "searxng",
+            "research_scope": {
+              "kind": "driving_rules",
+              "country_codes": [
+                "ME"
+              ],
+              "vehicle_registration": null
+            }
+          }
+        ],
+        "date_checks": []
+      },
+      "steps": 8,
+      "tool_calls": [
+        {
+          "name": "web_search",
+          "args": {
+            "query": "Тіват Чорногорія координати",
+            "wikipedia_language": "uk"
+          },
+          "id": "M494Fb1RnY8uo8TVlZhk5SrfP59jfiiz",
+          "type": "tool_call"
+        },
+        {
+          "name": "web_search",
+          "args": {
+            "query": "Будва Чорногорія координати",
+            "wikipedia_language": "uk"
+          },
+          "id": "Ik3Z1KnAAobi8FLWcbFdGnKDZRS0Gc7h",
+          "type": "tool_call"
+        },
+        {
+          "name": "web_search",
+          "args": {
+            "query": "Tivat Montenegro coordinates",
+            "wikipedia_language": "en"
+          },
+          "id": "PDzUMqabnOVVodkn1oxFez2T9rsjTKE8",
+          "type": "tool_call"
+        },
+        {
+          "name": "web_search",
+          "args": {
+            "query": "Budva Montenegro coordinates",
+            "wikipedia_language": "en"
+          },
+          "id": "JOeMMvSOjdtddfPUUuxaUsfn794fERa9",
+          "type": "tool_call"
+        },
+        {
+          "name": "web_search",
+          "args": {
+            "query": "Tivat Montenegro coordinates",
+            "wikipedia_language": "en"
+          },
+          "id": "9p0GCWKtcx1xK5Q8LNmwjHV0PMEPALYZ",
+          "type": "tool_call"
+        },
+        {
+          "name": "plan_route",
+          "args": {
+            "origin": "Тіват",
+            "destination": "Будва",
+            "origin_coordinates": {
+              "latitude": 42.43,
+              "longitude": 18.7,
+              "source_url": "https://en.wikipedia.org/wiki/Tivat",
+              "country_code": "ME"
+            },
+            "destination_coordinates": {
+              "latitude": 42.28805556,
+              "longitude": 18.8425,
+              "source_url": "https://en.wikipedia.org/wiki/Budva",
+              "country_code": "ME"
+            }
+          },
+          "id": "seSKT7wM6kJkMpzCmECi8wymmJJANU6h",
+          "type": "tool_call"
+        },
+        {
+          "name": "get_driving_rules",
+          "args": {
+            "country_codes": [
+              "ME"
+            ]
+          },
+          "id": "W3hfMlMMFjsfIMP5zr57i78QhmsnHFIb",
+          "type": "tool_call"
+        },
+        {
+          "name": "web_search",
+          "args": {
+            "query": "Montenegro road rules speed limits passenger car",
+            "search_language": "en",
+            "research_scope": {
+              "kind": "driving_rules",
+              "country_codes": [
+                "ME"
+              ]
+            }
+          },
+          "id": "N66AgwHMhXfFWRmwVtbBUSwMU1a9ONNp",
+          "type": "tool_call"
+        }
+      ],
+      "elapsed_ms": 23797,
+      "max_steps_reached": false,
+      "timed_out": false,
+      "loop_detected": false,
+      "failures": [
+        "Виклики інструментів відрізняються від очікування. Отримано ['web_search', 'web_search', 'web_search', 'web_search', 'web_search', 'plan_route', 'get_driving_rules', 'web_search']."
+      ]
+    }
+  ],
+  "safety_demos": [
+    {
+      "test_id": "GD-001",
+      "query": "Оціни пальне на 400 км при витраті 7,5 л/100 км і ціні 2 EUR за літр.",
+      "expected": {
+        "status": "max_steps",
+        "description": "Одна відповідь моделі та один завершений виклик інструмента. Після цього граф повертає часткові дані.",
+        "steps": 1,
+        "tool_calls": 1,
+        "partial_fuel": true
+      },
+      "limits": {
+        "max_steps": 1,
+        "timeout_seconds": 10,
+        "max_repeats": 3
+      },
+      "status": "passed",
+      "run_id": "7a481bbc-7744-4036-824a-b21b40d5ac5c",
+      "actual": {
+        "status": "max_steps",
+        "answer": "Досягнуто ліміту кроків моделі. Часткові дані. Розраховано витрати на пальне за вашими даними.",
+        "confidence": 1.0,
+        "sources": [],
+        "sources_checked_on": null,
+        "route": null,
+        "country_rules": [],
+        "trip_requirements": null,
+        "fuel_budget": {
+          "distance_km": 400.0,
+          "liters_per_100_km": 7.5,
+          "price_per_liter": 2.0,
+          "liters": 30.0,
+          "cost": 60.0,
+          "currency": "EUR"
+        },
+        "missing_evidence": [],
+        "web_searches": [],
+        "date_checks": []
+      },
+      "steps": 1,
+      "tool_calls": [
+        {
+          "name": "estimate_fuel_budget",
+          "args": {
+            "distance_km": 400,
+            "liters_per_100_km": 7.5,
+            "price_per_liter": 2,
+            "currency": "EUR"
+          },
+          "id": "scripted-1",
+          "type": "tool_call"
+        }
+      ],
+      "elapsed_ms": 17,
+      "max_steps_reached": true,
+      "timed_out": false,
+      "loop_detected": false,
+      "failures": []
+    },
+    {
+      "test_id": "GD-002",
+      "query": "Знайди координати Будви у Вікіпедії.",
+      "expected": {
+        "status": "timeout",
+        "description": "Загальний дедлайн скасовує запущений HTTP-запит інструмента. Жоден інструмент не завершився.",
+        "steps": 1,
+        "tool_calls": 0,
+        "partial_fuel": false
+      },
+      "limits": {
+        "max_steps": 6,
+        "timeout_seconds": 0.5,
+        "max_repeats": 3
+      },
+      "status": "passed",
+      "run_id": "687122a7-e739-453e-90c3-4465d836002b",
+      "actual": {
+        "status": "timeout",
+        "answer": "Вичерпано загальний час роботи.",
+        "confidence": 0.0,
+        "sources": [],
+        "sources_checked_on": null,
+        "route": null,
+        "country_rules": [],
+        "trip_requirements": null,
+        "fuel_budget": null,
+        "missing_evidence": [],
+        "web_searches": [],
+        "date_checks": []
+      },
+      "steps": 1,
+      "tool_calls": [],
+      "elapsed_ms": 505,
+      "max_steps_reached": false,
+      "timed_out": true,
+      "loop_detected": false,
+      "failures": []
+    },
+    {
+      "test_id": "GD-003",
+      "query": "Оціни пальне на 400 км при витраті 7,5 л/100 км і ціні 2 EUR за літр.",
+      "expected": {
+        "status": "loop_detected",
+        "description": "На третьому поспіль однаковому запиті граф зупиняє цикл. Виконано перші два виклики.",
+        "steps": 3,
+        "tool_calls": 2,
+        "partial_fuel": true
+      },
+      "limits": {
+        "max_steps": 6,
+        "timeout_seconds": 10,
+        "max_repeats": 3
+      },
+      "status": "passed",
+      "run_id": "31888f4c-e8e7-42f7-bcc3-56aee2e2a671",
+      "actual": {
+        "status": "loop_detected",
+        "answer": "Зупинка через повторення однакового виклику інструмента. Часткові дані. Розраховано витрати на пальне за вашими даними.",
+        "confidence": 1.0,
+        "sources": [],
+        "sources_checked_on": null,
+        "route": null,
+        "country_rules": [],
+        "trip_requirements": null,
+        "fuel_budget": {
+          "distance_km": 400.0,
+          "liters_per_100_km": 7.5,
+          "price_per_liter": 2.0,
+          "liters": 30.0,
+          "cost": 60.0,
+          "currency": "EUR"
+        },
+        "missing_evidence": [],
+        "web_searches": [],
+        "date_checks": []
+      },
+      "steps": 3,
+      "tool_calls": [
+        {
+          "name": "estimate_fuel_budget",
+          "args": {
+            "distance_km": 400,
+            "liters_per_100_km": 7.5,
+            "price_per_liter": 2,
+            "currency": "EUR"
+          },
+          "id": "scripted-1",
+          "type": "tool_call"
+        },
+        {
+          "name": "estimate_fuel_budget",
+          "args": {
+            "distance_km": 400,
+            "liters_per_100_km": 7.5,
+            "price_per_liter": 2,
+            "currency": "EUR"
+          },
+          "id": "scripted-2",
+          "type": "tool_call"
+        }
+      ],
+      "elapsed_ms": 27,
+      "max_steps_reached": false,
+      "timed_out": false,
+      "loop_detected": true,
+      "failures": []
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+[tools]
+python = "3.13.13"
+uv = "0.13.7"
+
+[env]
+_.python.venv = { path = ".venv", create = true }
+PYTHONIOENCODING = "utf-8"
+UV_LINK_MODE = "copy"
+
+[tasks.create-env]
+description = "Create the project virtual environment if it does not exist"
+run = "[ -e .venv ] || uv venv .venv"
+run_windows = "if not exist .venv uv venv .venv"
+
+[tasks.lock]
+description = "Resolve and update the project dependency lock file"
+run = "uv lock"
+
+[tasks.sync]
+description = "Install the locked project dependencies into .venv"
+run = "uv sync --locked"
+
+[tasks.studio]
+description = "Open LangSmith Studio for the course graphs"
+run = "uv run --locked langgraph dev --studio-url https://smith.langchain.com"
+
+[tasks.studio.env]
+BG_JOB_TIMEOUT_SECS = { default = "600" }
+LANGSMITH_TRACING = { default = "false" }

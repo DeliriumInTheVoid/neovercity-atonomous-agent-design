@@ -1,0 +1,9 @@
+use_default_settings: true
+
+server:
+  # Секрет читається зі змінної SEARXNG_SECRET.
+  limiter: false
+  public_instance: false
+
+search:
+  formats: [html, json]
