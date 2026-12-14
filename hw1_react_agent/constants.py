@@ -8,7 +8,7 @@ from typing import Literal
 # Шляхи до файлів проєкту.
 OUTPUT_DIR = Path(__file__).resolve().parent
 TRAJECTORY_PATH = OUTPUT_DIR / "trajectory.json"
-BORDERS_DIR = OUTPUT_DIR / "maps" / "borders"
+BORDERS_DIR = OUTPUT_DIR.parent / "common_car_road_trip" / "maps" / "borders"
 BORDER_IDS_FILENAME = "ids.csv"
 BORDER_GEOMETRY_FILENAME = "OSMB-europe.geojson"
 

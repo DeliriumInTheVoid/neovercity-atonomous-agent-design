@@ -99,7 +99,7 @@ mise exec -- python -m hw1_react_agent.test_runner
 
 ### Локальний openrouteservice
 
-[Compose-файл](compose.yaml) запускає сервіс `ors` з автомобільним профілем `driving-car` і лімітом маршруту 3 000 км. Типовий файл дорожніх даних — `hw1_react_agent/maps/europe.osm.pbf`. Щоб використати інший OSM-витяг із покриттям усього потрібного коридору, задайте його абсолютний шлях у змінній `ORS_OSM_FILE`. [Дані OpenStreetMap для Європи](https://download.geofabrik.de/europe/), [вхідні дані ORS](https://giscience.github.io/openrouteservice/run-instance/data).
+[Compose-файл](compose.yaml) проєкту `hw1-react-agent` запускає сервіс `ors` з автомобільним профілем `driving-car` і лімітом маршруту 3 000 км. Типовий файл дорожніх даних — `common_car_road_trip/maps/europe.osm.pbf`. Щоб використати інший OSM-витяг із покриттям усього потрібного коридору, задайте його абсолютний шлях у змінній `ORS_OSM_FILE`. [Дані OpenStreetMap для Європи](https://download.geofabrik.de/europe/), [вхідні дані ORS](https://giscience.github.io/openrouteservice/run-instance/data).
 
 Запуск сервісу з кореня курсу
 
@@ -126,7 +126,7 @@ Invoke-RestMethod http://127.0.0.1:8083/ors/v2/health
 
 З хоста API доступний на `http://127.0.0.1:8083/ors`, а з інших сервісів цього Compose-проєкту — на `http://ors:8082/ors`. Порт хоста можна задати через `ORS_PORT`. Якщо при побудові великого графа потрібна більша Java heap, значення `ORS_XMX` можна змінити з типових `4g`. [Запуск ORS у Docker](https://giscience.github.io/openrouteservice/run-instance/running-with-docker).
 
-Compose монтує вибраний PBF у `/data/region.osm.pbf` лише для читання. ORS будує граф без модуля `Borders`. Файл `maps/borders/OSMB-europe.geojson` доступний на хості для визначення країн за геометрією готового маршруту.
+Compose монтує вибраний PBF у `/data/region.osm.pbf` лише для читання. ORS будує граф без модуля `Borders`. Python визначає країни за геометрією маршруту, використовуючи спільний [файл полігонів](../common_car_road_trip/maps/borders/OSMB-europe.geojson).
 
 Для нового клону завантажте PBF із покриттям потрібних країн за посиланням вище та вкажіть його в `ORS_OSM_FILE` перед запуском Compose. Великі дорожні витяги зберігаються локально. Полігони країн для аналізу маршруту входять до репозиторію.
 
@@ -149,7 +149,7 @@ $route.features[0].properties.summary
 З кореня курсу створіть локальний файл секрету, якщо його ще немає, і запустіть сервіс пошуку. PowerShell 7:
 
 ```powershell
-$secretFile = ".\hw1_react_agent\searxng\.env"
+$secretFile = ".\common_car_road_trip\searxng\.env"
 if (-not (Test-Path -LiteralPath $secretFile)) {
     $secret = [Convert]::ToHexString([System.Security.Cryptography.RandomNumberGenerator]::GetBytes(32))
     Set-Content -LiteralPath $secretFile -Value "SEARXNG_SECRET=$secret" -Encoding ascii
@@ -158,7 +158,9 @@ docker compose -f .\hw1_react_agent\compose.yaml up -d searxng
 $env:WEB_SEARCH_BACKEND = "searxng"
 ```
 
-Запускайте агент із того самого термінала. SearXNG доступний на `http://127.0.0.1:8084`, а [settings.yml](searxng/settings.yml) дозволяє JSON-видачу. Хостовий порт можна змінити змінною `SEARXNG_PORT`. Повну адресу для Python-клієнта можна задати через `SEARXNG_URL`. Для повернення до OpenRouter встановіть `WEB_SEARCH_BACKEND=openrouter`. [Запуск SearXNG у Docker](https://docs.searxng.org/admin/installation-docker.html)
+Запускайте агент із того самого термінала. SearXNG доступний на `http://127.0.0.1:8084`, а спільний [settings.yml](../common_car_road_trip/searxng/settings.yml) дозволяє JSON-видачу. Хостовий порт можна змінити змінною `SEARXNG_PORT`. Повну адресу для Python-клієнта можна задати через `SEARXNG_URL`. Для повернення до OpenRouter встановіть `WEB_SEARCH_BACKEND=openrouter`. [Запуск SearXNG у Docker](https://docs.searxng.org/admin/installation-docker.html)
+
+ДЗ 1 і ДЗ 2 можна запускати одночасно. Кожне використовує свій Compose-проєкт із власними контейнерами, мережею та томами. Типові порти ДЗ 2 — `8085` і `8086`. [ДЗ 2](../hw2_plan_and_execute/README.md)
 
 ## 4. Результати тестування
 

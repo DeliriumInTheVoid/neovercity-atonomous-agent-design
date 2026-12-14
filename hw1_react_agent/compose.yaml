@@ -18,7 +18,7 @@ services:
         bind:
           create_host_path: false
       - type: bind
-        source: "${ORS_OSM_FILE:-./maps/europe.osm.pbf}"
+        source: "${ORS_OSM_FILE:-../common_car_road_trip/maps/europe.osm.pbf}"
         target: /data/region.osm.pbf
         read_only: true
         bind:
@@ -38,10 +38,10 @@ services:
       - "127.0.0.1:${SEARXNG_PORT:-8084}:8080"
     environment:
       SEARXNG_SETTINGS_PATH: /run/searxng-settings.yml
-    env_file: ./searxng/.env
+    env_file: ../common_car_road_trip/searxng/.env
     volumes:
       - type: bind
-        source: ./searxng/settings.yml
+        source: ../common_car_road_trip/searxng/settings.yml
         target: /run/searxng-settings.yml
         read_only: true
         bind:
