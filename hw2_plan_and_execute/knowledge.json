@@ -1,0 +1,62 @@
+[
+  {
+    "id": "driving-licence",
+    "title": "Driving licences abroad",
+    "text": "Before departure, check whether each country recognises the licence issued by your home country. Also ask whether an international driving permit or a translation is needed. Carry the original licence and check how long it is valid for the planned stay.",
+    "source": "https://europa.eu/youreurope/citizens/vehicles/driving-licence/driving-licence-exchange-recognition/index_en.htm"
+  },
+  {
+    "id": "motor-insurance",
+    "title": "Motor insurance and proof of coverage",
+    "text": "Ask your motor insurer to confirm coverage for every transit country as well as the destination. Carry the insurance certificate and check whether any country requires a Green Card or other proof of third-party cover. Keep roadside assistance contact details with the policy.",
+    "source": "https://europa.eu/youreurope/citizens/vehicles/insurance/validity/index_en.htm"
+  },
+  {
+    "id": "vehicle-registration",
+    "title": "Vehicle registration papers",
+    "text": "Keep the vehicle registration certificate accessible during a foreign trip. If the vehicle is leased, rented or borrowed, confirm with the owner and relevant authorities what additional proof of permission you need to drive it across borders.",
+    "source": "https://europa.eu/youreurope/citizens/vehicles/registration/formalities/index_en.htm"
+  },
+  {
+    "id": "road-tolls",
+    "title": "Motorway tolls and electronic vignettes",
+    "text": "Before entering a tolled road, check the official operator for your vehicle class and travel dates. When buying a digital vignette, confirm the registration country, licence plate, start date and any separate section tolls. Keep the purchase confirmation and verify that the vignette is active.",
+    "source": "https://help.asfinag.at/en/vignette-and-section-tolls/vignette/"
+  },
+  {
+    "id": "emergency-call",
+    "title": "Emergency calls and roadside assistance",
+    "text": "In the EU, 112 connects callers to emergency services. During a call, give your location, road number and direction of travel if known. Save the separate number for ordinary roadside assistance before leaving.",
+    "source": "https://europa.eu/youreurope/citizens/travel/security-and-emergencies/emergency/index_en.htm"
+  },
+  {
+    "id": "winter-equipment",
+    "title": "Winter tyres, snow chains and mandatory equipment",
+    "text": "Check the rules for winter tyres and snow chains in every transit country, since national requirements can depend on dates and weather. Confirm which safety equipment must be carried, such as a warning triangle, reflective vest or first-aid kit. Check current road conditions before setting off.",
+    "source": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/index_en.htm"
+  },
+  {
+    "id": "low-emission-zones",
+    "title": "Low-emission zones and city access",
+    "text": "Check whether your route enters an urban low-emission zone or a restricted city centre. Compare the vehicle registration and emissions class with the city's rules. Check whether a sticker, online registration or a different approach road is required.",
+    "source": "https://transport.ec.europa.eu/transport-themes/urban-transport/urban-vehicle-access-regulations_en"
+  },
+  {
+    "id": "border-checks",
+    "title": "Border crossing and travel documents",
+    "text": "Check which identity and residence documents each destination requires for your nationality and status. Look up current border information before departure, including any temporary controls. A route drawn on a map does not establish that a crossing is currently open to your vehicle.",
+    "source": "https://europa.eu/youreurope/citizens/travel/entry-exit/index_en.htm"
+  },
+  {
+    "id": "trip-routing",
+    "title": "Checking calculated driving routes",
+    "text": "Confirm waypoint names and coordinates before using a route estimate, especially when cities share a name. A routing engine provides a distance and estimated travel time from the map and routing profile. Allow extra time for breaks and check live closures or diversions separately.",
+    "source": "https://giscience.github.io/openrouteservice/api-reference/endpoints/directions/"
+  },
+  {
+    "id": "accommodation",
+    "title": "Road trip accommodation checklist",
+    "text": "Before accepting a hotel offer, check the full price, cancellation conditions and reception hours. Verify parking availability, vehicle height limits and access to the hotel if it is inside a restricted zone. Save the written terms for changes during the trip.",
+    "source": "https://www.eccnet.eu/consumer-rights/what-are-my-consumer-rights/travel-and-passenger-rights/accommodation/hotels"
+  }
+]

@@ -7,3 +7,6 @@ __pycache__/
 *.geojson
 .runtime/
 task/
+*.db
+*.db-wal
+*.db-shm

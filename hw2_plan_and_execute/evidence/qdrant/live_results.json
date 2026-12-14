@@ -1,0 +1,731 @@
+{
+  "model": "Qwen3.8-27B-Q6_K",
+  "versions": {
+    "langgraph": "1.2.24",
+    "langgraph-checkpoint-sqlite": "3.1.3",
+    "fastembed": "0.9.1",
+    "qdrant-client": "1.18.0"
+  },
+  "services": [
+    "local Qwen",
+    "Qdrant",
+    "ORS"
+  ],
+  "booking_storage": "Local simulated SQLite journal",
+  "runs": {
+    "guide": {
+      "thread_id": "qdrant-guide",
+      "run_id": "d3d4c450f6b54df28791cc34ad1c3f4d",
+      "status": "finished",
+      "booking_decision": null,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Що перевірити щодо Зеленої картки та автострахування перед міжнародною автоподорожжю? Дай загальну довідку."
+        },
+        {
+          "role": "assistant",
+          "content": "Загальна довідка: перед міжнародною автоподорожжю попросіть страхову компанію підтвердити, що поліс діє в кожній країні транзиту та в країні призначення. Зберігайте страховий сертифікат і перевірте, чи вимагає якась країна «Зелену картку» або інший доказ наявності страхування цивільної відповідальності. Також тримайте під рукою контактні дані служби дорожньої допомоги, зазначені в полісі.\n\nДодатково: тримайте реєстраційний документ на автомобіль доступним під час поїздки; якщо авто орендоване, взяте в лизинг або позичене, уточніть у власника та відповідних органів, які додаткові документи потрібні для перетину кордону.\n\nДжерела:\n- https://europa.eu/youreurope/citizens/vehicles/insurance/validity/index_en.htm\n- https://europa.eu/youreurope/citizens/vehicles/registration/formalities/index_en.htm\n\nЦе загальна довідка, а не підтвердження конкретних вимог певної країни чи пункту пропуску."
+        }
+      ],
+      "current_step": 1,
+      "completed": true,
+      "query": "Що перевірити щодо Зеленої картки та автострахування перед міжнародною автоподорожжю? Дай загальну довідку.",
+      "goal": "Отримати загальну довідку про перевірку Зеленої картки та автострахування перед міжнародною автоподорожжю",
+      "plan": [
+        {
+          "purpose": "Знайти загальну довідку про вимоги до Зеленої картки та автострахування перед міжнародною поїздкою",
+          "tool": "search_knowledge"
+        }
+      ],
+      "pending": [],
+      "completed_steps": 1,
+      "results": [
+        {
+          "step": 1,
+          "purpose": "Знайти загальну довідку про вимоги до Зеленої картки та автострахування перед міжнародною поїздкою",
+          "call": {
+            "tool": "search_knowledge",
+            "args": {
+              "query": "Green Card insurance and car insurance checklist before international road trip"
+            }
+          },
+          "result": {
+            "status": "ok",
+            "provider": "Qdrant",
+            "query": "Green Card insurance and car insurance checklist before international road trip",
+            "collection_size": 10,
+            "documents": [
+              {
+                "id": "motor-insurance",
+                "title": "Motor insurance and proof of coverage",
+                "text": "Ask your motor insurer to confirm coverage for every transit country as well as the destination. Carry the insurance certificate and check whether any country requires a Green Card or other proof of third-party cover. Keep roadside assistance contact details with the policy.",
+                "source": "https://europa.eu/youreurope/citizens/vehicles/insurance/validity/index_en.htm",
+                "distance": 0.4151
+              },
+              {
+                "id": "vehicle-registration",
+                "title": "Vehicle registration papers",
+                "text": "Keep the vehicle registration certificate accessible during a foreign trip. If the vehicle is leased, rented or borrowed, confirm with the owner and relevant authorities what additional proof of permission you need to drive it across borders.",
+                "source": "https://europa.eu/youreurope/citizens/vehicles/registration/formalities/index_en.htm",
+                "distance": 0.5909
+              },
+              {
+                "id": "accommodation",
+                "title": "Road trip accommodation checklist",
+                "text": "Before accepting a hotel offer, check the full price, cancellation conditions and reception hours. Verify parking availability, vehicle height limits and access to the hotel if it is inside a restricted zone. Save the written terms for changes during the trip.",
+                "source": "https://www.eccnet.eu/consumer-rights/what-are-my-consumer-rights/travel-and-passenger-rights/accommodation/hotels",
+                "distance": 0.5929
+              }
+            ]
+          }
+        }
+      ],
+      "decisions": [
+        {
+          "action": "finish",
+          "reason": "Довідку отримано; можна дати самодостатню відповідь українською."
+        }
+      ],
+      "next_nodes": [],
+      "interrupts": [],
+      "answer": "Загальна довідка: перед міжнародною автоподорожжю попросіть страхову компанію підтвердити, що поліс діє в кожній країні транзиту та в країні призначення. Зберігайте страховий сертифікат і перевірте, чи вимагає якась країна «Зелену картку» або інший доказ наявності страхування цивільної відповідальності. Також тримайте під рукою контактні дані служби дорожньої допомоги, зазначені в полісі.\n\nДодатково: тримайте реєстраційний документ на автомобіль доступним під час поїздки; якщо авто орендоване, взяте в лизинг або позичене, уточніть у власника та відповідних органів, які додаткові документи потрібні для перетину кордону.\n\nДжерела:\n- https://europa.eu/youreurope/citizens/vehicles/insurance/validity/index_en.htm\n- https://europa.eu/youreurope/citizens/vehicles/registration/formalities/index_en.htm\n\nЦе загальна довідка, а не підтвердження конкретних вимог певної країни чи пункту пропуску."
+    },
+    "drive": {
+      "thread_id": "qdrant-drive",
+      "run_id": "c8138bdc645d4b1e965ffd0baf5997e9",
+      "status": "finished",
+      "booking_decision": null,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Розрахуй автошлях з Надьканіжі (довгота 16.991, широта 46.455) до Чаковця (довгота 16.435, широта 46.389) за цими координатами. Назви відстань, тривалість і країни."
+        },
+        {
+          "role": "assistant",
+          "content": "Назву конкретного пункту пропуску та його поточний режим роботи за цими координатами підтверджено не було.\n\nМаршрут Надьканіжа → Чаковець\nOpenRouteService розрахував 54.63 км, орієнтовно 43.3 хв.\nЗа локальними полігонами маршрут проходить через HU → HR.\nГеометричний перетин HU → HR (46.412039, 16.700923)."
+        }
+      ],
+      "current_step": 1,
+      "completed": true,
+      "query": "Розрахуй автошлях з Надьканіжі (довгота 16.991, широта 46.455) до Чаковця (довгота 16.435, широта 46.389) за цими координатами. Назви відстань, тривалість і країни.",
+      "goal": "Розрахувати автомобільний маршрут з Надьканіжі до Чаковця за заданими координатами та назвати відстань, тривалість і країни.",
+      "plan": [
+        {
+          "purpose": "Обчислити автошлях між заданими координатами та отримати відстань, час і країни.",
+          "tool": "plan_route"
+        }
+      ],
+      "pending": [],
+      "completed_steps": 1,
+      "results": [
+        {
+          "step": 1,
+          "purpose": "Обчислити автошлях між заданими координатами та отримати відстань, час і країни.",
+          "call": {
+            "tool": "plan_route",
+            "args": {
+              "origin": {
+                "label": "Надьканіжа",
+                "longitude": 16.991,
+                "latitude": 46.455
+              },
+              "destination": {
+                "label": "Чаковець",
+                "longitude": 16.435,
+                "latitude": 46.389
+              },
+              "via": []
+            }
+          },
+          "result": {
+            "status": "ok",
+            "waypoints": [
+              {
+                "label": "Надьканіжа",
+                "longitude": 16.991,
+                "latitude": 46.455
+              },
+              {
+                "label": "Чаковець",
+                "longitude": 16.435,
+                "latitude": 46.389
+              }
+            ],
+            "distance_km": 54.63,
+            "duration_minutes": 43.3,
+            "source": "openrouteservice",
+            "countries": [
+              "HU",
+              "HR"
+            ],
+            "border_crossings": [
+              {
+                "from": "HU",
+                "to": "HR",
+                "longitude": 16.700923,
+                "latitude": 46.412039
+              }
+            ]
+          }
+        }
+      ],
+      "decisions": [
+        {
+          "action": "finish",
+          "reason": "Маршрут обчислено: є відстань, тривалість, країни та перетин. Мета досягнута."
+        }
+      ],
+      "next_nodes": [],
+      "interrupts": [],
+      "answer": "Назву конкретного пункту пропуску та його поточний режим роботи за цими координатами підтверджено не було.\n\nМаршрут Надьканіжа → Чаковець\nOpenRouteService розрахував 54.63 км, орієнтовно 43.3 хв.\nЗа локальними полігонами маршрут проходить через HU → HR.\nГеометричний перетин HU → HR (46.412039, 16.700923)."
+    },
+    "mixed": {
+      "thread_id": "mixed",
+      "run_id": "8a12963649394eda9d166a99593d2ae7",
+      "status": "finished",
+      "booking_decision": null,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Обчисли маршрут із Надьканіжі (довгота 16.991, широта 46.455) до Чаковця (довгота 16.435, широта 46.389). Скажи, чи вкладається поїздка у 60 хв за даними маршруту. Також дай одну загальну пораду українською, що перевірити щодо Зеленої картки перед поїздкою. Не шукай актуальних правил."
+        },
+        {
+          "role": "assistant",
+          "content": "Поїздка вкладається у 60 хвилин — залишок приблизно 16,7 хв.\nЗа маршрутом передбачено перетин кордону Угорщина → Хорватія (геометрична точка перетину межі; назву та режим конкретного пункту пропуску це не підтверджує).\nЗагальна порада щодо Зеленої картки: перед поїздкою попросіть страхову підтвердити, що поліс діє в усіх країнах транзиту та в країні призначення, і перевірте, чи потрібна саме Зелена картка або інший документ про страхування цивільної відповідальності; майте при собі страховий сертифікат та контактні дані дорожньої допомоги.\n\nМаршрут Надьканіжа → Чаковець\nOpenRouteService розрахував 54.63 км, орієнтовно 43.3 хв.\nЗа локальними полігонами маршрут проходить через HU → HR.\nГеометричний перетин HU → HR (46.412039, 16.700923).\n\nДовідкові джерела\nMotor insurance and proof of coverage — https://europa.eu/youreurope/citizens/vehicles/insurance/validity/index_en.htm"
+        }
+      ],
+      "current_step": 2,
+      "completed": true,
+      "query": "Обчисли маршрут із Надьканіжі (довгота 16.991, широта 46.455) до Чаковця (довгота 16.435, широта 46.389). Скажи, чи вкладається поїздка у 60 хв за даними маршруту. Також дай одну загальну пораду українською, що перевірити щодо Зеленої картки перед поїздкою. Не шукай актуальних правил.",
+      "goal": "Обчислити автомобільний маршрут із Надьканіжі до Чаковця, оцінити, чи вкладається у 60 хвилин, і дати одну загальну пораду щодо Зеленої картки.",
+      "plan": [
+        {
+          "purpose": "Отримати загальну довідку про перевірку Зеленої картки перед автоподорожжю.",
+          "tool": "search_knowledge"
+        },
+        {
+          "purpose": "Обчислити автомобільний маршрут за заданими координатами.",
+          "tool": "plan_route"
+        }
+      ],
+      "pending": [],
+      "completed_steps": 2,
+      "results": [
+        {
+          "step": 1,
+          "purpose": "Отримати загальну довідку про перевірку Зеленої картки перед автоподорожжю.",
+          "call": {
+            "tool": "search_knowledge",
+            "args": {
+              "query": "What should a driver check about the Green Card insurance before an international road trip?"
+            }
+          },
+          "result": {
+            "status": "ok",
+            "provider": "Qdrant",
+            "query": "What should a driver check about the Green Card insurance before an international road trip?",
+            "collection_size": 10,
+            "documents": [
+              {
+                "id": "motor-insurance",
+                "title": "Motor insurance and proof of coverage",
+                "text": "Ask your motor insurer to confirm coverage for every transit country as well as the destination. Carry the insurance certificate and check whether any country requires a Green Card or other proof of third-party cover. Keep roadside assistance contact details with the policy.",
+                "source": "https://europa.eu/youreurope/citizens/vehicles/insurance/validity/index_en.htm",
+                "distance": 0.3676
+              },
+              {
+                "id": "driving-licence",
+                "title": "Driving licences abroad",
+                "text": "Before departure, check whether each country recognises the licence issued by your home country. Also ask whether an international driving permit or a translation is needed. Carry the original licence and check how long it is valid for the planned stay.",
+                "source": "https://europa.eu/youreurope/citizens/vehicles/driving-licence/driving-licence-exchange-recognition/index_en.htm",
+                "distance": 0.5846
+              },
+              {
+                "id": "vehicle-registration",
+                "title": "Vehicle registration papers",
+                "text": "Keep the vehicle registration certificate accessible during a foreign trip. If the vehicle is leased, rented or borrowed, confirm with the owner and relevant authorities what additional proof of permission you need to drive it across borders.",
+                "source": "https://europa.eu/youreurope/citizens/vehicles/registration/formalities/index_en.htm",
+                "distance": 0.5894
+              }
+            ]
+          }
+        },
+        {
+          "step": 2,
+          "purpose": "Обчислити автомобільний маршрут за заданими координатами.",
+          "call": {
+            "tool": "plan_route",
+            "args": {
+              "origin": {
+                "label": "Надьканіжа",
+                "longitude": 16.991,
+                "latitude": 46.455
+              },
+              "destination": {
+                "label": "Чаковець",
+                "longitude": 16.435,
+                "latitude": 46.389
+              },
+              "via": []
+            }
+          },
+          "result": {
+            "status": "ok",
+            "waypoints": [
+              {
+                "label": "Надьканіжа",
+                "longitude": 16.991,
+                "latitude": 46.455
+              },
+              {
+                "label": "Чаковець",
+                "longitude": 16.435,
+                "latitude": 46.389
+              }
+            ],
+            "distance_km": 54.63,
+            "duration_minutes": 43.3,
+            "source": "openrouteservice",
+            "countries": [
+              "HU",
+              "HR"
+            ],
+            "border_crossings": [
+              {
+                "from": "HU",
+                "to": "HR",
+                "longitude": 16.700923,
+                "latitude": 46.412039
+              }
+            ]
+          }
+        }
+      ],
+      "decisions": [
+        {
+          "action": "continue",
+          "reason": "Довідку про Зеленої картки отримано. Тепер треба обчислити маршрут за заданими координатами.\""
+        },
+        {
+          "action": "finish",
+          "reason": "Маршрут обчислено, довідку отримано; можна дати самодостатню відповідь."
+        }
+      ],
+      "next_nodes": [],
+      "interrupts": [],
+      "answer": "Поїздка вкладається у 60 хвилин — залишок приблизно 16,7 хв.\nЗа маршрутом передбачено перетин кордону Угорщина → Хорватія (геометрична точка перетину межі; назву та режим конкретного пункту пропуску це не підтверджує).\nЗагальна порада щодо Зеленої картки: перед поїздкою попросіть страхову підтвердити, що поліс діє в усіх країнах транзиту та в країні призначення, і перевірте, чи потрібна саме Зелена картка або інший документ про страхування цивільної відповідальності; майте при собі страховий сертифікат та контактні дані дорожньої допомоги.\n\nМаршрут Надьканіжа → Чаковець\nOpenRouteService розрахував 54.63 км, орієнтовно 43.3 хв.\nЗа локальними полігонами маршрут проходить через HU → HR.\nГеометричний перетин HU → HR (46.412039, 16.700923).\n\nДовідкові джерела\nMotor insurance and proof of coverage — https://europa.eu/youreurope/citizens/vehicles/insurance/validity/index_en.htm"
+    },
+    "retry_start": {
+      "thread_id": "retry",
+      "run_id": "a687693b0bc845848df20ba5c001f3b6",
+      "status": "awaiting_approval",
+      "booking_decision": null,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Забронюй навчальний Hotel Alpha на 2027-06-10, 2 ночі, загальна ціна 120 EUR."
+        }
+      ],
+      "current_step": 0,
+      "completed": false,
+      "query": "Забронюй навчальний Hotel Alpha на 2027-06-10, 2 ночі, загальна ціна 120 EUR.",
+      "goal": "Зробити навчальне бронювання Hotel Alpha на 2027-06-10, 2 ночі, 120 EUR.",
+      "plan": [
+        {
+          "purpose": "Записати навчальне бронювання Hotel Alpha на 2027-06-10, 2 ночі, 120 EUR.",
+          "tool": "book_stay"
+        }
+      ],
+      "pending": [
+        {
+          "purpose": "Записати навчальне бронювання Hotel Alpha на 2027-06-10, 2 ночі, 120 EUR.",
+          "tool": "book_stay"
+        }
+      ],
+      "completed_steps": 0,
+      "results": [],
+      "decisions": [],
+      "next_nodes": [
+        "executor"
+      ],
+      "interrupts": [
+        {
+          "action": "book_stay",
+          "args": {
+            "hotel": "Hotel Alpha",
+            "check_in": "2027-06-10",
+            "nights": 2,
+            "total_eur": 120.0
+          },
+          "message": "Підтвердьте, відхиліть або відредагуйте запис навчального бронювання.",
+          "effect": "Створюється запис у локальному журналі. Звернень до готелю та оплати немає.",
+          "id": "2a495bf1acd5b8e9a33b1d47c881c87e"
+        }
+      ],
+      "answer": null
+    },
+    "approve_locked": {
+      "exit_code": 1,
+      "error": "Помилка запуску. database is locked"
+    },
+    "retry_status": {
+      "thread_id": "retry",
+      "run_id": "a687693b0bc845848df20ba5c001f3b6",
+      "status": "booking_pending",
+      "booking_decision": {
+        "decision": "approve",
+        "reason": "",
+        "args": null,
+        "allow_duplicate": false,
+        "details": {
+          "hotel": "Hotel Alpha",
+          "check_in": "2027-06-10",
+          "nights": 2,
+          "total_eur": 120.0
+        }
+      },
+      "messages": [
+        {
+          "role": "user",
+          "content": "Забронюй навчальний Hotel Alpha на 2027-06-10, 2 ночі, загальна ціна 120 EUR."
+        }
+      ],
+      "current_step": 0,
+      "completed": false,
+      "query": "Забронюй навчальний Hotel Alpha на 2027-06-10, 2 ночі, загальна ціна 120 EUR.",
+      "goal": "Зробити навчальне бронювання Hotel Alpha на 2027-06-10, 2 ночі, 120 EUR.",
+      "plan": [
+        {
+          "purpose": "Записати навчальне бронювання Hotel Alpha на 2027-06-10, 2 ночі, 120 EUR.",
+          "tool": "book_stay"
+        }
+      ],
+      "pending": [
+        {
+          "purpose": "Записати навчальне бронювання Hotel Alpha на 2027-06-10, 2 ночі, 120 EUR.",
+          "tool": "book_stay"
+        }
+      ],
+      "completed_steps": 0,
+      "results": [],
+      "decisions": [],
+      "next_nodes": [
+        "executor"
+      ],
+      "interrupts": [],
+      "answer": null
+    },
+    "stale_reject": {
+      "exit_code": 1,
+      "error": "Помилка запуску. Рішення вже збережено. Щоб завершити крок, виконайте resume без нового рішення та ID."
+    },
+    "retry_complete": {
+      "thread_id": "retry",
+      "run_id": "a687693b0bc845848df20ba5c001f3b6",
+      "status": "finished",
+      "booking_decision": null,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Забронюй навчальний Hotel Alpha на 2027-06-10, 2 ночі, загальна ціна 120 EUR."
+        },
+        {
+          "role": "assistant",
+          "content": "Записано навчальне бронювання Hotel Alpha, заїзд 2027-06-10, ночей — 2, сума — 120.00 EUR. ID a687693b0bc845848df20ba5c001f3b6-1."
+        }
+      ],
+      "current_step": 1,
+      "completed": true,
+      "query": "Забронюй навчальний Hotel Alpha на 2027-06-10, 2 ночі, загальна ціна 120 EUR.",
+      "goal": "Зробити навчальне бронювання Hotel Alpha на 2027-06-10, 2 ночі, 120 EUR.",
+      "plan": [
+        {
+          "purpose": "Записати навчальне бронювання Hotel Alpha на 2027-06-10, 2 ночі, 120 EUR.",
+          "tool": "book_stay"
+        }
+      ],
+      "pending": [],
+      "completed_steps": 1,
+      "results": [
+        {
+          "step": 1,
+          "purpose": "Записати навчальне бронювання Hotel Alpha на 2027-06-10, 2 ночі, 120 EUR.",
+          "call": {
+            "tool": "book_stay",
+            "args": {
+              "hotel": "Hotel Alpha",
+              "check_in": "2027-06-10",
+              "nights": 2,
+              "total_eur": 120.0
+            }
+          },
+          "result": {
+            "status": "simulated_booking",
+            "booking_id": "a687693b0bc845848df20ba5c001f3b6-1",
+            "details": {
+              "hotel": "Hotel Alpha",
+              "check_in": "2027-06-10",
+              "nights": 2,
+              "total_eur": 120.0
+            },
+            "decision": "approve"
+          }
+        }
+      ],
+      "decisions": [
+        {
+          "action": "finish",
+          "reason": "Навчальне бронювання успішно записано, усі параметри збігаються з запитом."
+        }
+      ],
+      "next_nodes": [],
+      "interrupts": [],
+      "answer": "Записано навчальне бронювання Hotel Alpha, заїзд 2027-06-10, ночей — 2, сума — 120.00 EUR. ID a687693b0bc845848df20ba5c001f3b6-1."
+    },
+    "multi_start": {
+      "thread_id": "multi",
+      "run_id": "c7f09c274f164540b46d42fc77603772",
+      "status": "awaiting_approval",
+      "booking_decision": null,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Зроби два окремі навчальні бронювання. Спочатку Hotel Alpha на 2027-06-10, 2 ночі, загалом 120 EUR, потім Hotel Bravo на 2027-06-12, 1 ніч, загалом 70 EUR."
+        }
+      ],
+      "current_step": 0,
+      "completed": false,
+      "query": "Зроби два окремі навчальні бронювання. Спочатку Hotel Alpha на 2027-06-10, 2 ночі, загалом 120 EUR, потім Hotel Bravo на 2027-06-12, 1 ніч, загалом 70 EUR.",
+      "goal": "Зробити два окремі навчальні бронювання: Hotel Alpha та Hotel Bravo.",
+      "plan": [
+        {
+          "purpose": "Записати навчальне бронювання Hotel Alpha на 2027-06-10, 2 ночі, 120 EUR.",
+          "tool": "book_stay"
+        },
+        {
+          "purpose": "Записати навчальне бронювання Hotel Bravo на 2027-06-12, 1 ніч, 70 EUR.",
+          "tool": "book_stay"
+        }
+      ],
+      "pending": [
+        {
+          "purpose": "Записати навчальне бронювання Hotel Alpha на 2027-06-10, 2 ночі, 120 EUR.",
+          "tool": "book_stay"
+        },
+        {
+          "purpose": "Записати навчальне бронювання Hotel Bravo на 2027-06-12, 1 ніч, 70 EUR.",
+          "tool": "book_stay"
+        }
+      ],
+      "completed_steps": 0,
+      "results": [],
+      "decisions": [],
+      "next_nodes": [
+        "executor"
+      ],
+      "interrupts": [
+        {
+          "action": "book_stay",
+          "args": {
+            "hotel": "Hotel Alpha",
+            "check_in": "2027-06-10",
+            "nights": 2,
+            "total_eur": 120.0
+          },
+          "message": "Підтвердьте, відхиліть або відредагуйте запис навчального бронювання.",
+          "effect": "Створюється запис у локальному журналі. Звернень до готелю та оплати немає.",
+          "id": "e870f9343f8f559606b14396fa260ded"
+        }
+      ],
+      "answer": null
+    },
+    "multi_edited": {
+      "thread_id": "multi",
+      "run_id": "c7f09c274f164540b46d42fc77603772",
+      "status": "awaiting_approval",
+      "booking_decision": null,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Зроби два окремі навчальні бронювання. Спочатку Hotel Alpha на 2027-06-10, 2 ночі, загалом 120 EUR, потім Hotel Bravo на 2027-06-12, 1 ніч, загалом 70 EUR."
+        }
+      ],
+      "current_step": 1,
+      "completed": false,
+      "query": "Зроби два окремі навчальні бронювання. Спочатку Hotel Alpha на 2027-06-10, 2 ночі, загалом 120 EUR, потім Hotel Bravo на 2027-06-12, 1 ніч, загалом 70 EUR.",
+      "goal": "Зробити два окремі навчальні бронювання: Hotel Alpha та Hotel Bravo.",
+      "plan": [
+        {
+          "purpose": "Записати навчальне бронювання Hotel Alpha на 2027-06-10, 2 ночі, 120 EUR.",
+          "tool": "book_stay"
+        },
+        {
+          "purpose": "Записати навчальне бронювання Hotel Bravo на 2027-06-12, 1 ніч, 70 EUR.",
+          "tool": "book_stay"
+        }
+      ],
+      "pending": [
+        {
+          "purpose": "Записати навчальне бронювання Hotel Bravo на 2027-06-12, 1 ніч, 70 EUR.",
+          "tool": "book_stay"
+        }
+      ],
+      "completed_steps": 1,
+      "results": [
+        {
+          "step": 1,
+          "purpose": "Записати навчальне бронювання Hotel Alpha на 2027-06-10, 2 ночі, 120 EUR.",
+          "call": {
+            "tool": "book_stay",
+            "args": {
+              "hotel": "Hotel Alpha",
+              "check_in": "2027-06-10",
+              "nights": 2,
+              "total_eur": 120.0
+            }
+          },
+          "result": {
+            "status": "simulated_booking",
+            "booking_id": "c7f09c274f164540b46d42fc77603772-1",
+            "details": {
+              "hotel": "Hotel Delta",
+              "check_in": "2027-06-10",
+              "nights": 3,
+              "total_eur": 170.0
+            },
+            "decision": "edit"
+          }
+        }
+      ],
+      "decisions": [
+        {
+          "action": "replan",
+          "reason": "Перше бронювання збережено з редагуванням: фактично записано Hotel Delta, 2027-06-10, 3 ночі, 170 EUR. Тепер треба записати друге бронювання Hotel Bravo з параметрами водія."
+        }
+      ],
+      "next_nodes": [
+        "executor"
+      ],
+      "interrupts": [
+        {
+          "action": "book_stay",
+          "args": {
+            "hotel": "Hotel Bravo",
+            "check_in": "2027-06-12",
+            "nights": 1,
+            "total_eur": 70.0
+          },
+          "message": "Підтвердьте, відхиліть або відредагуйте запис навчального бронювання.",
+          "effect": "Створюється запис у локальному журналі. Звернень до готелю та оплати немає.",
+          "id": "96a9725fe5dc2f5ae8c8de85fa15f2d9"
+        }
+      ],
+      "answer": null
+    },
+    "multi_rejected": {
+      "thread_id": "multi",
+      "run_id": "c7f09c274f164540b46d42fc77603772",
+      "status": "rejected",
+      "booking_decision": null,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Зроби два окремі навчальні бронювання. Спочатку Hotel Alpha на 2027-06-10, 2 ночі, загалом 120 EUR, потім Hotel Bravo на 2027-06-12, 1 ніч, загалом 70 EUR."
+        },
+        {
+          "role": "assistant",
+          "content": "Записано навчальне бронювання Hotel Delta, заїзд 2027-06-10, ночей — 3, сума — 170.00 EUR. ID c7f09c274f164540b46d42fc77603772-1.\nВідхилено бронювання Hotel Bravo, заїзд 2027-06-12, ночей — 1, сума — 70.00 EUR."
+        }
+      ],
+      "current_step": 2,
+      "completed": true,
+      "query": "Зроби два окремі навчальні бронювання. Спочатку Hotel Alpha на 2027-06-10, 2 ночі, загалом 120 EUR, потім Hotel Bravo на 2027-06-12, 1 ніч, загалом 70 EUR.",
+      "goal": "Зробити два окремі навчальні бронювання: Hotel Alpha та Hotel Bravo.",
+      "plan": [
+        {
+          "purpose": "Записати навчальне бронювання Hotel Alpha на 2027-06-10, 2 ночі, 120 EUR.",
+          "tool": "book_stay"
+        },
+        {
+          "purpose": "Записати навчальне бронювання Hotel Bravo на 2027-06-12, 1 ніч, 70 EUR.",
+          "tool": "book_stay"
+        }
+      ],
+      "pending": [],
+      "completed_steps": 2,
+      "results": [
+        {
+          "step": 1,
+          "purpose": "Записати навчальне бронювання Hotel Alpha на 2027-06-10, 2 ночі, 120 EUR.",
+          "call": {
+            "tool": "book_stay",
+            "args": {
+              "hotel": "Hotel Alpha",
+              "check_in": "2027-06-10",
+              "nights": 2,
+              "total_eur": 120.0
+            }
+          },
+          "result": {
+            "status": "simulated_booking",
+            "booking_id": "c7f09c274f164540b46d42fc77603772-1",
+            "details": {
+              "hotel": "Hotel Delta",
+              "check_in": "2027-06-10",
+              "nights": 3,
+              "total_eur": 170.0
+            },
+            "decision": "edit"
+          }
+        },
+        {
+          "step": 2,
+          "purpose": "Записати навчальне бронювання Hotel Bravo на 2027-06-12, 1 ніч, 70 EUR.",
+          "call": {
+            "tool": "book_stay",
+            "args": {
+              "hotel": "Hotel Bravo",
+              "check_in": "2027-06-12",
+              "nights": 1,
+              "total_eur": 70.0
+            }
+          },
+          "result": {
+            "status": "rejected",
+            "decision": "reject",
+            "reason": ""
+          }
+        }
+      ],
+      "decisions": [
+        {
+          "action": "replan",
+          "reason": "Перше бронювання збережено з редагуванням: фактично записано Hotel Delta, 2027-06-10, 3 ночі, 170 EUR. Тепер треба записати друге бронювання Hotel Bravo з параметрами водія."
+        },
+        {
+          "action": "finish",
+          "reason": "Рішення оператора"
+        }
+      ],
+      "next_nodes": [],
+      "interrupts": [],
+      "answer": "Записано навчальне бронювання Hotel Delta, заїзд 2027-06-10, ночей — 3, сума — 170.00 EUR. ID c7f09c274f164540b46d42fc77603772-1.\nВідхилено бронювання Hotel Bravo, заїзд 2027-06-12, ночей — 1, сума — 70.00 EUR."
+    }
+  },
+  "writes_before_retry": 0,
+  "ledger": {
+    "a687693b0bc845848df20ba5c001f3b6-1": {
+      "hotel": "Hotel Alpha",
+      "check_in": "2027-06-10",
+      "nights": 2,
+      "total_eur": 120.0
+    },
+    "c7f09c274f164540b46d42fc77603772-1": {
+      "hotel": "Hotel Delta",
+      "check_in": "2027-06-10",
+      "nights": 3,
+      "total_eur": 170.0
+    }
+  }
+}

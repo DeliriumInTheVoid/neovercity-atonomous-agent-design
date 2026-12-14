@@ -1,0 +1,179 @@
+{
+  "model": "Qwen3.8-27B-Q6_K",
+  "qdrant": {
+    "version": "1.18.2",
+    "client": "1.18.0",
+    "fastembed": "0.9.1",
+    "collection": "hw2-road-trip-minilm-a379c89b9052c3ab",
+    "vectors": {
+      "size": 384,
+      "distance": "Cosine"
+    },
+    "points_after_restart": 10
+  },
+  "guide": {
+    "thread_id": "qdrant-guide",
+    "run_id": "04e7ff905cfe43c9bde348786cb109a9",
+    "status": "finished",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Що перевірити щодо Зеленої картки та автострахування перед міжнародною автоподорожжю? Дай загальну довідку."
+      },
+      {
+        "role": "assistant",
+        "content": "Загальна довідка: перед міжнародною автоподорожжю уточни у свого страховальника, чи діє поліс у кожній країні транзиту та в країні призначення. Зберігай страховий сертифікат і перевіряй, чи потрібна в конкретній країні Зелена картка або інший документ, що підтверджує страхування цивільної відповідальності. Також тримай під рукою контактні дані служби дорожньої допомоги, зазначені в полісі. Це загальна рекомендація; актуальні вимоги кожної країни варто перевірити окремо."
+      }
+    ],
+    "current_step": 1,
+    "completed": true,
+    "query": "Що перевірити щодо Зеленої картки та автострахування перед міжнародною автоподорожжю? Дай загальну довідку.",
+    "goal": "Отримати загальну довідку про перевірку Зеленої картки та автострахування перед міжнародною автоподорожжю",
+    "plan": [
+      {
+        "purpose": "Знайти загальну довідку про вимоги до Зеленої картки та автострахування перед міжнародною поїздкою",
+        "tool": "search_knowledge"
+      }
+    ],
+    "pending": [],
+    "completed_steps": 1,
+    "results": [
+      {
+        "step": 1,
+        "purpose": "Знайти загальну довідку про вимоги до Зеленої картки та автострахування перед міжнародною поїздкою",
+        "call": {
+          "tool": "search_knowledge",
+          "args": {
+            "query": "Green Card insurance and car insurance checklist before international road trip"
+          }
+        },
+        "result": {
+          "status": "ok",
+          "provider": "Qdrant",
+          "query": "Green Card insurance and car insurance checklist before international road trip",
+          "collection_size": 10,
+          "documents": [
+            {
+              "id": "motor-insurance",
+              "title": "Motor insurance and proof of coverage",
+              "text": "Ask your motor insurer to confirm coverage for every transit country as well as the destination. Carry the insurance certificate and check whether any country requires a Green Card or other proof of third-party cover. Keep roadside assistance contact details with the policy.",
+              "source": "https://europa.eu/youreurope/citizens/vehicles/insurance/validity/index_en.htm",
+              "distance": 0.4151
+            },
+            {
+              "id": "vehicle-registration",
+              "title": "Vehicle registration papers",
+              "text": "Keep the vehicle registration certificate accessible during a foreign trip. If the vehicle is leased, rented or borrowed, confirm with the owner and relevant authorities what additional proof of permission you need to drive it across borders.",
+              "source": "https://europa.eu/youreurope/citizens/vehicles/registration/formalities/index_en.htm",
+              "distance": 0.5909
+            },
+            {
+              "id": "accommodation",
+              "title": "Road trip accommodation checklist",
+              "text": "Before accepting a hotel offer, check the full price, cancellation conditions and reception hours. Verify parking availability, vehicle height limits and access to the hotel if it is inside a restricted zone. Save the written terms for changes during the trip.",
+              "source": "https://www.eccnet.eu/consumer-rights/what-are-my-consumer-rights/travel-and-passenger-rights/accommodation/hotels",
+              "distance": 0.5929
+            }
+          ]
+        }
+      }
+    ],
+    "decisions": [
+      {
+        "action": "finish",
+        "reason": "Довідку отримано; можна сформулювати самодостатню відповідь українською."
+      }
+    ],
+    "next_nodes": [],
+    "interrupts": [],
+    "answer": "Загальна довідка: перед міжнародною автоподорожжю уточни у свого страховальника, чи діє поліс у кожній країні транзиту та в країні призначення. Зберігай страховий сертифікат і перевіряй, чи потрібна в конкретній країні Зелена картка або інший документ, що підтверджує страхування цивільної відповідальності. Також тримай під рукою контактні дані служби дорожньої допомоги, зазначені в полісі. Це загальна рекомендація; актуальні вимоги кожної країни варто перевірити окремо."
+  },
+  "drive": {
+    "thread_id": "qdrant-drive",
+    "run_id": "afd6780b87204f94ad32cae79c22d3b0",
+    "status": "finished",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Розрахуй автошлях з Надьканіжі (довгота 16.991, широта 46.455) до Чаковця (довгота 16.435, широта 46.389) за цими координатами. Назви відстань, тривалість і країни."
+      },
+      {
+        "role": "assistant",
+        "content": "Маршрут Надьканіжа → Чаковець\nOpenRouteService розрахував 54.63 км, орієнтовно 43.3 хв.\nЗа локальними полігонами маршрут проходить через HU → HR.\nГеометричний перетин HU → HR (46.412039, 16.700923).\nНазви доріг і поточні дорожні роботи у відповіді маршрутизатора відсутні."
+      }
+    ],
+    "current_step": 1,
+    "completed": true,
+    "query": "Розрахуй автошлях з Надьканіжі (довгота 16.991, широта 46.455) до Чаковця (довгота 16.435, широта 46.389) за цими координатами. Назви відстань, тривалість і країни.",
+    "goal": "Розрахувати автомобільний маршрут з Надьканіжі до Чаковця за заданими координатами та назвати відстань, тривалість і країни.",
+    "plan": [
+      {
+        "purpose": "Обчислити автошлях між заданими координатами та отримати відстань, час і країни.",
+        "tool": "plan_route"
+      }
+    ],
+    "pending": [],
+    "completed_steps": 1,
+    "results": [
+      {
+        "step": 1,
+        "purpose": "Обчислити автошлях між заданими координатами та отримати відстань, час і країни.",
+        "call": {
+          "tool": "plan_route",
+          "args": {
+            "origin": {
+              "label": "Надьканіжа",
+              "longitude": 16.991,
+              "latitude": 46.455
+            },
+            "destination": {
+              "label": "Чаковець",
+              "longitude": 16.435,
+              "latitude": 46.389
+            },
+            "via": []
+          }
+        },
+        "result": {
+          "status": "ok",
+          "waypoints": [
+            {
+              "label": "Надьканіжа",
+              "longitude": 16.991,
+              "latitude": 46.455
+            },
+            {
+              "label": "Чаковець",
+              "longitude": 16.435,
+              "latitude": 46.389
+            }
+          ],
+          "distance_km": 54.63,
+          "duration_minutes": 43.3,
+          "source": "openrouteservice",
+          "countries": [
+            "HU",
+            "HR"
+          ],
+          "border_crossings": [
+            {
+              "from": "HU",
+              "to": "HR",
+              "longitude": 16.700923,
+              "latitude": 46.412039
+            }
+          ]
+        }
+      }
+    ],
+    "decisions": [
+      {
+        "action": "finish",
+        "reason": "Маршрут розраховано: є відстань, тривалість і країни. Мета досягнута."
+      }
+    ],
+    "next_nodes": [],
+    "interrupts": [],
+    "answer": "Маршрут Надьканіжа → Чаковець\nOpenRouteService розрахував 54.63 км, орієнтовно 43.3 хв.\nЗа локальними полігонами маршрут проходить через HU → HR.\nГеометричний перетин HU → HR (46.412039, 16.700923).\nНазви доріг і поточні дорожні роботи у відповіді маршрутизатора відсутні."
+  }
+}

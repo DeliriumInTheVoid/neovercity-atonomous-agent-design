@@ -2,7 +2,8 @@
   "$schema": "https://langgra.ph/schema.json",
   "dependencies": ["."],
   "graphs": {
-    "hw_01": "hw1_react_agent.studio:make_graph"
+    "hw_01": "hw1_react_agent.studio:make_graph",
+    "hw_02": "hw2_plan_and_execute.studio:make_graph"
   },
   "env": ".env"
 }

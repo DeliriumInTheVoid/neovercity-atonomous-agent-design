@@ -1,0 +1,710 @@
+{
+  "model": "OpenAI-compatible fixture",
+  "http_services": "fixtures",
+  "knowledge": "ChromaDB + MiniLM",
+  "before": {
+    "pid": 44288,
+    "route": {
+      "thread_id": "route",
+      "run_id": "8312c0b3512c4b85a53d13861159137e",
+      "status": "paused",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Знайди маршрут Будапешт [19.04, 47.50] — Сегед і перевір дорожні роботи."
+        }
+      ],
+      "current_step": 1,
+      "completed": false,
+      "query": "Знайди маршрут Будапешт [19.04, 47.50] — Сегед і перевір дорожні роботи.",
+      "goal": "Знайди маршрут Будапешт [19.04, 47.50] — Сегед і перевір дорожні роботи.",
+      "plan": [
+        {
+          "purpose": "Знайти координати Сегеда",
+          "tool": "search_web"
+        },
+        {
+          "purpose": "Розрахувати маршрут",
+          "tool": "plan_route"
+        },
+        {
+          "purpose": "Перевірити дорожні роботи",
+          "tool": "search_web"
+        }
+      ],
+      "pending": [
+        {
+          "purpose": "Розрахувати маршрут",
+          "tool": "plan_route"
+        },
+        {
+          "purpose": "Перевірити дорожні роботи",
+          "tool": "search_web"
+        }
+      ],
+      "completed_steps": 1,
+      "results": [
+        {
+          "step": 1,
+          "purpose": "Знайти координати Сегеда",
+          "call": {
+            "tool": "search_web",
+            "args": {
+              "query": "Szeged Hungary",
+              "language": "en",
+              "mode": "coordinates"
+            }
+          },
+          "result": {
+            "status": "ok",
+            "provider": "Wikipedia",
+            "query": "Szeged Hungary",
+            "sources": [
+              {
+                "url": "https://en.wikipedia.org/wiki/Szeged",
+                "coordinates": {
+                  "label": "Szeged",
+                  "longitude": 20.14,
+                  "latitude": 46.25
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "decisions": [],
+      "next_nodes": [
+        "replanner"
+      ],
+      "interrupts": [],
+      "answer": null
+    },
+    "knowledge": {
+      "thread_id": "knowledge",
+      "run_id": "c06485a974954b09b204bb613bdd81a1",
+      "status": "finished",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Що перевірити щодо Зеленої картки перед автоподорожжю?"
+        },
+        {
+          "role": "assistant",
+          "content": "Перевірте покриття всіх країн зі страховиком. Джерело https://europa.eu/youreurope/citizens/vehicles/insurance/validity/index_en.htm"
+        }
+      ],
+      "current_step": 1,
+      "completed": true,
+      "query": "Що перевірити щодо Зеленої картки перед автоподорожжю?",
+      "goal": "Що перевірити щодо Зеленої картки перед автоподорожжю?",
+      "plan": [
+        {
+          "purpose": "Знайти довідку зі страхування",
+          "tool": "search_knowledge"
+        }
+      ],
+      "pending": [],
+      "completed_steps": 1,
+      "results": [
+        {
+          "step": 1,
+          "purpose": "Знайти довідку зі страхування",
+          "call": {
+            "tool": "search_knowledge",
+            "args": {
+              "query": "what Green Card proves motor insurance abroad"
+            }
+          },
+          "result": {
+            "status": "ok",
+            "query": "what Green Card proves motor insurance abroad",
+            "collection_size": 10,
+            "documents": [
+              {
+                "id": "motor-insurance",
+                "text": "Ask your motor insurer to confirm coverage for every transit country as well as the destination. Carry the insurance certificate and check whether any country requires a Green Card or other proof of third-party cover. Keep roadside assistance contact details with the policy.",
+                "distance": 0.34,
+                "title": "Motor insurance and proof of coverage",
+                "source": "https://europa.eu/youreurope/citizens/vehicles/insurance/validity/index_en.htm"
+              },
+              {
+                "id": "vehicle-registration",
+                "text": "Keep the vehicle registration certificate accessible during a foreign trip. If the vehicle is leased, rented or borrowed, confirm with the owner and relevant authorities what additional proof of permission you need to drive it across borders.",
+                "distance": 0.5579,
+                "title": "Vehicle registration papers",
+                "source": "https://europa.eu/youreurope/citizens/vehicles/registration/formalities/index_en.htm"
+              },
+              {
+                "id": "driving-licence",
+                "text": "Before departure, check whether each country recognises the licence issued by your home country. Also ask whether an international driving permit or a translation is needed. Carry the original licence and check how long it is valid for the planned stay.",
+                "distance": 0.6265,
+                "title": "Driving licences abroad",
+                "source": "https://europa.eu/youreurope/citizens/vehicles/driving-licence/driving-licence-exchange-recognition/index_en.htm"
+              }
+            ]
+          }
+        }
+      ],
+      "decisions": [
+        {
+          "action": "finish",
+          "reason": "Заплановані дані зібрано."
+        }
+      ],
+      "next_nodes": [],
+      "interrupts": [],
+      "answer": "Перевірте покриття всіх країн зі страховиком. Джерело https://europa.eu/youreurope/citizens/vehicles/insurance/validity/index_en.htm"
+    },
+    "bookings": {
+      "approve": {
+        "thread_id": "approve",
+        "run_id": "011a4677dc714ad0a61c678f1e6e0594",
+        "status": "awaiting_approval",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Забронюй Навчальний готель на 2027-06-10, 2 ночі, 120 EUR."
+          }
+        ],
+        "current_step": 0,
+        "completed": false,
+        "query": "Забронюй Навчальний готель на 2027-06-10, 2 ночі, 120 EUR.",
+        "goal": "Забронюй Навчальний готель на 2027-06-10, 2 ночі, 120 EUR.",
+        "plan": [
+          {
+            "purpose": "Підготувати бронювання",
+            "tool": "book_stay"
+          }
+        ],
+        "pending": [
+          {
+            "purpose": "Підготувати бронювання",
+            "tool": "book_stay"
+          }
+        ],
+        "completed_steps": 0,
+        "results": [],
+        "decisions": [],
+        "next_nodes": [
+          "executor"
+        ],
+        "interrupts": [
+          {
+            "action": "book_stay",
+            "args": {
+              "hotel": "Навчальний готель",
+              "check_in": "2027-06-10",
+              "nights": 2,
+              "total_eur": 120.0
+            },
+            "message": "Підтвердьте, відхиліть або відредагуйте запис навчального бронювання.",
+            "effect": "Створюється запис у локальному журналі. Звернень до готелю та оплати немає.",
+            "id": "30dd00fbf095fa1ff6bcb3285dd7ce02"
+          }
+        ],
+        "answer": null
+      },
+      "reject": {
+        "thread_id": "reject",
+        "run_id": "1828def3a0d844a7a53e8dc18518ed6c",
+        "status": "awaiting_approval",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Забронюй Навчальний готель на 2027-06-10, 2 ночі, 120 EUR."
+          }
+        ],
+        "current_step": 0,
+        "completed": false,
+        "query": "Забронюй Навчальний готель на 2027-06-10, 2 ночі, 120 EUR.",
+        "goal": "Забронюй Навчальний готель на 2027-06-10, 2 ночі, 120 EUR.",
+        "plan": [
+          {
+            "purpose": "Підготувати бронювання",
+            "tool": "book_stay"
+          }
+        ],
+        "pending": [
+          {
+            "purpose": "Підготувати бронювання",
+            "tool": "book_stay"
+          }
+        ],
+        "completed_steps": 0,
+        "results": [],
+        "decisions": [],
+        "next_nodes": [
+          "executor"
+        ],
+        "interrupts": [
+          {
+            "action": "book_stay",
+            "args": {
+              "hotel": "Навчальний готель",
+              "check_in": "2027-06-10",
+              "nights": 2,
+              "total_eur": 120.0
+            },
+            "message": "Підтвердьте, відхиліть або відредагуйте запис навчального бронювання.",
+            "effect": "Створюється запис у локальному журналі. Звернень до готелю та оплати немає.",
+            "id": "67eecc835b0597fa9e9029ce6146353c"
+          }
+        ],
+        "answer": null
+      },
+      "edit": {
+        "thread_id": "edit",
+        "run_id": "e4383766b62241b5aeca9a244a7bd6c1",
+        "status": "awaiting_approval",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Забронюй Навчальний готель на 2027-06-10, 2 ночі, 120 EUR."
+          }
+        ],
+        "current_step": 0,
+        "completed": false,
+        "query": "Забронюй Навчальний готель на 2027-06-10, 2 ночі, 120 EUR.",
+        "goal": "Забронюй Навчальний готель на 2027-06-10, 2 ночі, 120 EUR.",
+        "plan": [
+          {
+            "purpose": "Підготувати бронювання",
+            "tool": "book_stay"
+          }
+        ],
+        "pending": [
+          {
+            "purpose": "Підготувати бронювання",
+            "tool": "book_stay"
+          }
+        ],
+        "completed_steps": 0,
+        "results": [],
+        "decisions": [],
+        "next_nodes": [
+          "executor"
+        ],
+        "interrupts": [
+          {
+            "action": "book_stay",
+            "args": {
+              "hotel": "Навчальний готель",
+              "check_in": "2027-06-10",
+              "nights": 2,
+              "total_eur": 120.0
+            },
+            "message": "Підтвердьте, відхиліть або відредагуйте запис навчального бронювання.",
+            "effect": "Створюється запис у локальному журналі. Звернень до готелю та оплати немає.",
+            "id": "782cb56386297665d8bd78b52c50f3dd"
+          }
+        ],
+        "answer": null
+      }
+    },
+    "booking_writes": 0
+  },
+  "after": {
+    "pid": 47916,
+    "restored": {
+      "thread_id": "route",
+      "run_id": "8312c0b3512c4b85a53d13861159137e",
+      "status": "paused",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Знайди маршрут Будапешт [19.04, 47.50] — Сегед і перевір дорожні роботи."
+        }
+      ],
+      "current_step": 1,
+      "completed": false,
+      "query": "Знайди маршрут Будапешт [19.04, 47.50] — Сегед і перевір дорожні роботи.",
+      "goal": "Знайди маршрут Будапешт [19.04, 47.50] — Сегед і перевір дорожні роботи.",
+      "plan": [
+        {
+          "purpose": "Знайти координати Сегеда",
+          "tool": "search_web"
+        },
+        {
+          "purpose": "Розрахувати маршрут",
+          "tool": "plan_route"
+        },
+        {
+          "purpose": "Перевірити дорожні роботи",
+          "tool": "search_web"
+        }
+      ],
+      "pending": [
+        {
+          "purpose": "Розрахувати маршрут",
+          "tool": "plan_route"
+        },
+        {
+          "purpose": "Перевірити дорожні роботи",
+          "tool": "search_web"
+        }
+      ],
+      "completed_steps": 1,
+      "results": [
+        {
+          "step": 1,
+          "purpose": "Знайти координати Сегеда",
+          "call": {
+            "tool": "search_web",
+            "args": {
+              "query": "Szeged Hungary",
+              "language": "en",
+              "mode": "coordinates"
+            }
+          },
+          "result": {
+            "status": "ok",
+            "provider": "Wikipedia",
+            "query": "Szeged Hungary",
+            "sources": [
+              {
+                "url": "https://en.wikipedia.org/wiki/Szeged",
+                "coordinates": {
+                  "label": "Szeged",
+                  "longitude": 20.14,
+                  "latitude": 46.25
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "decisions": [],
+      "next_nodes": [
+        "replanner"
+      ],
+      "interrupts": [],
+      "answer": null
+    },
+    "route": {
+      "thread_id": "route",
+      "run_id": "8312c0b3512c4b85a53d13861159137e",
+      "status": "finished",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Знайди маршрут Будапешт [19.04, 47.50] — Сегед і перевір дорожні роботи."
+        },
+        {
+          "role": "assistant",
+          "content": "Маршрут Budapest → Szeged\nOpenRouteService розрахував 170 км, орієнтовно 110 хв.\nЗа локальними полігонами маршрут проходить через HU.\nНазви доріг і поточні дорожні роботи у відповіді маршрутизатора відсутні.\nКоординати Szeged — https://en.wikipedia.org/wiki/Szeged\n\nУ знайдених вебматеріалах немає підтвердження запитаних відомостей."
+        }
+      ],
+      "current_step": 3,
+      "completed": true,
+      "query": "Знайди маршрут Будапешт [19.04, 47.50] — Сегед і перевір дорожні роботи.",
+      "goal": "Знайди маршрут Будапешт [19.04, 47.50] — Сегед і перевір дорожні роботи.",
+      "plan": [
+        {
+          "purpose": "Знайти координати Сегеда",
+          "tool": "search_web"
+        },
+        {
+          "purpose": "Розрахувати маршрут",
+          "tool": "plan_route"
+        },
+        {
+          "purpose": "Перевірити дорожні роботи",
+          "tool": "search_web"
+        }
+      ],
+      "pending": [],
+      "completed_steps": 3,
+      "results": [
+        {
+          "step": 1,
+          "purpose": "Знайти координати Сегеда",
+          "call": {
+            "tool": "search_web",
+            "args": {
+              "query": "Szeged Hungary",
+              "language": "en",
+              "mode": "coordinates"
+            }
+          },
+          "result": {
+            "status": "ok",
+            "provider": "Wikipedia",
+            "query": "Szeged Hungary",
+            "sources": [
+              {
+                "url": "https://en.wikipedia.org/wiki/Szeged",
+                "coordinates": {
+                  "label": "Szeged",
+                  "longitude": 20.14,
+                  "latitude": 46.25
+                }
+              }
+            ]
+          }
+        },
+        {
+          "step": 2,
+          "purpose": "Розрахувати маршрут",
+          "call": {
+            "tool": "plan_route",
+            "args": {
+              "origin": {
+                "label": "Budapest",
+                "longitude": 19.04,
+                "latitude": 47.5
+              },
+              "destination": {
+                "label": "Szeged",
+                "longitude": 20.14,
+                "latitude": 46.25
+              },
+              "via": []
+            }
+          },
+          "result": {
+            "status": "ok",
+            "waypoints": [
+              {
+                "label": "Budapest",
+                "longitude": 19.04,
+                "latitude": 47.5
+              },
+              {
+                "label": "Szeged",
+                "longitude": 20.14,
+                "latitude": 46.25
+              }
+            ],
+            "distance_km": 170.0,
+            "duration_minutes": 110.0,
+            "source": "openrouteservice",
+            "countries": [
+              "HU"
+            ],
+            "border_crossings": []
+          }
+        },
+        {
+          "step": 3,
+          "purpose": "Перевірити повідомлення оператора для M5",
+          "call": {
+            "tool": "search_web",
+            "args": {
+              "query": "HU M5 roadworks",
+              "language": "en",
+              "mode": "web"
+            }
+          },
+          "result": {
+            "status": "no_results",
+            "provider": "SearXNG",
+            "query": "HU M5 roadworks",
+            "sources": []
+          }
+        }
+      ],
+      "decisions": [
+        {
+          "action": "continue",
+          "reason": "Заплановані дані зібрано."
+        },
+        {
+          "action": "replan",
+          "reason": "Уточнити пошук робіт за країною розрахованого маршруту."
+        },
+        {
+          "action": "finish",
+          "reason": "Заплановані дані зібрано."
+        }
+      ],
+      "next_nodes": [],
+      "interrupts": [],
+      "answer": "Маршрут Budapest → Szeged\nOpenRouteService розрахував 170 км, орієнтовно 110 хв.\nЗа локальними полігонами маршрут проходить через HU.\nНазви доріг і поточні дорожні роботи у відповіді маршрутизатора відсутні.\nКоординати Szeged — https://en.wikipedia.org/wiki/Szeged\n\nУ знайдених вебматеріалах немає підтвердження запитаних відомостей."
+    },
+    "bookings": {
+      "approve": {
+        "thread_id": "approve",
+        "run_id": "011a4677dc714ad0a61c678f1e6e0594",
+        "status": "finished",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Забронюй Навчальний готель на 2027-06-10, 2 ночі, 120 EUR."
+          },
+          {
+            "role": "assistant",
+            "content": "Навчальне бронювання записано. Сума 120.0 EUR."
+          }
+        ],
+        "current_step": 1,
+        "completed": true,
+        "query": "Забронюй Навчальний готель на 2027-06-10, 2 ночі, 120 EUR.",
+        "goal": "Забронюй Навчальний готель на 2027-06-10, 2 ночі, 120 EUR.",
+        "plan": [
+          {
+            "purpose": "Підготувати бронювання",
+            "tool": "book_stay"
+          }
+        ],
+        "pending": [],
+        "completed_steps": 1,
+        "results": [
+          {
+            "step": 1,
+            "purpose": "Підготувати бронювання",
+            "call": {
+              "tool": "book_stay",
+              "args": {
+                "hotel": "Навчальний готель",
+                "check_in": "2027-06-10",
+                "nights": 2,
+                "total_eur": 120.0
+              }
+            },
+            "result": {
+              "status": "simulated_booking",
+              "booking_id": "011a4677dc714ad0a61c678f1e6e0594-1",
+              "details": {
+                "hotel": "Навчальний готель",
+                "check_in": "2027-06-10",
+                "nights": 2,
+                "total_eur": 120.0
+              },
+              "decision": "approve"
+            }
+          }
+        ],
+        "decisions": [
+          {
+            "action": "finish",
+            "reason": "Заплановані дані зібрано."
+          }
+        ],
+        "next_nodes": [],
+        "interrupts": [],
+        "answer": "Навчальне бронювання записано. Сума 120.0 EUR."
+      },
+      "reject": {
+        "thread_id": "reject",
+        "run_id": "1828def3a0d844a7a53e8dc18518ed6c",
+        "status": "rejected",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Забронюй Навчальний готель на 2027-06-10, 2 ночі, 120 EUR."
+          },
+          {
+            "role": "assistant",
+            "content": "Оператор відхилив навчальне бронювання. Причина — Змінилися плани"
+          }
+        ],
+        "current_step": 1,
+        "completed": true,
+        "query": "Забронюй Навчальний готель на 2027-06-10, 2 ночі, 120 EUR.",
+        "goal": "Забронюй Навчальний готель на 2027-06-10, 2 ночі, 120 EUR.",
+        "plan": [
+          {
+            "purpose": "Підготувати бронювання",
+            "tool": "book_stay"
+          }
+        ],
+        "pending": [],
+        "completed_steps": 1,
+        "results": [
+          {
+            "step": 1,
+            "purpose": "Підготувати бронювання",
+            "call": {
+              "tool": "book_stay",
+              "args": {
+                "hotel": "Навчальний готель",
+                "check_in": "2027-06-10",
+                "nights": 2,
+                "total_eur": 120.0
+              }
+            },
+            "result": {
+              "status": "rejected",
+              "decision": "reject",
+              "reason": "Змінилися плани"
+            }
+          }
+        ],
+        "decisions": [
+          {
+            "action": "finish",
+            "reason": "Рішення оператора"
+          }
+        ],
+        "next_nodes": [],
+        "interrupts": [],
+        "answer": "Оператор відхилив навчальне бронювання. Причина — Змінилися плани"
+      },
+      "edit": {
+        "thread_id": "edit",
+        "run_id": "e4383766b62241b5aeca9a244a7bd6c1",
+        "status": "finished",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Забронюй Навчальний готель на 2027-06-10, 2 ночі, 120 EUR."
+          },
+          {
+            "role": "assistant",
+            "content": "Навчальне бронювання записано. Сума 170.0 EUR."
+          }
+        ],
+        "current_step": 1,
+        "completed": true,
+        "query": "Забронюй Навчальний готель на 2027-06-10, 2 ночі, 120 EUR.",
+        "goal": "Забронюй Навчальний готель на 2027-06-10, 2 ночі, 120 EUR.",
+        "plan": [
+          {
+            "purpose": "Підготувати бронювання",
+            "tool": "book_stay"
+          }
+        ],
+        "pending": [],
+        "completed_steps": 1,
+        "results": [
+          {
+            "step": 1,
+            "purpose": "Підготувати бронювання",
+            "call": {
+              "tool": "book_stay",
+              "args": {
+                "hotel": "Навчальний готель",
+                "check_in": "2027-06-10",
+                "nights": 2,
+                "total_eur": 120.0
+              }
+            },
+            "result": {
+              "status": "simulated_booking",
+              "booking_id": "e4383766b62241b5aeca9a244a7bd6c1-1",
+              "details": {
+                "hotel": "Навчальний готель",
+                "check_in": "2027-06-10",
+                "nights": 3,
+                "total_eur": 170.0
+              },
+              "decision": "edit"
+            }
+          }
+        ],
+        "decisions": [
+          {
+            "action": "finish",
+            "reason": "Заплановані дані зібрано."
+          }
+        ],
+        "next_nodes": [],
+        "interrupts": [],
+        "answer": "Навчальне бронювання записано. Сума 170.0 EUR."
+      }
+    },
+    "booking_writes": 2,
+    "invalid_edit_preserved_interrupt": true,
+    "booking_retry_was_idempotent": true
+  }
+}

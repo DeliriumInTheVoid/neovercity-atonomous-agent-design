@@ -1,0 +1,557 @@
+{
+  "model": "Qwen3.8-27B-Q6_K",
+  "routing_service": "openrouteservice",
+  "search_service": "SearXNG",
+  "knowledge": {
+    "thread_id": "knowledge",
+    "run_id": "e89d6d1288dd48c4b9dab18769fa10ea",
+    "status": "finished",
+    "query": "Що перевірити щодо Зеленої картки та автострахування перед міжнародною автоподорожжю? Дай загальну довідку.",
+    "goal": "Отримати загальну довідку про перевірку Зеленої картки та автострахування перед міжнародною автоподорожжю",
+    "plan": [
+      {
+        "purpose": "Знайти загальну довідку про вимоги до Зеленої картки та автострахування перед міжнародною поїздкою",
+        "tool": "search_knowledge"
+      }
+    ],
+    "pending": [],
+    "completed_steps": 1,
+    "results": [
+      {
+        "step": 1,
+        "purpose": "Знайти загальну довідку про вимоги до Зеленої картки та автострахування перед міжнародною поїздкою",
+        "call": {
+          "tool": "search_knowledge",
+          "args": {
+            "query": "Green Card motor insurance international car trip checklist requirements coverage validity documents"
+          }
+        },
+        "result": {
+          "status": "ok",
+          "query": "Green Card motor insurance international car trip checklist requirements coverage validity documents",
+          "collection_size": 10,
+          "documents": [
+            {
+              "id": "motor-insurance",
+              "text": "Ask your motor insurer to confirm coverage for every transit country as well as the destination. Carry the insurance certificate and check whether any country requires a Green Card or other proof of third-party cover. Keep roadside assistance contact details with the policy.",
+              "distance": 0.3975,
+              "title": "Motor insurance and proof of coverage",
+              "source": "https://europa.eu/youreurope/citizens/vehicles/insurance/validity/index_en.htm"
+            },
+            {
+              "id": "vehicle-registration",
+              "text": "Keep the vehicle registration certificate accessible during a foreign trip. If the vehicle is leased, rented or borrowed, confirm with the owner and relevant authorities what additional proof of permission you need to drive it across borders.",
+              "distance": 0.5752,
+              "source": "https://europa.eu/youreurope/citizens/vehicles/registration/formalities/index_en.htm",
+              "title": "Vehicle registration papers"
+            },
+            {
+              "id": "driving-licence",
+              "text": "Before departure, check whether each country recognises the licence issued by your home country. Also ask whether an international driving permit or a translation is needed. Carry the original licence and check how long it is valid for the planned stay.",
+              "distance": 0.5995,
+              "title": "Driving licences abroad",
+              "source": "https://europa.eu/youreurope/citizens/vehicles/driving-licence/driving-licence-exchange-recognition/index_en.htm"
+            }
+          ]
+        }
+      }
+    ],
+    "decisions": [
+      {
+        "action": "finish",
+        "reason": "Запит був на загальну довідку, і інструмент повернув відповідні матеріали. Можна дати самодостатню відповідь українською з посиланнями."
+      }
+    ],
+    "next_nodes": [],
+    "interrupts": [],
+    "answer": "Ось загальна довідка, що перевірити щодо Зеленої картки та автострахування перед міжнародною автоподорожжю:\n\n1. **Підтвердіть покриття у страховика** — уточніть, чи діє ваша поліса автострахування в кожній країні транзиту та в країні призначення.\n2. **З’ясуйте, чи потрібна Зелена картка** — деякі країни вимагають саме Зеленої картки або іншого документа, що підтверджує наявність страхування цивільної відповідальності (third-party cover). Інші можуть приймати електронну версію або інший доказ.\n3. **Майте при собі страховий сертифікат** — носіть документ, що підтверджує страхування, під час поїздки.\n4. **Збережіть контакти дорожньої допомоги** — мати під рукою номери служб roadside assistance, вказані в полісі.\n5. **Перевірте термін дії** — переконайтеся, що поліса діє на весь період поїздки.\n\n> ⚠️ Це загальна довідка. Конкретні вимоги залежать від країн, куди ви їдете. Для актуальних правил краще звернутися до свого страховика та офіційних джерел країн призначення.\n\nДжерела:\n- [Motor insurance and proof of coverage — Your Europe (EU)](https://europa.eu/youreurope/citizens/vehicles/insurance/validity/index_en.htm)\n- [Vehicle registration papers — Your Europe (EU)](https://europa.eu/youreurope/citizens/vehicles/registration/formalities/index_en.htm)\n- [Driving licences abroad — Your Europe (EU)](https://europa.eu/youreurope/citizens/vehicles/driving-licence/driving-licence-exchange-recognition/index_en.htm)"
+  },
+  "drive": {
+    "before": {
+      "thread_id": "drive",
+      "run_id": "8621f4915e904577bcc7d790613a22b1",
+      "status": "paused",
+      "query": "Розрахуй автошлях з Надьканіжі (довгота 16.991, широта 46.455) до Чаковця (довгота 16.435, широта 46.389) за цими координатами. Після розрахунку знайди офіційну сторінку оператора автомагістралей Хорватії про оплату доріг. Назви відстань, країни та фактично знайдені посилання.",
+      "goal": "Розрахувати автошлях Надьканіж — Чаковець за заданими координатами та знайти офіційну сторінку хорватського оператора автомагістралей про оплату доріг.",
+      "plan": [
+        {
+          "purpose": "Обчислити автомобільний маршрут за наданими координатами Надьканіж і Чаковця.",
+          "tool": "plan_route"
+        },
+        {
+          "purpose": "Знайти офіційну сторінку оператора хорватських автомагістралей (HAC) про оплату доріг/віньєтку.",
+          "tool": "search_web"
+        }
+      ],
+      "pending": [
+        {
+          "purpose": "Знайти офіційну сторінку оператора хорватських автомагістралей (HAC) про оплату доріг/віньєтку.",
+          "tool": "search_web"
+        }
+      ],
+      "completed_steps": 1,
+      "results": [
+        {
+          "step": 1,
+          "purpose": "Обчислити автомобільний маршрут за наданими координатами Надьканіж і Чаковця.",
+          "call": {
+            "tool": "plan_route",
+            "args": {
+              "origin": {
+                "label": "Надьканіж",
+                "longitude": 16.991,
+                "latitude": 46.455
+              },
+              "destination": {
+                "label": "Чаковець",
+                "longitude": 16.435,
+                "latitude": 46.389
+              },
+              "via": []
+            }
+          },
+          "result": {
+            "status": "ok",
+            "waypoints": [
+              {
+                "label": "Надьканіж",
+                "longitude": 16.991,
+                "latitude": 46.455
+              },
+              {
+                "label": "Чаковець",
+                "longitude": 16.435,
+                "latitude": 46.389
+              }
+            ],
+            "distance_km": 54.63,
+            "duration_minutes": 43.3,
+            "source": "openrouteservice",
+            "countries": [
+              "HU",
+              "HR"
+            ],
+            "border_crossings": [
+              {
+                "from": "HU",
+                "to": "HR",
+                "longitude": 16.700923,
+                "latitude": 46.412039
+              }
+            ]
+          }
+        }
+      ],
+      "decisions": [],
+      "next_nodes": [
+        "replanner"
+      ],
+      "interrupts": [],
+      "answer": null
+    },
+    "after": {
+      "thread_id": "drive",
+      "run_id": "8621f4915e904577bcc7d790613a22b1",
+      "status": "finished",
+      "query": "Розрахуй автошлях з Надьканіжі (довгота 16.991, широта 46.455) до Чаковця (довгота 16.435, широта 46.389) за цими координатами. Після розрахунку знайди офіційну сторінку оператора автомагістралей Хорватії про оплату доріг. Назви відстань, країни та фактично знайдені посилання.",
+      "goal": "Розрахувати автошлях Надьканіж — Чаковець за заданими координатами та знайти офіційну сторінку хорватського оператора автомагістралей про оплату доріг.",
+      "plan": [
+        {
+          "purpose": "Обчислити автомобільний маршрут за наданими координатами Надьканіж і Чаковця.",
+          "tool": "plan_route"
+        },
+        {
+          "purpose": "Знайти офіційну сторінку оператора хорватських автомагістралей (HAC) про оплату доріг/віньєтку.",
+          "tool": "search_web"
+        }
+      ],
+      "pending": [],
+      "completed_steps": 2,
+      "results": [
+        {
+          "step": 1,
+          "purpose": "Обчислити автомобільний маршрут за наданими координатами Надьканіж і Чаковця.",
+          "call": {
+            "tool": "plan_route",
+            "args": {
+              "origin": {
+                "label": "Надьканіж",
+                "longitude": 16.991,
+                "latitude": 46.455
+              },
+              "destination": {
+                "label": "Чаковець",
+                "longitude": 16.435,
+                "latitude": 46.389
+              },
+              "via": []
+            }
+          },
+          "result": {
+            "status": "ok",
+            "waypoints": [
+              {
+                "label": "Надьканіж",
+                "longitude": 16.991,
+                "latitude": 46.455
+              },
+              {
+                "label": "Чаковець",
+                "longitude": 16.435,
+                "latitude": 46.389
+              }
+            ],
+            "distance_km": 54.63,
+            "duration_minutes": 43.3,
+            "source": "openrouteservice",
+            "countries": [
+              "HU",
+              "HR"
+            ],
+            "border_crossings": [
+              {
+                "from": "HU",
+                "to": "HR",
+                "longitude": 16.700923,
+                "latitude": 46.412039
+              }
+            ]
+          }
+        },
+        {
+          "step": 2,
+          "purpose": "Знайти офіційну сторінку оператора хорватських автомагістралей (HAC) про оплату доріг/віньєтку.",
+          "call": {
+            "tool": "search_web",
+            "args": {
+              "query": "HAC Croatia official website motorway toll payment",
+              "language": "auto",
+              "mode": "web"
+            }
+          },
+          "result": {
+            "status": "ok",
+            "provider": "SearXNG",
+            "query": "HAC Croatia official website motorway toll payment",
+            "sources": [
+              {
+                "url": "https://www.hac.hr/en/toll",
+                "title": "Toll rates | Hrvatske autoceste",
+                "snippet": "Toll tariffs are VAT-inclusive. Pursuant to Article 87, paragraph 2 of the Roads Act, toll tariffs are determined by Hrvatske Autoceste d.o.o. with the consent of the Minister of the Sea, Transport and Infrastructure. On motorways in the Republic of Croatia both open and closed toll systems are in use."
+              },
+              {
+                "url": "https://www.hac.hr/en/toll/toll-rates",
+                "title": "Toll rates | Hrvatske autoceste",
+                "snippet": "Vehicle category Further to of the Toll Tariff Rulebook vehicles are classified into following categories: Motorcycles, motor tricycles and four wheeler motorcycles Motor vehicles with two axles, up to 1.90 m high a) Motor vehicles with two axles above 1.90 m, with the maximum authorised mass of 3,500 kg b) Motor vehicles of I and IA vehicle category towing a trailer, regardless of the number ..."
+              },
+              {
+                "url": "https://www.hac.hr/en/toll/etc?etc=1",
+                "title": "ETC | Hrvatske autoceste",
+                "snippet": "The ENC package can be used immediately to pay tolls on motorways managed by Hrvatske Autoceste d.o.o. (HAC). After the used toll amount, it is necessary to top ..."
+              }
+            ]
+          }
+        }
+      ],
+      "decisions": [
+        {
+          "action": "continue",
+          "reason": "Маршрут розраховано: 54,63 км, 43 хв, країни HU/HR. Тепер виконую наступний крок плану — пошук офіційної сторінки HAC про оплату доріг."
+        },
+        {
+          "action": "finish",
+          "reason": "Маршрут розраховано, офіційні сторінки HAC знайдено; можна дати самодостатню відповідь."
+        }
+      ],
+      "next_nodes": [],
+      "interrupts": [],
+      "answer": "Автошлях Надьканіж (46.455, 16.991) → Чаковець (46.389, 16.435) розраховано:\n\n- Відстань: 54,63 км\n- Орієнтовний час у дорозі: 43,3 хвилини\n- Країни маршруту: Угорщина (HU) та Хорватія (HR)\n- Перетин кордону: один, з Угорщини до Хорватії, приблизно на координатах 46.412039, 16.700923. Це лише геометрична точка перетину межі — назва та доступність конкретного пункту пропуску інструментом не підтверджено.\n- Джерело маршруту: OpenRouteService.\n\nОфіційні сторінки оператора хорватських автомагістралей Hrvatske Autoceste d.o.o. (HAC) про оплату доріг:\n- Основна сторінка про тарифи: https://www.hac.hr/en/toll\n- Детальні тарифи: https://www.hac.hr/en/toll/toll-rates\n- Про ETC/ENC: https://www.hac.hr/en/toll/etc?etc=1\n\nЗауваження: точні актуальні тарифи залежать від категорії транспортного засобу та системи оплати (open/closed); перевірте їх на наведених сторінках HAC перед поїздкою."
+    }
+  },
+  "bookings": {
+    "approve": {
+      "before": {
+        "thread_id": "stay-approve",
+        "run_id": "339fe632467c438cbccd26ade76127b7",
+        "status": "awaiting_approval",
+        "query": "Забронюй Навчальний готель. Заїзд 2027-06-10, 2 ночі, повна вартість 120 EUR. Це навчальна симуляція.",
+        "goal": "Зробити навчальне бронювання Навчального готелю на 2 ночі з заїздом 2027-06-10 за 120 EUR.",
+        "plan": [
+          {
+            "purpose": "Записати навчальне бронювання за вказаними параметрами.",
+            "tool": "book_stay"
+          }
+        ],
+        "pending": [
+          {
+            "purpose": "Записати навчальне бронювання за вказаними параметрами.",
+            "tool": "book_stay"
+          }
+        ],
+        "completed_steps": 0,
+        "results": [],
+        "decisions": [],
+        "next_nodes": [
+          "executor"
+        ],
+        "interrupts": [
+          {
+            "id": "4c882dd7c84af7780dcd4d13870bb20b",
+            "action": "book_stay",
+            "args": {
+              "hotel": "Навчальний готель",
+              "check_in": "2027-06-10",
+              "nights": 2,
+              "total_eur": 120.0
+            },
+            "message": "Підтвердьте, відхиліть або відредагуйте запис навчального бронювання.",
+            "effect": "Створюється запис у локальному журналі. Звернень до готелю та оплати немає."
+          }
+        ],
+        "answer": null
+      },
+      "after": {
+        "thread_id": "stay-approve",
+        "run_id": "339fe632467c438cbccd26ade76127b7",
+        "status": "finished",
+        "query": "Забронюй Навчальний готель. Заїзд 2027-06-10, 2 ночі, повна вартість 120 EUR. Це навчальна симуляція.",
+        "goal": "Зробити навчальне бронювання Навчального готелю на 2 ночі з заїздом 2027-06-10 за 120 EUR.",
+        "plan": [
+          {
+            "purpose": "Записати навчальне бронювання за вказаними параметрами.",
+            "tool": "book_stay"
+          }
+        ],
+        "pending": [],
+        "completed_steps": 1,
+        "results": [
+          {
+            "step": 1,
+            "purpose": "Записати навчальне бронювання за вказаними параметрами.",
+            "call": {
+              "tool": "book_stay",
+              "args": {
+                "hotel": "Навчальний готель",
+                "check_in": "2027-06-10",
+                "nights": 2,
+                "total_eur": 120.0
+              }
+            },
+            "result": {
+              "status": "simulated_booking",
+              "booking_id": "339fe632467c438cbccd26ade76127b7-1",
+              "details": {
+                "hotel": "Навчальний готель",
+                "check_in": "2027-06-10",
+                "nights": 2,
+                "total_eur": 120.0
+              },
+              "decision": "approve"
+            }
+          }
+        ],
+        "decisions": [
+          {
+            "action": "finish",
+            "reason": "Навчальне бронювання успішно записано, усі параметри збігаються з запитом."
+          }
+        ],
+        "next_nodes": [],
+        "interrupts": [],
+        "answer": "Навчальне бронювання записано локально (симуляція).\n\n- Готель: Навчальний готель\n- Заїзд: 2027-06-10\n- Ночей: 2\n- Повна вартість: 120 EUR\n- Ідентифікатор бронювання: 339fe632467c438cbccd26ade76127b7-1\n\nЦе лише навчальний запис — реальна оплата чи підтвердження в системі готелю не відбуваються."
+      }
+    },
+    "reject": {
+      "before": {
+        "thread_id": "stay-reject",
+        "run_id": "5cb4f4e7c756401fad812f6411ef00de",
+        "status": "awaiting_approval",
+        "query": "Забронюй Навчальний готель. Заїзд 2027-06-10, 2 ночі, повна вартість 120 EUR. Це навчальна симуляція.",
+        "goal": "Зробити навчальне бронювання Навчального готелю на 2 ночі з заїздом 2027-06-10 за 120 EUR.",
+        "plan": [
+          {
+            "purpose": "Записати навчальне бронювання за вказаними параметрами.",
+            "tool": "book_stay"
+          }
+        ],
+        "pending": [
+          {
+            "purpose": "Записати навчальне бронювання за вказаними параметрами.",
+            "tool": "book_stay"
+          }
+        ],
+        "completed_steps": 0,
+        "results": [],
+        "decisions": [],
+        "next_nodes": [
+          "executor"
+        ],
+        "interrupts": [
+          {
+            "id": "b760da63d364acd4c30dfad9f102d8b5",
+            "action": "book_stay",
+            "args": {
+              "hotel": "Навчальний готель",
+              "check_in": "2027-06-10",
+              "nights": 2,
+              "total_eur": 120.0
+            },
+            "message": "Підтвердьте, відхиліть або відредагуйте запис навчального бронювання.",
+            "effect": "Створюється запис у локальному журналі. Звернень до готелю та оплати немає."
+          }
+        ],
+        "answer": null
+      },
+      "after": {
+        "thread_id": "stay-reject",
+        "run_id": "5cb4f4e7c756401fad812f6411ef00de",
+        "status": "rejected",
+        "query": "Забронюй Навчальний готель. Заїзд 2027-06-10, 2 ночі, повна вартість 120 EUR. Це навчальна симуляція.",
+        "goal": "Зробити навчальне бронювання Навчального готелю на 2 ночі з заїздом 2027-06-10 за 120 EUR.",
+        "plan": [
+          {
+            "purpose": "Записати навчальне бронювання за вказаними параметрами.",
+            "tool": "book_stay"
+          }
+        ],
+        "pending": [],
+        "completed_steps": 1,
+        "results": [
+          {
+            "step": 1,
+            "purpose": "Записати навчальне бронювання за вказаними параметрами.",
+            "call": {
+              "tool": "book_stay",
+              "args": {
+                "hotel": "Навчальний готель",
+                "check_in": "2027-06-10",
+                "nights": 2,
+                "total_eur": 120.0
+              }
+            },
+            "result": {
+              "status": "rejected",
+              "decision": "reject",
+              "reason": "Змінилися плани"
+            }
+          }
+        ],
+        "decisions": [
+          {
+            "action": "finish",
+            "reason": "Рішення оператора"
+          }
+        ],
+        "next_nodes": [],
+        "interrupts": [],
+        "answer": "Оператор відхилив навчальне бронювання. Причина — Змінилися плани"
+      }
+    },
+    "edit": {
+      "before": {
+        "thread_id": "stay-edit",
+        "run_id": "83efbb6a1f494ee5a77330e8c61b2452",
+        "status": "awaiting_approval",
+        "query": "Забронюй Навчальний готель. Заїзд 2027-06-10, 2 ночі, повна вартість 120 EUR. Це навчальна симуляція.",
+        "goal": "Зробити навчальне бронювання Навчального готелю на 2 ночі з заїздом 2027-06-10 за 120 EUR.",
+        "plan": [
+          {
+            "purpose": "Записати навчальне бронювання за вказаними параметрами.",
+            "tool": "book_stay"
+          }
+        ],
+        "pending": [
+          {
+            "purpose": "Записати навчальне бронювання за вказаними параметрами.",
+            "tool": "book_stay"
+          }
+        ],
+        "completed_steps": 0,
+        "results": [],
+        "decisions": [],
+        "next_nodes": [
+          "executor"
+        ],
+        "interrupts": [
+          {
+            "id": "1393eae068b951369b0359b288f65d3e",
+            "action": "book_stay",
+            "args": {
+              "hotel": "Навчальний готель",
+              "check_in": "2027-06-10",
+              "nights": 2,
+              "total_eur": 120.0
+            },
+            "message": "Підтвердьте, відхиліть або відредагуйте запис навчального бронювання.",
+            "effect": "Створюється запис у локальному журналі. Звернень до готелю та оплати немає."
+          }
+        ],
+        "answer": null
+      },
+      "after": {
+        "thread_id": "stay-edit",
+        "run_id": "83efbb6a1f494ee5a77330e8c61b2452",
+        "status": "finished",
+        "query": "Забронюй Навчальний готель. Заїзд 2027-06-10, 2 ночі, повна вартість 120 EUR. Це навчальна симуляція.",
+        "goal": "Зробити навчальне бронювання Навчального готелю на 2 ночі з заїздом 2027-06-10 за 120 EUR.",
+        "plan": [
+          {
+            "purpose": "Записати навчальне бронювання за вказаними параметрами.",
+            "tool": "book_stay"
+          }
+        ],
+        "pending": [],
+        "completed_steps": 1,
+        "results": [
+          {
+            "step": 1,
+            "purpose": "Записати навчальне бронювання за вказаними параметрами.",
+            "call": {
+              "tool": "book_stay",
+              "args": {
+                "hotel": "Навчальний готель",
+                "check_in": "2027-06-10",
+                "nights": 2,
+                "total_eur": 120.0
+              }
+            },
+            "result": {
+              "status": "simulated_booking",
+              "booking_id": "83efbb6a1f494ee5a77330e8c61b2452-1",
+              "details": {
+                "hotel": "Навчальний готель",
+                "check_in": "2027-06-10",
+                "nights": 3,
+                "total_eur": 170.0
+              },
+              "decision": "edit"
+            }
+          }
+        ],
+        "decisions": [
+          {
+            "action": "finish",
+            "reason": "Інструмент повернув simulated_booking, але деталі не збігаються з запитом: 3 ночі замість 2 і 170 EUR замість 120. Треба повідомити водієві про локальний запис і розбіжність."
+          }
+        ],
+        "next_nodes": [],
+        "interrupts": [],
+        "answer": "Навчальне бронювання записано локально (simulated_booking), ідентифікатор: 83efbb6a1f494ee5a77330e8c61b2452-1.\n\n⚠️ Увага: збережені параметри не збігаються з вашим запитом:\n- Запит: 2 ночі, 120 EUR\n- Записано: 3 ночі, 170 EUR\n- Готель: Навчальний готель\n- Заїзд: 2027-06-10\n\nСистема повернула статус \"edit\", тобто запис потребує коригування. Якщо потрібно, я можу повторити бронювання з правильними параметрами (2 ночі, 120 EUR) — підтвердіть, будь ласка."
+      }
+    }
+  },
+  "booking_ledger": {
+    "339fe632467c438cbccd26ade76127b7-1": {
+      "hotel": "Навчальний готель",
+      "check_in": "2027-06-10",
+      "nights": 2,
+      "total_eur": 120.0
+    },
+    "83efbb6a1f494ee5a77330e8c61b2452-1": {
+      "hotel": "Навчальний готель",
+      "check_in": "2027-06-10",
+      "nights": 3,
+      "total_eur": 170.0
+    }
+  }
+}
