@@ -1,0 +1,11 @@
+name: hw3-pc-builder
+
+services:
+  chroma:
+    image: chromadb/chroma:1.5.9
+    ports:
+      - "127.0.0.1:${HW3_CHROMA_PORT:-8088}:8000"
+    environment:
+      ANONYMIZED_TELEMETRY: "false"
+    volumes:
+      - ./.runtime/chroma_data:/data

@@ -1,0 +1,1389 @@
+{
+  "model": "Qwen3.8-27B-Q6_K",
+  "provider": "local",
+  "rag": "ChromaDB HTTP",
+  "simulated": true,
+  "separate_cli_processes": true,
+  "runs": {
+    "react": {
+      "thread_id": "react",
+      "command": "ask",
+      "elapsed_s": 6.956,
+      "next": [],
+      "history_size": 1,
+      "run_id": "5837f944d6d241e99330ebd68d5c6795",
+      "query": "Підбери та порівняй три ПК для ігор за 30–45 тис. грн, обов'язково NVIDIA і хоча б 32 ГБ оперативної пам'яті.",
+      "mode": "react",
+      "status": "finished",
+      "remaining": [],
+      "answer": "Навчальний каталог · системний блок без ОС і периферії.\n1. PC-A2C34D2F — 30150 грн · 39 балів\n2. PC-6A886F05 — 43700 грн (+13550 грн до попередньої) · 66 балів\n3. PC-1BCBC3CA — 45000 грн (+1300 грн до попередньої) · 68 балів\nРекомендую PC-1BCBC3CA за збігом побажань і балами для ваших задач.\nЗ PC-A2C34D2F можна заощадити 14850 грн.\nДля навчального замовлення напишіть «Замов» і код обраної збірки.",
+      "events": [
+        {
+          "node": "executor",
+          "step": "Підбери та порівняй три ПК для ігор за 30–45 тис. грн, обов'язково NVIDIA і хоча б 32 ГБ оперативної пам'яті."
+        },
+        {
+          "node": "llm",
+          "calls": [
+            "find_builds"
+          ]
+        },
+        {
+          "node": "tools",
+          "name": "find_builds",
+          "args": {
+            "max_uah": 45000,
+            "tasks": [
+              "gaming"
+            ],
+            "gpu": "NVIDIA",
+            "min_ram_gb": 32,
+            "min_uah": 30000
+          },
+          "result": {
+            "data": {
+              "builds": [
+                {
+                  "build_id": "PC-A2C34D2F",
+                  "clearance_mm": 300,
+                  "gpu_mm": 245,
+                  "load_w": 335,
+                  "matches": [],
+                  "parts_uah": {
+                    "2000 GB NVMe": 4100,
+                    "32 GB DDR4": 2600,
+                    "H610 LGA1700": 2900,
+                    "Intel Core i3-12100": 4400,
+                    "Mini mATX": 1600,
+                    "NVIDIA RTX 3060 12 GB": 11900,
+                    "БЖ 450 W": 1750,
+                    "Баштовий кулер": 900
+                  },
+                  "psu_w": 450,
+                  "score": 39,
+                  "total_uah": 30150
+                },
+                {
+                  "build_id": "PC-6A886F05",
+                  "clearance_mm": 300,
+                  "gpu_mm": 300,
+                  "load_w": 385,
+                  "matches": [],
+                  "parts_uah": {
+                    "1000 GB NVMe": 2300,
+                    "32 GB DDR4": 2600,
+                    "AMD Ryzen 5 5600": 4100,
+                    "B550 AM4": 3400,
+                    "Mini mATX": 1600,
+                    "NVIDIA RTX 4070 Super 12 GB": 26500,
+                    "БЖ 550 W": 2300,
+                    "Баштовий кулер": 900
+                  },
+                  "psu_w": 550,
+                  "score": 66,
+                  "total_uah": 43700
+                },
+                {
+                  "build_id": "PC-1BCBC3CA",
+                  "clearance_mm": 300,
+                  "gpu_mm": 300,
+                  "load_w": 415,
+                  "matches": [],
+                  "parts_uah": {
+                    "1000 GB NVMe": 2300,
+                    "32 GB DDR4": 2600,
+                    "B660 LGA1700": 3800,
+                    "Intel Core i5-12400F": 5000,
+                    "Mini mATX": 1600,
+                    "NVIDIA RTX 4070 Super 12 GB": 26500,
+                    "БЖ 550 W": 2300,
+                    "Баштовий кулер": 900
+                  },
+                  "psu_w": 550,
+                  "score": 68,
+                  "total_uah": 45000
+                }
+              ],
+              "eligible_count": 77,
+              "unverified": []
+            },
+            "status": "ok"
+          }
+        },
+        {
+          "node": "llm",
+          "calls": [
+            "compare_builds"
+          ]
+        },
+        {
+          "node": "tools",
+          "name": "compare_builds",
+          "args": {
+            "build_ids": [
+              "PC-A2C34D2F",
+              "PC-6A886F05",
+              "PC-1BCBC3CA"
+            ]
+          },
+          "result": {
+            "data": {
+              "comparison": [
+                {
+                  "build_id": "PC-A2C34D2F",
+                  "differences": [
+                    "2000 GB NVMe",
+                    "H610 LGA1700",
+                    "Intel Core i3-12100",
+                    "NVIDIA RTX 3060 12 GB",
+                    "БЖ 450 W"
+                  ],
+                  "extra_uah": 0,
+                  "score": 39
+                },
+                {
+                  "build_id": "PC-6A886F05",
+                  "differences": [
+                    "1000 GB NVMe",
+                    "AMD Ryzen 5 5600",
+                    "B550 AM4",
+                    "NVIDIA RTX 4070 Super 12 GB",
+                    "БЖ 550 W"
+                  ],
+                  "extra_uah": 13550,
+                  "score": 66
+                },
+                {
+                  "build_id": "PC-1BCBC3CA",
+                  "differences": [
+                    "1000 GB NVMe",
+                    "B660 LGA1700",
+                    "Intel Core i5-12400F",
+                    "NVIDIA RTX 4070 Super 12 GB",
+                    "БЖ 550 W"
+                  ],
+                  "extra_uah": 14850,
+                  "score": 68
+                }
+              ]
+            },
+            "status": "ok"
+          }
+        },
+        {
+          "node": "llm",
+          "calls": []
+        },
+        {
+          "node": "react_end",
+          "stop": "finished",
+          "steps": 3,
+          "answer": "Знайшов три сумісні ігрові збірки з NVIDIA та 32 ГБ RAM у межах 30–45 тис. грн: PC-A2C34D2F, PC-6A886F05, PC-1BCBC3CA. Порівняння готове — найкращий баланс ціни й продуктивності дає PC-6A886F05 (AMD Ryzen 5 5600 + RTX 4070 Super), а PC-1BCBC3CA трохи дорожчий, але з Intel i5-12400F."
+        },
+        {
+          "node": "finish",
+          "status": "finished"
+        }
+      ],
+      "offers": [
+        {
+          "build_id": "PC-A2C34D2F",
+          "clearance_mm": 300,
+          "gpu_mm": 245,
+          "load_w": 335,
+          "matches": [],
+          "parts_uah": {
+            "2000 GB NVMe": 4100,
+            "32 GB DDR4": 2600,
+            "H610 LGA1700": 2900,
+            "Intel Core i3-12100": 4400,
+            "Mini mATX": 1600,
+            "NVIDIA RTX 3060 12 GB": 11900,
+            "БЖ 450 W": 1750,
+            "Баштовий кулер": 900
+          },
+          "psu_w": 450,
+          "score": 39,
+          "total_uah": 30150
+        },
+        {
+          "build_id": "PC-6A886F05",
+          "clearance_mm": 300,
+          "gpu_mm": 300,
+          "load_w": 385,
+          "matches": [],
+          "parts_uah": {
+            "1000 GB NVMe": 2300,
+            "32 GB DDR4": 2600,
+            "AMD Ryzen 5 5600": 4100,
+            "B550 AM4": 3400,
+            "Mini mATX": 1600,
+            "NVIDIA RTX 4070 Super 12 GB": 26500,
+            "БЖ 550 W": 2300,
+            "Баштовий кулер": 900
+          },
+          "psu_w": 550,
+          "score": 66,
+          "total_uah": 43700
+        },
+        {
+          "build_id": "PC-1BCBC3CA",
+          "clearance_mm": 300,
+          "gpu_mm": 300,
+          "load_w": 415,
+          "matches": [],
+          "parts_uah": {
+            "1000 GB NVMe": 2300,
+            "32 GB DDR4": 2600,
+            "B660 LGA1700": 3800,
+            "Intel Core i5-12400F": 5000,
+            "Mini mATX": 1600,
+            "NVIDIA RTX 4070 Super 12 GB": 26500,
+            "БЖ 550 W": 2300,
+            "Баштовий кулер": 900
+          },
+          "psu_w": 550,
+          "score": 68,
+          "total_uah": 45000
+        }
+      ],
+      "proposal": null,
+      "decision": null
+    },
+    "plan": {
+      "thread_id": "plan",
+      "command": "ask",
+      "elapsed_s": 14.409,
+      "next": [],
+      "history_size": 1,
+      "run_id": "9f47fbc3427b42b0a398eda2457d755f",
+      "query": "Підбери та порівняй три ПК для ігор за 30–45 тис. грн, обов'язково NVIDIA і хоча б 32 ГБ оперативної пам'яті.",
+      "mode": "plan",
+      "status": "finished",
+      "remaining": [],
+      "answer": "Навчальний каталог · системний блок без ОС і периферії.\n1. PC-A2C34D2F — 30150 грн · 39 балів\n2. PC-6A886F05 — 43700 грн (+13550 грн до попередньої) · 66 балів\n3. PC-1BCBC3CA — 45000 грн (+1300 грн до попередньої) · 68 балів\nРекомендую PC-1BCBC3CA за збігом побажань і балами для ваших задач.\nЗ PC-A2C34D2F можна заощадити 14850 грн.\nДля навчального замовлення напишіть «Замов» і код обраної збірки.",
+      "events": [
+        {
+          "node": "planner",
+          "steps": [
+            "Підбери три ігрові ПК за 30–45 тис. грн з обов'язковими NVIDIA та 32 ГБ RAM",
+            "Порівняй три отримані варіанти"
+          ]
+        },
+        {
+          "node": "executor",
+          "step": "Підбери три ігрові ПК за 30–45 тис. грн з обов'язковими NVIDIA та 32 ГБ RAM"
+        },
+        {
+          "node": "llm",
+          "calls": [
+            "find_builds"
+          ]
+        },
+        {
+          "node": "tools",
+          "name": "find_builds",
+          "args": {
+            "max_uah": 45000,
+            "tasks": [
+              "gaming"
+            ],
+            "gpu": "NVIDIA",
+            "min_ram_gb": 32,
+            "min_uah": 30000
+          },
+          "result": {
+            "data": {
+              "builds": [
+                {
+                  "build_id": "PC-A2C34D2F",
+                  "clearance_mm": 300,
+                  "gpu_mm": 245,
+                  "load_w": 335,
+                  "matches": [],
+                  "parts_uah": {
+                    "2000 GB NVMe": 4100,
+                    "32 GB DDR4": 2600,
+                    "H610 LGA1700": 2900,
+                    "Intel Core i3-12100": 4400,
+                    "Mini mATX": 1600,
+                    "NVIDIA RTX 3060 12 GB": 11900,
+                    "БЖ 450 W": 1750,
+                    "Баштовий кулер": 900
+                  },
+                  "psu_w": 450,
+                  "score": 39,
+                  "total_uah": 30150
+                },
+                {
+                  "build_id": "PC-6A886F05",
+                  "clearance_mm": 300,
+                  "gpu_mm": 300,
+                  "load_w": 385,
+                  "matches": [],
+                  "parts_uah": {
+                    "1000 GB NVMe": 2300,
+                    "32 GB DDR4": 2600,
+                    "AMD Ryzen 5 5600": 4100,
+                    "B550 AM4": 3400,
+                    "Mini mATX": 1600,
+                    "NVIDIA RTX 4070 Super 12 GB": 26500,
+                    "БЖ 550 W": 2300,
+                    "Баштовий кулер": 900
+                  },
+                  "psu_w": 550,
+                  "score": 66,
+                  "total_uah": 43700
+                },
+                {
+                  "build_id": "PC-1BCBC3CA",
+                  "clearance_mm": 300,
+                  "gpu_mm": 300,
+                  "load_w": 415,
+                  "matches": [],
+                  "parts_uah": {
+                    "1000 GB NVMe": 2300,
+                    "32 GB DDR4": 2600,
+                    "B660 LGA1700": 3800,
+                    "Intel Core i5-12400F": 5000,
+                    "Mini mATX": 1600,
+                    "NVIDIA RTX 4070 Super 12 GB": 26500,
+                    "БЖ 550 W": 2300,
+                    "Баштовий кулер": 900
+                  },
+                  "psu_w": 550,
+                  "score": 68,
+                  "total_uah": 45000
+                }
+              ],
+              "eligible_count": 77,
+              "unverified": []
+            },
+            "status": "ok"
+          }
+        },
+        {
+          "node": "llm",
+          "calls": []
+        },
+        {
+          "node": "react_end",
+          "stop": "finished",
+          "steps": 2,
+          "answer": "Знайшов три ігрові ПК у діапазоні 30–45 тис. грн з NVIDIA та 32 ГБ RAM: PC-A2C34D2F, PC-6A886F05 та PC-1BCBC3CA."
+        },
+        {
+          "node": "replanner",
+          "action": "continue",
+          "updated_steps": [],
+          "answer": ""
+        },
+        {
+          "node": "executor",
+          "step": "Порівняй три отримані варіанти"
+        },
+        {
+          "node": "llm",
+          "calls": [
+            "compare_builds"
+          ]
+        },
+        {
+          "node": "tools",
+          "name": "compare_builds",
+          "args": {
+            "build_ids": [
+              "PC-A2C34D2F",
+              "PC-6A886F05",
+              "PC-1BCBC3CA"
+            ]
+          },
+          "result": {
+            "data": {
+              "comparison": [
+                {
+                  "build_id": "PC-A2C34D2F",
+                  "differences": [
+                    "2000 GB NVMe",
+                    "H610 LGA1700",
+                    "Intel Core i3-12100",
+                    "NVIDIA RTX 3060 12 GB",
+                    "БЖ 450 W"
+                  ],
+                  "extra_uah": 0,
+                  "score": 39
+                },
+                {
+                  "build_id": "PC-6A886F05",
+                  "differences": [
+                    "1000 GB NVMe",
+                    "AMD Ryzen 5 5600",
+                    "B550 AM4",
+                    "NVIDIA RTX 4070 Super 12 GB",
+                    "БЖ 550 W"
+                  ],
+                  "extra_uah": 13550,
+                  "score": 66
+                },
+                {
+                  "build_id": "PC-1BCBC3CA",
+                  "differences": [
+                    "1000 GB NVMe",
+                    "B660 LGA1700",
+                    "Intel Core i5-12400F",
+                    "NVIDIA RTX 4070 Super 12 GB",
+                    "БЖ 550 W"
+                  ],
+                  "extra_uah": 14850,
+                  "score": 68
+                }
+              ]
+            },
+            "status": "ok"
+          }
+        },
+        {
+          "node": "llm",
+          "calls": []
+        },
+        {
+          "node": "react_end",
+          "stop": "finished",
+          "steps": 2,
+          "answer": "Порівняння трьох варіантів готове: PC-A2C34D2F — базовий і найдешевший, PC-6A886F05 та PC-1BCBC3CA — дорожчі, але з потужнішою RTX 4070 Super. Якщо потрібен найкращий баланс ціни й продуктивності, зверни увагу на PC-6A886F05; якщо важливіший Intel — PC-1BCBC3CA."
+        },
+        {
+          "node": "replanner",
+          "action": "finish",
+          "updated_steps": [],
+          "answer": "Готово: знайдено та порівняно три ігрові ПК у діапазоні 30–45 тис. грн з NVIDIA та 32 ГБ RAM — PC-A2C34D2F, PC-6A886F05 і PC-1BCBC3CA. Найкращий баланс ціни й продуктивності — PC-6A886F05 (AMD Ryzen 5 5600 + RTX 4070 Super), а якщо важливіший Intel — PC-1BCBC3CA (i5-12400F + RTX 4070 Super)."
+        },
+        {
+          "node": "finish",
+          "status": "finished"
+        }
+      ],
+      "offers": [
+        {
+          "build_id": "PC-A2C34D2F",
+          "clearance_mm": 300,
+          "gpu_mm": 245,
+          "load_w": 335,
+          "matches": [],
+          "parts_uah": {
+            "2000 GB NVMe": 4100,
+            "32 GB DDR4": 2600,
+            "H610 LGA1700": 2900,
+            "Intel Core i3-12100": 4400,
+            "Mini mATX": 1600,
+            "NVIDIA RTX 3060 12 GB": 11900,
+            "БЖ 450 W": 1750,
+            "Баштовий кулер": 900
+          },
+          "psu_w": 450,
+          "score": 39,
+          "total_uah": 30150
+        },
+        {
+          "build_id": "PC-6A886F05",
+          "clearance_mm": 300,
+          "gpu_mm": 300,
+          "load_w": 385,
+          "matches": [],
+          "parts_uah": {
+            "1000 GB NVMe": 2300,
+            "32 GB DDR4": 2600,
+            "AMD Ryzen 5 5600": 4100,
+            "B550 AM4": 3400,
+            "Mini mATX": 1600,
+            "NVIDIA RTX 4070 Super 12 GB": 26500,
+            "БЖ 550 W": 2300,
+            "Баштовий кулер": 900
+          },
+          "psu_w": 550,
+          "score": 66,
+          "total_uah": 43700
+        },
+        {
+          "build_id": "PC-1BCBC3CA",
+          "clearance_mm": 300,
+          "gpu_mm": 300,
+          "load_w": 415,
+          "matches": [],
+          "parts_uah": {
+            "1000 GB NVMe": 2300,
+            "32 GB DDR4": 2600,
+            "B660 LGA1700": 3800,
+            "Intel Core i5-12400F": 5000,
+            "Mini mATX": 1600,
+            "NVIDIA RTX 4070 Super 12 GB": 26500,
+            "БЖ 550 W": 2300,
+            "Баштовий кулер": 900
+          },
+          "psu_w": 550,
+          "score": 68,
+          "total_uah": 45000
+        }
+      ],
+      "proposal": null,
+      "decision": null
+    },
+    "knowledge": {
+      "thread_id": "guide",
+      "command": "ask",
+      "elapsed_s": 4.555,
+      "next": [],
+      "history_size": 1,
+      "run_id": "649b84d3d0a44ff68f2a71406545096e",
+      "query": "Як у вашому каталозі розраховують потужність і запас блока живлення?",
+      "mode": "react",
+      "status": "finished",
+      "remaining": [],
+      "answer": "У каталозі потужність блока живлення розраховують як суму споживання CPU та GPU, плюс 75 Вт на інші компоненти, і додають 25% запасу; потім обирають найближчий достатній номінал. Для реального ПК варто додатково перевірити роз’єми та рекомендації виробника відеокарти.\n\nДжерело: довідка `psu`.",
+      "events": [
+        {
+          "node": "executor",
+          "step": "Як у вашому каталозі розраховують потужність і запас блока живлення?"
+        },
+        {
+          "node": "llm",
+          "calls": [
+            "search_knowledge"
+          ]
+        },
+        {
+          "node": "tools",
+          "name": "search_knowledge",
+          "args": {
+            "query": "як розраховують потужність і запас блока живлення"
+          },
+          "result": {
+            "data": {
+              "collection": "hw3-pc-tfidf-v1-616781840043",
+              "count": 12,
+              "documents": [
+                {
+                  "distance": 1.2227,
+                  "id": "psu",
+                  "text": "Блок живлення, потужність БЖ і запас у ватах. У симуляції додаємо потужності CPU та GPU, ще 75 Вт на інші компоненти і 25% запасу. Обираємо найближчий достатній номінал. Для справжнього ПК додатково перевір роз’єми та рекомендації виробника карти."
+                },
+                {
+                  "distance": 1.6704,
+                  "id": "quiet",
+                  "text": "Тихий ПК, шум та охолодження. Навчальна опція quiet включає корпус Silent ATX і тихий кулер. На шум під навантаженням впливають також вентилятори відеокарти та блока живлення. Вимірів у децибелах немає."
+                },
+                {
+                  "distance": 1.7726,
+                  "id": "order",
+                  "text": "Замовлення і бюджет. Ціни навчальні, у гривнях за системний блок. ОС, дисплей, периферія, доставка та складання не включені. Вибери один код з останньої пропозиції. Агент покаже склад і суму перед записом до локальної бази, без оплати."
+                }
+              ]
+            },
+            "status": "ok"
+          }
+        },
+        {
+          "node": "llm",
+          "calls": []
+        },
+        {
+          "node": "react_end",
+          "stop": "finished",
+          "steps": 2,
+          "answer": "У каталозі потужність блока живлення розраховують як суму споживання CPU та GPU, плюс 75 Вт на інші компоненти, і додають 25% запасу; потім обирають найближчий достатній номінал. Для реального ПК варто додатково перевірити роз’єми та рекомендації виробника відеокарти.\n\nДжерело: довідка `psu`."
+        },
+        {
+          "node": "finish",
+          "status": "finished"
+        }
+      ],
+      "offers": [],
+      "proposal": null,
+      "decision": null
+    },
+    "reject_pause": {
+      "thread_id": "react",
+      "command": "ask",
+      "elapsed_s": 1.243,
+      "next": [
+        "place_order"
+      ],
+      "history_size": 1,
+      "run_id": "eec8ce8bd6e64545bd3bebcb053613e0",
+      "query": "Замов збірку PC-6A886F05.",
+      "mode": "react",
+      "status": "approval",
+      "remaining": [],
+      "answer": "Підтвердіть або відхиліть навчальне замовлення PC-6A886F05 за 43700 грн.",
+      "events": [
+        {
+          "node": "executor",
+          "step": "Замов збірку PC-6A886F05."
+        },
+        {
+          "node": "llm",
+          "calls": [
+            "place_order"
+          ]
+        },
+        {
+          "node": "tools",
+          "name": "place_order",
+          "args": {
+            "build_id": "PC-6A886F05"
+          },
+          "result": {
+            "data": {
+              "approval_required": true,
+              "build": {
+                "build_id": "PC-6A886F05",
+                "clearance_mm": 300,
+                "gpu_mm": 300,
+                "load_w": 385,
+                "matches": [],
+                "parts_uah": {
+                  "1000 GB NVMe": 2300,
+                  "32 GB DDR4": 2600,
+                  "AMD Ryzen 5 5600": 4100,
+                  "B550 AM4": 3400,
+                  "Mini mATX": 1600,
+                  "NVIDIA RTX 4070 Super 12 GB": 26500,
+                  "БЖ 550 W": 2300,
+                  "Баштовий кулер": 900
+                },
+                "psu_w": 550,
+                "score": 66,
+                "total_uah": 43700
+              }
+            },
+            "status": "ok"
+          }
+        },
+        {
+          "node": "react_end",
+          "stop": "approval",
+          "steps": 1,
+          "answer": ""
+        },
+        {
+          "node": "interrupt_before",
+          "next": "place_order",
+          "request_id": "eec8ce8bd6e64545bd3bebcb053613e0"
+        }
+      ],
+      "offers": [
+        {
+          "build_id": "PC-A2C34D2F",
+          "clearance_mm": 300,
+          "gpu_mm": 245,
+          "load_w": 335,
+          "matches": [],
+          "parts_uah": {
+            "2000 GB NVMe": 4100,
+            "32 GB DDR4": 2600,
+            "H610 LGA1700": 2900,
+            "Intel Core i3-12100": 4400,
+            "Mini mATX": 1600,
+            "NVIDIA RTX 3060 12 GB": 11900,
+            "БЖ 450 W": 1750,
+            "Баштовий кулер": 900
+          },
+          "psu_w": 450,
+          "score": 39,
+          "total_uah": 30150
+        },
+        {
+          "build_id": "PC-6A886F05",
+          "clearance_mm": 300,
+          "gpu_mm": 300,
+          "load_w": 385,
+          "matches": [],
+          "parts_uah": {
+            "1000 GB NVMe": 2300,
+            "32 GB DDR4": 2600,
+            "AMD Ryzen 5 5600": 4100,
+            "B550 AM4": 3400,
+            "Mini mATX": 1600,
+            "NVIDIA RTX 4070 Super 12 GB": 26500,
+            "БЖ 550 W": 2300,
+            "Баштовий кулер": 900
+          },
+          "psu_w": 550,
+          "score": 66,
+          "total_uah": 43700
+        },
+        {
+          "build_id": "PC-1BCBC3CA",
+          "clearance_mm": 300,
+          "gpu_mm": 300,
+          "load_w": 415,
+          "matches": [],
+          "parts_uah": {
+            "1000 GB NVMe": 2300,
+            "32 GB DDR4": 2600,
+            "B660 LGA1700": 3800,
+            "Intel Core i5-12400F": 5000,
+            "Mini mATX": 1600,
+            "NVIDIA RTX 4070 Super 12 GB": 26500,
+            "БЖ 550 W": 2300,
+            "Баштовий кулер": 900
+          },
+          "psu_w": 550,
+          "score": 68,
+          "total_uah": 45000
+        }
+      ],
+      "proposal": {
+        "build_id": "PC-6A886F05",
+        "clearance_mm": 300,
+        "gpu_mm": 300,
+        "load_w": 385,
+        "matches": [],
+        "parts_uah": {
+          "1000 GB NVMe": 2300,
+          "32 GB DDR4": 2600,
+          "AMD Ryzen 5 5600": 4100,
+          "B550 AM4": 3400,
+          "Mini mATX": 1600,
+          "NVIDIA RTX 4070 Super 12 GB": 26500,
+          "БЖ 550 W": 2300,
+          "Баштовий кулер": 900
+        },
+        "psu_w": 550,
+        "score": 66,
+        "total_uah": 43700
+      },
+      "decision": null
+    },
+    "reject_state": {
+      "command": "state",
+      "thread_id": "react",
+      "run_id": "eec8ce8bd6e64545bd3bebcb053613e0",
+      "status": "approval",
+      "next": [
+        "place_order"
+      ],
+      "history_size": 1,
+      "proposal": {
+        "build_id": "PC-6A886F05",
+        "clearance_mm": 300,
+        "gpu_mm": 300,
+        "load_w": 385,
+        "matches": [],
+        "parts_uah": {
+          "1000 GB NVMe": 2300,
+          "32 GB DDR4": 2600,
+          "AMD Ryzen 5 5600": 4100,
+          "B550 AM4": 3400,
+          "Mini mATX": 1600,
+          "NVIDIA RTX 4070 Super 12 GB": 26500,
+          "БЖ 550 W": 2300,
+          "Баштовий кулер": 900
+        },
+        "psu_w": 550,
+        "score": 66,
+        "total_uah": 43700
+      }
+    },
+    "reject": {
+      "thread_id": "react",
+      "command": "reject",
+      "elapsed_s": 0.326,
+      "next": [],
+      "history_size": 2,
+      "run_id": "eec8ce8bd6e64545bd3bebcb053613e0",
+      "query": "Замов збірку PC-6A886F05.",
+      "mode": "react",
+      "status": "rejected",
+      "remaining": [],
+      "answer": "Відхилено. Замовлення не створено.",
+      "events": [
+        {
+          "node": "executor",
+          "step": "Замов збірку PC-6A886F05."
+        },
+        {
+          "node": "llm",
+          "calls": [
+            "place_order"
+          ]
+        },
+        {
+          "node": "tools",
+          "name": "place_order",
+          "args": {
+            "build_id": "PC-6A886F05"
+          },
+          "result": {
+            "data": {
+              "approval_required": true,
+              "build": {
+                "build_id": "PC-6A886F05",
+                "clearance_mm": 300,
+                "gpu_mm": 300,
+                "load_w": 385,
+                "matches": [],
+                "parts_uah": {
+                  "1000 GB NVMe": 2300,
+                  "32 GB DDR4": 2600,
+                  "AMD Ryzen 5 5600": 4100,
+                  "B550 AM4": 3400,
+                  "Mini mATX": 1600,
+                  "NVIDIA RTX 4070 Super 12 GB": 26500,
+                  "БЖ 550 W": 2300,
+                  "Баштовий кулер": 900
+                },
+                "psu_w": 550,
+                "score": 66,
+                "total_uah": 43700
+              }
+            },
+            "status": "ok"
+          }
+        },
+        {
+          "node": "react_end",
+          "stop": "approval",
+          "steps": 1,
+          "answer": ""
+        },
+        {
+          "node": "interrupt_before",
+          "next": "place_order",
+          "request_id": "eec8ce8bd6e64545bd3bebcb053613e0"
+        },
+        {
+          "node": "place_order",
+          "decision": {
+            "action": "reject",
+            "request_id": "eec8ce8bd6e64545bd3bebcb053613e0"
+          },
+          "result": {
+            "data": {
+              "build_id": "PC-6A886F05",
+              "result": "rejected"
+            },
+            "status": "ok"
+          }
+        },
+        {
+          "node": "finish",
+          "status": "rejected"
+        }
+      ],
+      "offers": [
+        {
+          "build_id": "PC-A2C34D2F",
+          "clearance_mm": 300,
+          "gpu_mm": 245,
+          "load_w": 335,
+          "matches": [],
+          "parts_uah": {
+            "2000 GB NVMe": 4100,
+            "32 GB DDR4": 2600,
+            "H610 LGA1700": 2900,
+            "Intel Core i3-12100": 4400,
+            "Mini mATX": 1600,
+            "NVIDIA RTX 3060 12 GB": 11900,
+            "БЖ 450 W": 1750,
+            "Баштовий кулер": 900
+          },
+          "psu_w": 450,
+          "score": 39,
+          "total_uah": 30150
+        },
+        {
+          "build_id": "PC-6A886F05",
+          "clearance_mm": 300,
+          "gpu_mm": 300,
+          "load_w": 385,
+          "matches": [],
+          "parts_uah": {
+            "1000 GB NVMe": 2300,
+            "32 GB DDR4": 2600,
+            "AMD Ryzen 5 5600": 4100,
+            "B550 AM4": 3400,
+            "Mini mATX": 1600,
+            "NVIDIA RTX 4070 Super 12 GB": 26500,
+            "БЖ 550 W": 2300,
+            "Баштовий кулер": 900
+          },
+          "psu_w": 550,
+          "score": 66,
+          "total_uah": 43700
+        },
+        {
+          "build_id": "PC-1BCBC3CA",
+          "clearance_mm": 300,
+          "gpu_mm": 300,
+          "load_w": 415,
+          "matches": [],
+          "parts_uah": {
+            "1000 GB NVMe": 2300,
+            "32 GB DDR4": 2600,
+            "B660 LGA1700": 3800,
+            "Intel Core i5-12400F": 5000,
+            "Mini mATX": 1600,
+            "NVIDIA RTX 4070 Super 12 GB": 26500,
+            "БЖ 550 W": 2300,
+            "Баштовий кулер": 900
+          },
+          "psu_w": 550,
+          "score": 68,
+          "total_uah": 45000
+        }
+      ],
+      "proposal": {
+        "build_id": "PC-6A886F05",
+        "clearance_mm": 300,
+        "gpu_mm": 300,
+        "load_w": 385,
+        "matches": [],
+        "parts_uah": {
+          "1000 GB NVMe": 2300,
+          "32 GB DDR4": 2600,
+          "AMD Ryzen 5 5600": 4100,
+          "B550 AM4": 3400,
+          "Mini mATX": 1600,
+          "NVIDIA RTX 4070 Super 12 GB": 26500,
+          "БЖ 550 W": 2300,
+          "Баштовий кулер": 900
+        },
+        "psu_w": 550,
+        "score": 66,
+        "total_uah": 43700
+      },
+      "decision": {
+        "action": "reject",
+        "request_id": "eec8ce8bd6e64545bd3bebcb053613e0"
+      }
+    },
+    "approve_pause": {
+      "thread_id": "plan",
+      "command": "ask",
+      "elapsed_s": 2.739,
+      "next": [
+        "place_order"
+      ],
+      "history_size": 1,
+      "run_id": "4545f8ee86084fd486a4cd48b95363f4",
+      "query": "Замов збірку PC-6A886F05.",
+      "mode": "plan",
+      "status": "approval",
+      "remaining": [],
+      "answer": "Підтвердіть або відхиліть навчальне замовлення PC-6A886F05 за 43700 грн.",
+      "events": [
+        {
+          "node": "planner",
+          "steps": [
+            "Замовити збірку PC-6A886F05"
+          ]
+        },
+        {
+          "node": "executor",
+          "step": "Замовити збірку PC-6A886F05"
+        },
+        {
+          "node": "llm",
+          "calls": [
+            "place_order"
+          ]
+        },
+        {
+          "node": "tools",
+          "name": "place_order",
+          "args": {
+            "build_id": "PC-6A886F05"
+          },
+          "result": {
+            "data": {
+              "approval_required": true,
+              "build": {
+                "build_id": "PC-6A886F05",
+                "clearance_mm": 300,
+                "gpu_mm": 300,
+                "load_w": 385,
+                "matches": [],
+                "parts_uah": {
+                  "1000 GB NVMe": 2300,
+                  "32 GB DDR4": 2600,
+                  "AMD Ryzen 5 5600": 4100,
+                  "B550 AM4": 3400,
+                  "Mini mATX": 1600,
+                  "NVIDIA RTX 4070 Super 12 GB": 26500,
+                  "БЖ 550 W": 2300,
+                  "Баштовий кулер": 900
+                },
+                "psu_w": 550,
+                "score": 66,
+                "total_uah": 43700
+              }
+            },
+            "status": "ok"
+          }
+        },
+        {
+          "node": "react_end",
+          "stop": "approval",
+          "steps": 1,
+          "answer": ""
+        },
+        {
+          "node": "interrupt_before",
+          "next": "place_order",
+          "request_id": "4545f8ee86084fd486a4cd48b95363f4"
+        }
+      ],
+      "offers": [
+        {
+          "build_id": "PC-A2C34D2F",
+          "clearance_mm": 300,
+          "gpu_mm": 245,
+          "load_w": 335,
+          "matches": [],
+          "parts_uah": {
+            "2000 GB NVMe": 4100,
+            "32 GB DDR4": 2600,
+            "H610 LGA1700": 2900,
+            "Intel Core i3-12100": 4400,
+            "Mini mATX": 1600,
+            "NVIDIA RTX 3060 12 GB": 11900,
+            "БЖ 450 W": 1750,
+            "Баштовий кулер": 900
+          },
+          "psu_w": 450,
+          "score": 39,
+          "total_uah": 30150
+        },
+        {
+          "build_id": "PC-6A886F05",
+          "clearance_mm": 300,
+          "gpu_mm": 300,
+          "load_w": 385,
+          "matches": [],
+          "parts_uah": {
+            "1000 GB NVMe": 2300,
+            "32 GB DDR4": 2600,
+            "AMD Ryzen 5 5600": 4100,
+            "B550 AM4": 3400,
+            "Mini mATX": 1600,
+            "NVIDIA RTX 4070 Super 12 GB": 26500,
+            "БЖ 550 W": 2300,
+            "Баштовий кулер": 900
+          },
+          "psu_w": 550,
+          "score": 66,
+          "total_uah": 43700
+        },
+        {
+          "build_id": "PC-1BCBC3CA",
+          "clearance_mm": 300,
+          "gpu_mm": 300,
+          "load_w": 415,
+          "matches": [],
+          "parts_uah": {
+            "1000 GB NVMe": 2300,
+            "32 GB DDR4": 2600,
+            "B660 LGA1700": 3800,
+            "Intel Core i5-12400F": 5000,
+            "Mini mATX": 1600,
+            "NVIDIA RTX 4070 Super 12 GB": 26500,
+            "БЖ 550 W": 2300,
+            "Баштовий кулер": 900
+          },
+          "psu_w": 550,
+          "score": 68,
+          "total_uah": 45000
+        }
+      ],
+      "proposal": {
+        "build_id": "PC-6A886F05",
+        "clearance_mm": 300,
+        "gpu_mm": 300,
+        "load_w": 385,
+        "matches": [],
+        "parts_uah": {
+          "1000 GB NVMe": 2300,
+          "32 GB DDR4": 2600,
+          "AMD Ryzen 5 5600": 4100,
+          "B550 AM4": 3400,
+          "Mini mATX": 1600,
+          "NVIDIA RTX 4070 Super 12 GB": 26500,
+          "БЖ 550 W": 2300,
+          "Баштовий кулер": 900
+        },
+        "psu_w": 550,
+        "score": 66,
+        "total_uah": 43700
+      },
+      "decision": null
+    },
+    "approve_state": {
+      "command": "state",
+      "thread_id": "plan",
+      "run_id": "4545f8ee86084fd486a4cd48b95363f4",
+      "status": "approval",
+      "next": [
+        "place_order"
+      ],
+      "history_size": 1,
+      "proposal": {
+        "build_id": "PC-6A886F05",
+        "clearance_mm": 300,
+        "gpu_mm": 300,
+        "load_w": 385,
+        "matches": [],
+        "parts_uah": {
+          "1000 GB NVMe": 2300,
+          "32 GB DDR4": 2600,
+          "AMD Ryzen 5 5600": 4100,
+          "B550 AM4": 3400,
+          "Mini mATX": 1600,
+          "NVIDIA RTX 4070 Super 12 GB": 26500,
+          "БЖ 550 W": 2300,
+          "Баштовий кулер": 900
+        },
+        "psu_w": 550,
+        "score": 66,
+        "total_uah": 43700
+      }
+    },
+    "approve": {
+      "thread_id": "plan",
+      "command": "approve",
+      "elapsed_s": 0.83,
+      "next": [],
+      "history_size": 2,
+      "run_id": "4545f8ee86084fd486a4cd48b95363f4",
+      "query": "Замов збірку PC-6A886F05.",
+      "mode": "plan",
+      "status": "simulated_order",
+      "remaining": [],
+      "answer": "Навчальне замовлення 4545f8ee86084fd486a4cd48b95363f4 записане локально. Оплати та доставки немає.",
+      "events": [
+        {
+          "node": "planner",
+          "steps": [
+            "Замовити збірку PC-6A886F05"
+          ]
+        },
+        {
+          "node": "executor",
+          "step": "Замовити збірку PC-6A886F05"
+        },
+        {
+          "node": "llm",
+          "calls": [
+            "place_order"
+          ]
+        },
+        {
+          "node": "tools",
+          "name": "place_order",
+          "args": {
+            "build_id": "PC-6A886F05"
+          },
+          "result": {
+            "data": {
+              "approval_required": true,
+              "build": {
+                "build_id": "PC-6A886F05",
+                "clearance_mm": 300,
+                "gpu_mm": 300,
+                "load_w": 385,
+                "matches": [],
+                "parts_uah": {
+                  "1000 GB NVMe": 2300,
+                  "32 GB DDR4": 2600,
+                  "AMD Ryzen 5 5600": 4100,
+                  "B550 AM4": 3400,
+                  "Mini mATX": 1600,
+                  "NVIDIA RTX 4070 Super 12 GB": 26500,
+                  "БЖ 550 W": 2300,
+                  "Баштовий кулер": 900
+                },
+                "psu_w": 550,
+                "score": 66,
+                "total_uah": 43700
+              }
+            },
+            "status": "ok"
+          }
+        },
+        {
+          "node": "react_end",
+          "stop": "approval",
+          "steps": 1,
+          "answer": ""
+        },
+        {
+          "node": "interrupt_before",
+          "next": "place_order",
+          "request_id": "4545f8ee86084fd486a4cd48b95363f4"
+        },
+        {
+          "node": "place_order",
+          "decision": {
+            "action": "approve",
+            "request_id": "4545f8ee86084fd486a4cd48b95363f4"
+          },
+          "result": {
+            "data": {
+              "build": {
+                "build_id": "PC-6A886F05",
+                "clearance_mm": 300,
+                "gpu_mm": 300,
+                "load_w": 385,
+                "matches": [],
+                "parts_uah": {
+                  "1000 GB NVMe": 2300,
+                  "32 GB DDR4": 2600,
+                  "AMD Ryzen 5 5600": 4100,
+                  "B550 AM4": 3400,
+                  "Mini mATX": 1600,
+                  "NVIDIA RTX 4070 Super 12 GB": 26500,
+                  "БЖ 550 W": 2300,
+                  "Баштовий кулер": 900
+                },
+                "psu_w": 550,
+                "score": 66,
+                "total_uah": 43700
+              },
+              "order_id": "4545f8ee86084fd486a4cd48b95363f4",
+              "result": "simulated_order"
+            },
+            "status": "ok"
+          }
+        },
+        {
+          "node": "finish",
+          "status": "simulated_order"
+        }
+      ],
+      "offers": [
+        {
+          "build_id": "PC-A2C34D2F",
+          "clearance_mm": 300,
+          "gpu_mm": 245,
+          "load_w": 335,
+          "matches": [],
+          "parts_uah": {
+            "2000 GB NVMe": 4100,
+            "32 GB DDR4": 2600,
+            "H610 LGA1700": 2900,
+            "Intel Core i3-12100": 4400,
+            "Mini mATX": 1600,
+            "NVIDIA RTX 3060 12 GB": 11900,
+            "БЖ 450 W": 1750,
+            "Баштовий кулер": 900
+          },
+          "psu_w": 450,
+          "score": 39,
+          "total_uah": 30150
+        },
+        {
+          "build_id": "PC-6A886F05",
+          "clearance_mm": 300,
+          "gpu_mm": 300,
+          "load_w": 385,
+          "matches": [],
+          "parts_uah": {
+            "1000 GB NVMe": 2300,
+            "32 GB DDR4": 2600,
+            "AMD Ryzen 5 5600": 4100,
+            "B550 AM4": 3400,
+            "Mini mATX": 1600,
+            "NVIDIA RTX 4070 Super 12 GB": 26500,
+            "БЖ 550 W": 2300,
+            "Баштовий кулер": 900
+          },
+          "psu_w": 550,
+          "score": 66,
+          "total_uah": 43700
+        },
+        {
+          "build_id": "PC-1BCBC3CA",
+          "clearance_mm": 300,
+          "gpu_mm": 300,
+          "load_w": 415,
+          "matches": [],
+          "parts_uah": {
+            "1000 GB NVMe": 2300,
+            "32 GB DDR4": 2600,
+            "B660 LGA1700": 3800,
+            "Intel Core i5-12400F": 5000,
+            "Mini mATX": 1600,
+            "NVIDIA RTX 4070 Super 12 GB": 26500,
+            "БЖ 550 W": 2300,
+            "Баштовий кулер": 900
+          },
+          "psu_w": 550,
+          "score": 68,
+          "total_uah": 45000
+        }
+      ],
+      "proposal": {
+        "build_id": "PC-6A886F05",
+        "clearance_mm": 300,
+        "gpu_mm": 300,
+        "load_w": 385,
+        "matches": [],
+        "parts_uah": {
+          "1000 GB NVMe": 2300,
+          "32 GB DDR4": 2600,
+          "AMD Ryzen 5 5600": 4100,
+          "B550 AM4": 3400,
+          "Mini mATX": 1600,
+          "NVIDIA RTX 4070 Super 12 GB": 26500,
+          "БЖ 550 W": 2300,
+          "Баштовий кулер": 900
+        },
+        "psu_w": 550,
+        "score": 66,
+        "total_uah": 43700
+      },
+      "decision": {
+        "action": "approve",
+        "request_id": "4545f8ee86084fd486a4cd48b95363f4"
+      }
+    }
+  },
+  "comparison": [
+    {
+      "mode": "react",
+      "elapsed_s": 6.956,
+      "react_turns": 3,
+      "plan_steps": 1,
+      "tools": [
+        "find_builds",
+        "compare_builds"
+      ],
+      "builds": [
+        "PC-A2C34D2F",
+        "PC-6A886F05",
+        "PC-1BCBC3CA"
+      ]
+    },
+    {
+      "mode": "plan",
+      "elapsed_s": 14.409,
+      "react_turns": 4,
+      "plan_steps": 2,
+      "tools": [
+        "find_builds",
+        "compare_builds"
+      ],
+      "builds": [
+        "PC-A2C34D2F",
+        "PC-6A886F05",
+        "PC-1BCBC3CA"
+      ]
+    }
+  ],
+  "sqlite": {
+    "orders_after_reject": 0,
+    "orders_after_approve": 1,
+    "order_id": "4545f8ee86084fd486a4cd48b95363f4",
+    "integrity_check": "ok"
+  }
+}

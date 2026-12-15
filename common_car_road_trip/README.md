@@ -14,4 +14,4 @@ if (-not (Test-Path -LiteralPath $secretFile)) {
 }
 ```
 
-Контейнери, мережі й томи належать відповідним Compose-проєктам. Конфігурацію ORS можна редагувати окремо для кожного ДЗ. [ДЗ 1](../hw1_react_agent/compose.yaml) · [ДЗ 2](../hw2_plan_and_execute/compose.yaml)
+Кожне ДЗ має окремі контейнери й мережу. Графи ORS, конфігураційний каталог і кеш SearXNG зберігаються в `.runtime/` відповідного ДЗ. Конфігурацію ORS можна редагувати окремо для кожного ДЗ. [ДЗ 1](../hw1_react_agent/compose.yaml) · [ДЗ 2](../hw2_plan_and_execute/compose.yaml)

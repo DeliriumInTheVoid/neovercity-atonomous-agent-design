@@ -1,0 +1,1516 @@
+{
+  "model": "Qwen3.8-27B-Q6_K",
+  "provider": "local",
+  "rag": "ChromaDB HTTP",
+  "simulated": true,
+  "separate_cli_processes": true,
+  "runs": {
+    "react": {
+      "thread_id": "react",
+      "command": "ask",
+      "elapsed_s": 14.758,
+      "next": [],
+      "history_size": 1,
+      "run_id": "965ac1aec65c4a51889225d9cecf0640",
+      "query": "Знайди 3 найкращих варіанти бездротових навушників до 3000 грн: порівняй ціни, перевір наявність, порахуй повну вартість з доставкою до Львова, запропонуй оптимальний вибір.",
+      "catalog": "shop",
+      "mode": "react",
+      "status": "finished",
+      "remaining": [],
+      "answer": "Навчальний каталог · ліміт із доставкою 3000 грн\nHP-101 Vira Air · Audio 2590 грн (4 шт.) / Bit 2450 грн (0 шт.) / City 2650 грн (2 шт.)\nHP-102 Luno Mini · Audio 1990 грн (6 шт.) / Bit 1890 грн (3 шт.) / City 1950 грн (2 шт.)\nHP-103 Orbi Flow · Audio 2390 грн (2 шт.) / Bit 2490 грн (2 шт.) / City 2290 грн (1 шт.)\nHP-104 Vira Pro · Audio 2850 грн (0 шт.) / Bit 2890 грн (0 шт.) / City 2900 грн (0 шт.) · немає в наявності\nПеревірені пропозиції · Львів\n1. HP-101 Vira Air · Audio · 92/100 · 2590 + 80 = 2670 грн\n2. HP-103 Orbi Flow · City · 88/100 · 2290 + 80 = 2370 грн\n3. HP-102 Luno Mini · Bit · 84/100 · 1890 + 80 = 1970 грн\nРекомендую Vira Air за найвищим навчальним рейтингом серед перевірених варіантів. Залишок бюджету — 330 грн.",
+      "events": [
+        {
+          "node": "executor",
+          "step": "Знайди 3 найкращих варіанти бездротових навушників до 3000 грн: порівняй ціни, перевір наявність, порахуй повну вартість з доставкою до Львова, запропонуй оптимальний вибір."
+        },
+        {
+          "node": "llm",
+          "calls": [
+            "product_search"
+          ],
+          "step": 1,
+          "timestamp": "2026-12-15T11:31:59.971242+00:00",
+          "duration_sec": 1.712
+        },
+        {
+          "node": "tools",
+          "name": "product_search",
+          "args": {
+            "query": "бездротові навушники",
+            "category": "headphones",
+            "max_price": 3000
+          },
+          "result": {
+            "data": {
+              "max_price": 3000,
+              "products": [
+                {
+                  "anc": true,
+                  "codec": "AAC",
+                  "from_uah": 2450,
+                  "name": "Vira Air",
+                  "product_id": "HP-101",
+                  "rating": 92,
+                  "wireless": true
+                },
+                {
+                  "anc": false,
+                  "codec": "AAC",
+                  "from_uah": 1890,
+                  "name": "Luno Mini",
+                  "product_id": "HP-102",
+                  "rating": 84,
+                  "wireless": true
+                },
+                {
+                  "anc": true,
+                  "codec": "SBC",
+                  "from_uah": 2290,
+                  "name": "Orbi Flow",
+                  "product_id": "HP-103",
+                  "rating": 88,
+                  "wireless": true
+                },
+                {
+                  "anc": true,
+                  "codec": "LDAC",
+                  "from_uah": 2850,
+                  "name": "Vira Pro",
+                  "product_id": "HP-104",
+                  "rating": 96,
+                  "wireless": true
+                }
+              ]
+            },
+            "status": "ok"
+          },
+          "step": 1,
+          "timestamp": "2026-12-15T11:31:59.972053+00:00",
+          "duration_sec": 0.0004
+        },
+        {
+          "node": "llm",
+          "calls": [
+            "price_compare",
+            "stock_check",
+            "shipping_cost"
+          ],
+          "step": 2,
+          "timestamp": "2026-12-15T11:32:03.601704+00:00",
+          "duration_sec": 3.6293
+        },
+        {
+          "node": "tools",
+          "name": "price_compare",
+          "args": {
+            "product_id": [
+              "HP-101",
+              "HP-102",
+              "HP-103",
+              "HP-104"
+            ],
+            "stores": [
+              "Audio",
+              "Bit",
+              "City"
+            ]
+          },
+          "result": {
+            "data": {
+              "prices": {
+                "HP-101": {
+                  "Audio": 2590,
+                  "Bit": 2450,
+                  "City": 2650
+                },
+                "HP-102": {
+                  "Audio": 1990,
+                  "Bit": 1890,
+                  "City": 1950
+                },
+                "HP-103": {
+                  "Audio": 2390,
+                  "Bit": 2490,
+                  "City": 2290
+                },
+                "HP-104": {
+                  "Audio": 2850,
+                  "Bit": 2890,
+                  "City": 2900
+                }
+              }
+            },
+            "status": "ok"
+          },
+          "step": 2,
+          "timestamp": "2026-12-15T11:32:03.602409+00:00",
+          "duration_sec": 0.0003
+        },
+        {
+          "node": "tools",
+          "name": "stock_check",
+          "args": {
+            "product_id": [
+              "HP-101",
+              "HP-102",
+              "HP-103",
+              "HP-104"
+            ],
+            "store": "all"
+          },
+          "result": {
+            "data": {
+              "stock": {
+                "HP-101": {
+                  "Audio": 4,
+                  "Bit": 0,
+                  "City": 2
+                },
+                "HP-102": {
+                  "Audio": 6,
+                  "Bit": 3,
+                  "City": 2
+                },
+                "HP-103": {
+                  "Audio": 2,
+                  "Bit": 2,
+                  "City": 1
+                },
+                "HP-104": {
+                  "Audio": 0,
+                  "Bit": 0,
+                  "City": 0
+                }
+              }
+            },
+            "status": "ok"
+          },
+          "step": 2,
+          "timestamp": "2026-12-15T11:32:03.602618+00:00",
+          "duration_sec": 0.0002
+        },
+        {
+          "node": "tools",
+          "name": "shipping_cost",
+          "args": {
+            "product_id": [
+              "HP-101",
+              "HP-102",
+              "HP-103",
+              "HP-104"
+            ],
+            "city": "Львів"
+          },
+          "result": {
+            "data": {
+              "city": "Львів",
+              "shipping": {
+                "HP-101": 80,
+                "HP-102": 80,
+                "HP-103": 80,
+                "HP-104": 80
+              }
+            },
+            "status": "ok"
+          },
+          "step": 2,
+          "timestamp": "2026-12-15T11:32:03.602940+00:00",
+          "duration_sec": 0.0003
+        },
+        {
+          "node": "llm",
+          "calls": [],
+          "step": 3,
+          "timestamp": "2026-12-15T11:32:11.499002+00:00",
+          "duration_sec": 7.8958
+        },
+        {
+          "node": "react_end",
+          "stop": "finished",
+          "steps": 3,
+          "answer": "Ось 3 найкращі доступні варіанти бездротових навушників до 3000 грн з доставкою до Львова (доставка 80 грн):\n\n1. **Vira Air (HP-101)** — рейтинг 92, ANC, кодек AAC. Найкраща ціна: **Bit — 2450 грн**, залишок 0 (немає). Доступно: **Audio — 2590 грн** (4 шт) або City — 2650 грн (2 шт). Повна вартість з Audio: **2670 грн**.\n2. **Orbi Flow (HP-103)** — рейтинг 88, ANC, кодек SBC. Найкраща ціна: **City — 2290 грн** (1 шт), Audio — 2390 грн (2 шт). Повна вартість з City: **2370 грн**.\n3. **Luno Mini (HP-102)** — рейтинг 84, без ANC, кодек AAC. Найкраща ціна: **Bit — 1890 грн** (3 шт). Повна вартість: **1970 грн**.\n\n⚠️ Vira Pro (HP-104, рейтинг 96) — найкращий за якістю, але **немає в наявності** в жодному магазині, тому його пропущено.\n\n**Оптимальний вибір:** **Vira Air (HP-101) в Audio за 2590 грн + 80 грн доставка = 2670 грн** — найвищий рейтинг серед доступних, є ANC, і залишок 4 шт. Якщо важливіша ціна — **Orbi Flow (HP-103) в City за 2290 + 80 = 2370 грн**.\n\nЯкщо хочете, можу оформити замовлення на обрану модель — скажіть, яку, кількість, адресу (Місто, пункт видачі) та спосіб оплати (cod/card)."
+        },
+        {
+          "node": "finish",
+          "status": "finished"
+        }
+      ],
+      "offers": [
+        {
+          "anc": true,
+          "codec": "AAC",
+          "from_uah": 2450,
+          "name": "Vira Air",
+          "product_id": "HP-101",
+          "rating": 92,
+          "wireless": true,
+          "store": "Audio",
+          "stock": 4,
+          "city": "Львів",
+          "price": 2590,
+          "shipping_uah": 80,
+          "total_uah": 2670
+        },
+        {
+          "anc": true,
+          "codec": "SBC",
+          "from_uah": 2290,
+          "name": "Orbi Flow",
+          "product_id": "HP-103",
+          "rating": 88,
+          "wireless": true,
+          "store": "City",
+          "stock": 1,
+          "city": "Львів",
+          "price": 2290,
+          "shipping_uah": 80,
+          "total_uah": 2370
+        },
+        {
+          "anc": false,
+          "codec": "AAC",
+          "from_uah": 1890,
+          "name": "Luno Mini",
+          "product_id": "HP-102",
+          "rating": 84,
+          "wireless": true,
+          "store": "Bit",
+          "stock": 3,
+          "city": "Львів",
+          "price": 1890,
+          "shipping_uah": 80,
+          "total_uah": 1970
+        }
+      ],
+      "proposal": null,
+      "decision": null
+    },
+    "plan": {
+      "thread_id": "plan",
+      "command": "ask",
+      "elapsed_s": 23.773,
+      "next": [],
+      "history_size": 1,
+      "run_id": "7b2f4f58f51f476a9ae31b3c7e973823",
+      "query": "Знайди 3 найкращих варіанти бездротових навушників до 3000 грн: порівняй ціни, перевір наявність, порахуй повну вартість з доставкою до Львова, запропонуй оптимальний вибір.",
+      "catalog": "shop",
+      "mode": "plan",
+      "status": "finished",
+      "remaining": [],
+      "answer": "Навчальний каталог · ліміт із доставкою 3000 грн\nHP-101 Vira Air · Audio 2590 грн (4 шт.) / Bit 2450 грн (0 шт.) / City 2650 грн (2 шт.)\nHP-102 Luno Mini · Audio 1990 грн (6 шт.) / Bit 1890 грн (3 шт.) / City 1950 грн (2 шт.)\nHP-103 Orbi Flow · Audio 2390 грн (2 шт.) / Bit 2490 грн (2 шт.) / City 2290 грн (1 шт.)\nHP-104 Vira Pro · Audio 2850 грн (0 шт.) / Bit 2890 грн (0 шт.) / City 2900 грн (0 шт.) · немає в наявності\nПеревірені пропозиції · Львів\n1. HP-101 Vira Air · Audio · 92/100 · 2590 + 80 = 2670 грн\n2. HP-103 Orbi Flow · City · 88/100 · 2290 + 80 = 2370 грн\n3. HP-102 Luno Mini · Bit · 84/100 · 1890 + 80 = 1970 грн\nРекомендую Vira Air за найвищим навчальним рейтингом серед перевірених варіантів. Залишок бюджету — 330 грн.",
+      "events": [
+        {
+          "node": "planner",
+          "steps": [
+            "Підбрати бездротові навушники до 3000 грн (product_search)",
+            "Порівняти ціни знайдених моделей у магазинах Audio, Bit, City (price_compare)",
+            "Перевірити наявність усіх кандидатів (stock_check)",
+            "Розрахувати вартість доставки до Львова для всіх кандидатів (shipping_cost)"
+          ]
+        },
+        {
+          "node": "executor",
+          "step": "Підбрати бездротові навушники до 3000 грн (product_search)"
+        },
+        {
+          "node": "llm",
+          "calls": [
+            "product_search"
+          ],
+          "step": 1,
+          "timestamp": "2026-12-15T11:32:19.748936+00:00",
+          "duration_sec": 1.2358
+        },
+        {
+          "node": "tools",
+          "name": "product_search",
+          "args": {
+            "query": "бездротові навушники",
+            "category": "headphones",
+            "max_price": 3000
+          },
+          "result": {
+            "data": {
+              "max_price": 3000,
+              "products": [
+                {
+                  "anc": true,
+                  "codec": "AAC",
+                  "from_uah": 2450,
+                  "name": "Vira Air",
+                  "product_id": "HP-101",
+                  "rating": 92,
+                  "wireless": true
+                },
+                {
+                  "anc": false,
+                  "codec": "AAC",
+                  "from_uah": 1890,
+                  "name": "Luno Mini",
+                  "product_id": "HP-102",
+                  "rating": 84,
+                  "wireless": true
+                },
+                {
+                  "anc": true,
+                  "codec": "SBC",
+                  "from_uah": 2290,
+                  "name": "Orbi Flow",
+                  "product_id": "HP-103",
+                  "rating": 88,
+                  "wireless": true
+                },
+                {
+                  "anc": true,
+                  "codec": "LDAC",
+                  "from_uah": 2850,
+                  "name": "Vira Pro",
+                  "product_id": "HP-104",
+                  "rating": 96,
+                  "wireless": true
+                }
+              ]
+            },
+            "status": "ok"
+          },
+          "step": 1,
+          "timestamp": "2026-12-15T11:32:19.750361+00:00",
+          "duration_sec": 0.0004
+        },
+        {
+          "node": "llm",
+          "calls": [],
+          "step": 2,
+          "timestamp": "2026-12-15T11:32:21.182836+00:00",
+          "duration_sec": 1.4322
+        },
+        {
+          "node": "react_end",
+          "stop": "finished",
+          "steps": 2,
+          "answer": "Знайшов 4 бездротові моделі до 3000 грн: Vira Air (HP-101, 92), Luno Mini (HP-102, 84), Orbi Flow (HP-103, 88) та Vira Pro (HP-104, 96)."
+        },
+        {
+          "node": "replanner",
+          "action": "continue",
+          "updated_steps": [],
+          "answer": ""
+        },
+        {
+          "node": "executor",
+          "step": "Порівняти ціни знайдених моделей у магазинах Audio, Bit, City (price_compare)"
+        },
+        {
+          "node": "llm",
+          "calls": [
+            "price_compare"
+          ],
+          "step": 1,
+          "timestamp": "2026-12-15T11:32:23.835640+00:00",
+          "duration_sec": 1.708
+        },
+        {
+          "node": "tools",
+          "name": "price_compare",
+          "args": {
+            "product_id": [
+              "HP-101",
+              "HP-102",
+              "HP-103",
+              "HP-104"
+            ],
+            "stores": [
+              "Audio",
+              "Bit",
+              "City"
+            ]
+          },
+          "result": {
+            "data": {
+              "prices": {
+                "HP-101": {
+                  "Audio": 2590,
+                  "Bit": 2450,
+                  "City": 2650
+                },
+                "HP-102": {
+                  "Audio": 1990,
+                  "Bit": 1890,
+                  "City": 1950
+                },
+                "HP-103": {
+                  "Audio": 2390,
+                  "Bit": 2490,
+                  "City": 2290
+                },
+                "HP-104": {
+                  "Audio": 2850,
+                  "Bit": 2890,
+                  "City": 2900
+                }
+              }
+            },
+            "status": "ok"
+          },
+          "step": 1,
+          "timestamp": "2026-12-15T11:32:23.837099+00:00",
+          "duration_sec": 0.0004
+        },
+        {
+          "node": "llm",
+          "calls": [],
+          "step": 2,
+          "timestamp": "2026-12-15T11:32:25.509183+00:00",
+          "duration_sec": 1.6717
+        },
+        {
+          "node": "react_end",
+          "stop": "finished",
+          "steps": 2,
+          "answer": "Порівняв ціни: Vira Air (HP-101) — від 2450 грн у Bit, Luno Mini (HP-102) — від 1890 грн у Bit, Orbi Flow (HP-103) — від 2290 грн у City, Vira Pro (HP-104) — від 2850 грн у Audio."
+        },
+        {
+          "node": "replanner",
+          "action": "continue",
+          "updated_steps": [],
+          "answer": ""
+        },
+        {
+          "node": "executor",
+          "step": "Перевірити наявність усіх кандидатів (stock_check)"
+        },
+        {
+          "node": "llm",
+          "calls": [
+            "stock_check"
+          ],
+          "step": 1,
+          "timestamp": "2026-12-15T11:32:28.270708+00:00",
+          "duration_sec": 1.7111
+        },
+        {
+          "node": "tools",
+          "name": "stock_check",
+          "args": {
+            "product_id": [
+              "HP-101",
+              "HP-102",
+              "HP-103",
+              "HP-104"
+            ],
+            "store": "all"
+          },
+          "result": {
+            "data": {
+              "stock": {
+                "HP-101": {
+                  "Audio": 4,
+                  "Bit": 0,
+                  "City": 2
+                },
+                "HP-102": {
+                  "Audio": 6,
+                  "Bit": 3,
+                  "City": 2
+                },
+                "HP-103": {
+                  "Audio": 2,
+                  "Bit": 2,
+                  "City": 1
+                },
+                "HP-104": {
+                  "Audio": 0,
+                  "Bit": 0,
+                  "City": 0
+                }
+              }
+            },
+            "status": "ok"
+          },
+          "step": 1,
+          "timestamp": "2026-12-15T11:32:28.271371+00:00",
+          "duration_sec": 0.0003
+        },
+        {
+          "node": "llm",
+          "calls": [],
+          "step": 2,
+          "timestamp": "2026-12-15T11:32:30.154259+00:00",
+          "duration_sec": 1.8826
+        },
+        {
+          "node": "react_end",
+          "stop": "finished",
+          "steps": 2,
+          "answer": "Перевірено наявність: Vira Air (HP-101) — 4 у Audio, 2 у City; Luno Mini (HP-102) — 6 у Audio, 3 у Bit, 2 у City; Orbi Flow (HP-103) — 2 у Audio, 2 у Bit, 1 у City; Vira Pro (HP-104) — немає в жодному магазині, тому її виключено."
+        },
+        {
+          "node": "replanner",
+          "action": "continue",
+          "updated_steps": [],
+          "answer": ""
+        },
+        {
+          "node": "executor",
+          "step": "Розрахувати вартість доставки до Львова для всіх кандидатів (shipping_cost)"
+        },
+        {
+          "node": "llm",
+          "calls": [
+            "shipping_cost"
+          ],
+          "step": 1,
+          "timestamp": "2026-12-15T11:32:33.259853+00:00",
+          "duration_sec": 1.8995
+        },
+        {
+          "node": "tools",
+          "name": "shipping_cost",
+          "args": {
+            "product_id": [
+              "HP-101",
+              "HP-102",
+              "HP-103",
+              "HP-104"
+            ],
+            "city": "Львів"
+          },
+          "result": {
+            "data": {
+              "city": "Львів",
+              "shipping": {
+                "HP-101": 80,
+                "HP-102": 80,
+                "HP-103": 80,
+                "HP-104": 80
+              }
+            },
+            "status": "ok"
+          },
+          "step": 1,
+          "timestamp": "2026-12-15T11:32:33.260633+00:00",
+          "duration_sec": 0.0004
+        },
+        {
+          "node": "llm",
+          "calls": [],
+          "step": 2,
+          "timestamp": "2026-12-15T11:32:33.699879+00:00",
+          "duration_sec": 0.4389
+        },
+        {
+          "node": "react_end",
+          "stop": "finished",
+          "steps": 2,
+          "answer": "Вартість доставки до Львова для всіх моделей становить 80 грн."
+        },
+        {
+          "node": "replanner",
+          "action": "finish",
+          "updated_steps": [],
+          "answer": "Готово! Ось 3 найкращі бездротові навушники до 3000 грн з доставкою до Львова:\n\n1. **Vira Air (HP-101)** — рейтинг 92, ANC, AAC. 2590 грн (Audio) + 80 грн доставка = **2670 грн**.\n2. **Orbi Flow (HP-103)** — рейтинг 88, ANC, SBC. 2290 грн (City) + 80 грн доставка = **2370 грн**.\n3. **Luno Mini (HP-102)** — рейтинг 84, AAC. 1890 грн (Bit) + 80 грн доставка = **1970 грн**.\n\nМодель Vira Pro (HP-104, рейтинг 96) розпродана в усіх магазинах, тому її виключено.\n\n**Оптимальний вибір:** Vira Air — найвищий рейтинг серед доступних моделей, активне шумозаглушення та повна вартість 2670 грн у межах бюджету. Якщо хочете зекономити, Orbi Flow за 2370 грн теж має ANC і рейтинг 88."
+        },
+        {
+          "node": "finish",
+          "status": "finished"
+        }
+      ],
+      "offers": [
+        {
+          "anc": true,
+          "codec": "AAC",
+          "from_uah": 2450,
+          "name": "Vira Air",
+          "product_id": "HP-101",
+          "rating": 92,
+          "wireless": true,
+          "store": "Audio",
+          "stock": 4,
+          "city": "Львів",
+          "price": 2590,
+          "shipping_uah": 80,
+          "total_uah": 2670
+        },
+        {
+          "anc": true,
+          "codec": "SBC",
+          "from_uah": 2290,
+          "name": "Orbi Flow",
+          "product_id": "HP-103",
+          "rating": 88,
+          "wireless": true,
+          "store": "City",
+          "stock": 1,
+          "city": "Львів",
+          "price": 2290,
+          "shipping_uah": 80,
+          "total_uah": 2370
+        },
+        {
+          "anc": false,
+          "codec": "AAC",
+          "from_uah": 1890,
+          "name": "Luno Mini",
+          "product_id": "HP-102",
+          "rating": 84,
+          "wireless": true,
+          "store": "Bit",
+          "stock": 3,
+          "city": "Львів",
+          "price": 1890,
+          "shipping_uah": 80,
+          "total_uah": 1970
+        }
+      ],
+      "proposal": null,
+      "decision": null
+    },
+    "knowledge": {
+      "thread_id": "guide",
+      "command": "ask",
+      "elapsed_s": 5.738,
+      "next": [],
+      "history_size": 1,
+      "run_id": "04bd49dc16ce4974bd424b893b35945c",
+      "query": "Поясни, як працює активне шумозаглушення ANC у навушниках і чи прибирає воно голоси.",
+      "catalog": "shop",
+      "mode": "react",
+      "status": "finished",
+      "remaining": [],
+      "answer": "Активне шумозаглушення (ANC) працює так: мікрофони навушників вловлюють зовнішній звук, а електроніка додає компенсувальний сигнал, який «згладжує» небажані шуми. Найкраще ANC приглушує рівномірний гул (наприклад, двигун транспорту), але голоси людей та різкі звуки воно прибирає значно гірше — повністю усунути їх не вдається. Також на загальну ізоляцію впливає посадка навушників (пасивна ізоляція), а ввімкнене ANC може трохи скорочувати час роботи від батареї.\n\nДжерело: довідка `audio-anc`.",
+      "events": [
+        {
+          "node": "executor",
+          "step": "Поясни, як працює активне шумозаглушення ANC у навушниках і чи прибирає воно голоси."
+        },
+        {
+          "node": "llm",
+          "calls": [
+            "search_knowledge"
+          ],
+          "step": 1,
+          "timestamp": "2026-12-15T11:32:43.645175+00:00",
+          "duration_sec": 1.2173
+        },
+        {
+          "node": "tools",
+          "name": "search_knowledge",
+          "args": {
+            "query": "як працює активне шумозаглушення ANC у навушниках і чи прибирає воно голоси"
+          },
+          "result": {
+            "data": {
+              "collection": "hw3-shopping-tfidf-v1-f3d980636f47",
+              "count": 21,
+              "documents": [
+                {
+                  "distance": 1.1545,
+                  "id": "audio-anc",
+                  "text": "Активне шумозаглушення ANC у навушниках. Мікрофони вловлюють зовнішній звук, а навушники додають компенсувальний сигнал. ANC краще приглушує рівномірний гул транспорту, ніж голоси або різкі звуки. Посадка впливає на пасивну ізоляцію, а ввімкнене ANC може зменшувати час роботи."
+                },
+                {
+                  "distance": 1.4488,
+                  "id": "audio-calls",
+                  "text": "Гарнітура для дзвінків. Перевір запис голосу в тихій кімнаті і на вулиці. Шумозаглушення мікрофона під час виклику та приглушення зовнішніх звуків для слухача виконують різні завдання."
+                },
+                {
+                  "distance": 1.5803,
+                  "id": "audio-battery",
+                  "text": "Автономність навушників TWS. Розрізняй роботу від однієї зарядки і час разом із зарядним футляром. Окремо порівняй автономність із шумозаглушенням, під час розмов та відтворення музики."
+                }
+              ]
+            },
+            "status": "ok"
+          },
+          "step": 1,
+          "timestamp": "2026-12-15T11:32:44.937924+00:00",
+          "duration_sec": 1.2923
+        },
+        {
+          "node": "llm",
+          "calls": [],
+          "step": 2,
+          "timestamp": "2026-12-15T11:32:47.971938+00:00",
+          "duration_sec": 3.0335
+        },
+        {
+          "node": "react_end",
+          "stop": "finished",
+          "steps": 2,
+          "answer": "Активне шумозаглушення (ANC) працює так: мікрофони навушників вловлюють зовнішній звук, а електроніка додає компенсувальний сигнал, який «згладжує» небажані шуми. Найкраще ANC приглушує рівномірний гул (наприклад, двигун транспорту), але голоси людей та різкі звуки воно прибирає значно гірше — повністю усунути їх не вдається. Також на загальну ізоляцію впливає посадка навушників (пасивна ізоляція), а ввімкнене ANC може трохи скорочувати час роботи від батареї.\n\nДжерело: довідка `audio-anc`."
+        },
+        {
+          "node": "finish",
+          "status": "finished"
+        }
+      ],
+      "offers": [],
+      "proposal": null,
+      "decision": null
+    },
+    "discount": {
+      "thread_id": "promo",
+      "command": "ask",
+      "elapsed_s": 2.261,
+      "next": [],
+      "history_size": 1,
+      "run_id": "80ea8439a33f45b889dd78a25a6a72d8",
+      "query": "Яка знижка за промокодом SOUND10 на товар за 2590 грн?",
+      "catalog": "shop",
+      "mode": "react",
+      "status": "finished",
+      "remaining": [],
+      "answer": "Знижка 10% — 259 грн. До сплати без доставки — 2331 грн.",
+      "events": [
+        {
+          "node": "executor",
+          "step": "Яка знижка за промокодом SOUND10 на товар за 2590 грн?"
+        },
+        {
+          "node": "llm",
+          "calls": [
+            "discount_calculator"
+          ],
+          "step": 1,
+          "timestamp": "2026-12-15T11:32:51.853137+00:00",
+          "duration_sec": 1.1893
+        },
+        {
+          "node": "tools",
+          "name": "discount_calculator",
+          "args": {
+            "price": 2590,
+            "promo_code": "SOUND10"
+          },
+          "result": {
+            "data": {
+              "discount_uah": 259,
+              "final_uah": 2331,
+              "percent": 10,
+              "price": 2590
+            },
+            "status": "ok"
+          },
+          "step": 1,
+          "timestamp": "2026-12-15T11:32:51.853901+00:00",
+          "duration_sec": 0.0003
+        },
+        {
+          "node": "llm",
+          "calls": [],
+          "step": 2,
+          "timestamp": "2026-12-15T11:32:52.725314+00:00",
+          "duration_sec": 0.8711
+        },
+        {
+          "node": "react_end",
+          "stop": "finished",
+          "steps": 2,
+          "answer": "За промокодом SOUND10 знижка становить 10% — 259 грн, тож товар за 2590 грн коштуватиме 2331 грн."
+        },
+        {
+          "node": "finish",
+          "status": "finished"
+        }
+      ],
+      "offers": [],
+      "proposal": null,
+      "decision": null
+    },
+    "reject_pause": {
+      "thread_id": "react",
+      "command": "ask",
+      "elapsed_s": 2.474,
+      "next": [
+        "place_order"
+      ],
+      "history_size": 1,
+      "run_id": "ae00901bd295413faefc2f800b0ec300",
+      "query": "Замов HP-101, кількість 1, адреса «Львів, Тестове відділення 7», оплата при отриманні (cod). Промокод SOUND10.",
+      "catalog": "shop",
+      "mode": "react",
+      "status": "approval",
+      "remaining": [],
+      "answer": "Підтвердіть або відхиліть навчальне замовлення.\nHP-101 · Vira Air · Audio\n1 × 2590 грн − 259 грн знижки + 80 грн доставки = 2411 грн\nЛьвів, Тестове відділення 7 · оплата при отриманні",
+      "events": [
+        {
+          "node": "executor",
+          "step": "Замов HP-101, кількість 1, адреса «Львів, Тестове відділення 7», оплата при отриманні (cod). Промокод SOUND10."
+        },
+        {
+          "node": "llm",
+          "calls": [
+            "place_order"
+          ],
+          "step": 1,
+          "timestamp": "2026-12-15T11:32:57.792486+00:00",
+          "duration_sec": 2.3698
+        },
+        {
+          "node": "tools",
+          "name": "place_order",
+          "args": {
+            "product_id": "HP-101",
+            "quantity": 1,
+            "address": "Львів, Тестове відділення 7",
+            "payment_method": "cod",
+            "promo_code": "SOUND10"
+          },
+          "result": {
+            "data": {
+              "approval_required": true,
+              "order": {
+                "address": "Львів, Тестове відділення 7",
+                "discount_uah": 259,
+                "name": "Vira Air",
+                "payment_method": "cod",
+                "price": 2590,
+                "product_id": "HP-101",
+                "promo_code": "SOUND10",
+                "quantity": 1,
+                "shipping_uah": 80,
+                "store": "Audio",
+                "total_uah": 2411
+              }
+            },
+            "status": "ok"
+          },
+          "step": 1,
+          "timestamp": "2026-12-15T11:32:57.793333+00:00",
+          "duration_sec": 0.0004
+        },
+        {
+          "node": "react_end",
+          "stop": "approval",
+          "steps": 1,
+          "answer": ""
+        },
+        {
+          "node": "interrupt_before",
+          "next": "place_order",
+          "request_id": "ae00901bd295413faefc2f800b0ec300"
+        }
+      ],
+      "offers": [
+        {
+          "anc": true,
+          "codec": "AAC",
+          "from_uah": 2450,
+          "name": "Vira Air",
+          "product_id": "HP-101",
+          "rating": 92,
+          "wireless": true,
+          "store": "Audio",
+          "stock": 4,
+          "city": "Львів",
+          "price": 2590,
+          "shipping_uah": 80,
+          "total_uah": 2670
+        },
+        {
+          "anc": true,
+          "codec": "SBC",
+          "from_uah": 2290,
+          "name": "Orbi Flow",
+          "product_id": "HP-103",
+          "rating": 88,
+          "wireless": true,
+          "store": "City",
+          "stock": 1,
+          "city": "Львів",
+          "price": 2290,
+          "shipping_uah": 80,
+          "total_uah": 2370
+        },
+        {
+          "anc": false,
+          "codec": "AAC",
+          "from_uah": 1890,
+          "name": "Luno Mini",
+          "product_id": "HP-102",
+          "rating": 84,
+          "wireless": true,
+          "store": "Bit",
+          "stock": 3,
+          "city": "Львів",
+          "price": 1890,
+          "shipping_uah": 80,
+          "total_uah": 1970
+        }
+      ],
+      "proposal": {
+        "address": "Львів, Тестове відділення 7",
+        "discount_uah": 259,
+        "name": "Vira Air",
+        "payment_method": "cod",
+        "price": 2590,
+        "product_id": "HP-101",
+        "promo_code": "SOUND10",
+        "quantity": 1,
+        "shipping_uah": 80,
+        "store": "Audio",
+        "total_uah": 2411
+      },
+      "decision": null
+    },
+    "reject_state": {
+      "command": "state",
+      "thread_id": "react",
+      "run_id": "ae00901bd295413faefc2f800b0ec300",
+      "status": "approval",
+      "next": [
+        "place_order"
+      ],
+      "history_size": 1,
+      "proposal": {
+        "address": "Львів, Тестове відділення 7",
+        "discount_uah": 259,
+        "name": "Vira Air",
+        "payment_method": "cod",
+        "price": 2590,
+        "product_id": "HP-101",
+        "promo_code": "SOUND10",
+        "quantity": 1,
+        "shipping_uah": 80,
+        "store": "Audio",
+        "total_uah": 2411
+      }
+    },
+    "reject": {
+      "thread_id": "react",
+      "command": "reject",
+      "elapsed_s": 0.329,
+      "next": [],
+      "history_size": 2,
+      "run_id": "ae00901bd295413faefc2f800b0ec300",
+      "query": "Замов HP-101, кількість 1, адреса «Львів, Тестове відділення 7», оплата при отриманні (cod). Промокод SOUND10.",
+      "catalog": "shop",
+      "mode": "react",
+      "status": "rejected",
+      "remaining": [],
+      "answer": "Відхилено. Замовлення не створено.",
+      "events": [
+        {
+          "node": "executor",
+          "step": "Замов HP-101, кількість 1, адреса «Львів, Тестове відділення 7», оплата при отриманні (cod). Промокод SOUND10."
+        },
+        {
+          "node": "llm",
+          "calls": [
+            "place_order"
+          ],
+          "step": 1,
+          "timestamp": "2026-12-15T11:32:57.792486+00:00",
+          "duration_sec": 2.3698
+        },
+        {
+          "node": "tools",
+          "name": "place_order",
+          "args": {
+            "product_id": "HP-101",
+            "quantity": 1,
+            "address": "Львів, Тестове відділення 7",
+            "payment_method": "cod",
+            "promo_code": "SOUND10"
+          },
+          "result": {
+            "data": {
+              "approval_required": true,
+              "order": {
+                "address": "Львів, Тестове відділення 7",
+                "discount_uah": 259,
+                "name": "Vira Air",
+                "payment_method": "cod",
+                "price": 2590,
+                "product_id": "HP-101",
+                "promo_code": "SOUND10",
+                "quantity": 1,
+                "shipping_uah": 80,
+                "store": "Audio",
+                "total_uah": 2411
+              }
+            },
+            "status": "ok"
+          },
+          "step": 1,
+          "timestamp": "2026-12-15T11:32:57.793333+00:00",
+          "duration_sec": 0.0004
+        },
+        {
+          "node": "react_end",
+          "stop": "approval",
+          "steps": 1,
+          "answer": ""
+        },
+        {
+          "node": "interrupt_before",
+          "next": "place_order",
+          "request_id": "ae00901bd295413faefc2f800b0ec300"
+        },
+        {
+          "node": "place_order",
+          "decision": {
+            "action": "reject",
+            "request_id": "ae00901bd295413faefc2f800b0ec300"
+          },
+          "result": {
+            "data": {
+              "product_id": "HP-101",
+              "result": "rejected"
+            },
+            "status": "ok"
+          }
+        },
+        {
+          "node": "finish",
+          "status": "rejected"
+        }
+      ],
+      "offers": [
+        {
+          "anc": true,
+          "codec": "AAC",
+          "from_uah": 2450,
+          "name": "Vira Air",
+          "product_id": "HP-101",
+          "rating": 92,
+          "wireless": true,
+          "store": "Audio",
+          "stock": 4,
+          "city": "Львів",
+          "price": 2590,
+          "shipping_uah": 80,
+          "total_uah": 2670
+        },
+        {
+          "anc": true,
+          "codec": "SBC",
+          "from_uah": 2290,
+          "name": "Orbi Flow",
+          "product_id": "HP-103",
+          "rating": 88,
+          "wireless": true,
+          "store": "City",
+          "stock": 1,
+          "city": "Львів",
+          "price": 2290,
+          "shipping_uah": 80,
+          "total_uah": 2370
+        },
+        {
+          "anc": false,
+          "codec": "AAC",
+          "from_uah": 1890,
+          "name": "Luno Mini",
+          "product_id": "HP-102",
+          "rating": 84,
+          "wireless": true,
+          "store": "Bit",
+          "stock": 3,
+          "city": "Львів",
+          "price": 1890,
+          "shipping_uah": 80,
+          "total_uah": 1970
+        }
+      ],
+      "proposal": {
+        "address": "Львів, Тестове відділення 7",
+        "discount_uah": 259,
+        "name": "Vira Air",
+        "payment_method": "cod",
+        "price": 2590,
+        "product_id": "HP-101",
+        "promo_code": "SOUND10",
+        "quantity": 1,
+        "shipping_uah": 80,
+        "store": "Audio",
+        "total_uah": 2411
+      },
+      "decision": {
+        "action": "reject",
+        "request_id": "ae00901bd295413faefc2f800b0ec300"
+      }
+    },
+    "approve_pause": {
+      "thread_id": "plan",
+      "command": "ask",
+      "elapsed_s": 4.243,
+      "next": [
+        "place_order"
+      ],
+      "history_size": 1,
+      "run_id": "f1e1c14873fd455bb489ee7524c8842e",
+      "query": "Замов HP-101, кількість 1, адреса «Львів, Тестове відділення 7», оплата при отриманні (cod). Промокод SOUND10.",
+      "catalog": "shop",
+      "mode": "plan",
+      "status": "approval",
+      "remaining": [],
+      "answer": "Підтвердіть або відхиліть навчальне замовлення.\nHP-101 · Vira Air · Audio\n1 × 2590 грн − 259 грн знижки + 80 грн доставки = 2411 грн\nЛьвів, Тестове відділення 7 · оплата при отриманні",
+      "events": [
+        {
+          "node": "planner",
+          "steps": [
+            "Замовити HP-101 (кількість 1) на адресу «Львів, Тестове відділення 7» з оплатою cod"
+          ]
+        },
+        {
+          "node": "executor",
+          "step": "Замовити HP-101 (кількість 1) на адресу «Львів, Тестове відділення 7» з оплатою cod"
+        },
+        {
+          "node": "llm",
+          "calls": [
+            "place_order"
+          ],
+          "step": 1,
+          "timestamp": "2026-12-15T11:33:09.378969+00:00",
+          "duration_sec": 2.1854
+        },
+        {
+          "node": "tools",
+          "name": "place_order",
+          "args": {
+            "product_id": "HP-101",
+            "quantity": 1,
+            "address": "Львів, Тестове відділення 7",
+            "payment_method": "cod",
+            "promo_code": "SOUND10"
+          },
+          "result": {
+            "data": {
+              "approval_required": true,
+              "order": {
+                "address": "Львів, Тестове відділення 7",
+                "discount_uah": 259,
+                "name": "Vira Air",
+                "payment_method": "cod",
+                "price": 2590,
+                "product_id": "HP-101",
+                "promo_code": "SOUND10",
+                "quantity": 1,
+                "shipping_uah": 80,
+                "store": "Audio",
+                "total_uah": 2411
+              }
+            },
+            "status": "ok"
+          },
+          "step": 1,
+          "timestamp": "2026-12-15T11:33:09.380212+00:00",
+          "duration_sec": 0.0005
+        },
+        {
+          "node": "react_end",
+          "stop": "approval",
+          "steps": 1,
+          "answer": ""
+        },
+        {
+          "node": "interrupt_before",
+          "next": "place_order",
+          "request_id": "f1e1c14873fd455bb489ee7524c8842e"
+        }
+      ],
+      "offers": [
+        {
+          "anc": true,
+          "codec": "AAC",
+          "from_uah": 2450,
+          "name": "Vira Air",
+          "product_id": "HP-101",
+          "rating": 92,
+          "wireless": true,
+          "store": "Audio",
+          "stock": 4,
+          "city": "Львів",
+          "price": 2590,
+          "shipping_uah": 80,
+          "total_uah": 2670
+        },
+        {
+          "anc": true,
+          "codec": "SBC",
+          "from_uah": 2290,
+          "name": "Orbi Flow",
+          "product_id": "HP-103",
+          "rating": 88,
+          "wireless": true,
+          "store": "City",
+          "stock": 1,
+          "city": "Львів",
+          "price": 2290,
+          "shipping_uah": 80,
+          "total_uah": 2370
+        },
+        {
+          "anc": false,
+          "codec": "AAC",
+          "from_uah": 1890,
+          "name": "Luno Mini",
+          "product_id": "HP-102",
+          "rating": 84,
+          "wireless": true,
+          "store": "Bit",
+          "stock": 3,
+          "city": "Львів",
+          "price": 1890,
+          "shipping_uah": 80,
+          "total_uah": 1970
+        }
+      ],
+      "proposal": {
+        "address": "Львів, Тестове відділення 7",
+        "discount_uah": 259,
+        "name": "Vira Air",
+        "payment_method": "cod",
+        "price": 2590,
+        "product_id": "HP-101",
+        "promo_code": "SOUND10",
+        "quantity": 1,
+        "shipping_uah": 80,
+        "store": "Audio",
+        "total_uah": 2411
+      },
+      "decision": null
+    },
+    "approve_state": {
+      "command": "state",
+      "thread_id": "plan",
+      "run_id": "f1e1c14873fd455bb489ee7524c8842e",
+      "status": "approval",
+      "next": [
+        "place_order"
+      ],
+      "history_size": 1,
+      "proposal": {
+        "address": "Львів, Тестове відділення 7",
+        "discount_uah": 259,
+        "name": "Vira Air",
+        "payment_method": "cod",
+        "price": 2590,
+        "product_id": "HP-101",
+        "promo_code": "SOUND10",
+        "quantity": 1,
+        "shipping_uah": 80,
+        "store": "Audio",
+        "total_uah": 2411
+      }
+    },
+    "approve": {
+      "thread_id": "plan",
+      "command": "approve",
+      "elapsed_s": 0.826,
+      "next": [],
+      "history_size": 2,
+      "run_id": "f1e1c14873fd455bb489ee7524c8842e",
+      "query": "Замов HP-101, кількість 1, адреса «Львів, Тестове відділення 7», оплата при отриманні (cod). Промокод SOUND10.",
+      "catalog": "shop",
+      "mode": "plan",
+      "status": "simulated_order",
+      "remaining": [],
+      "answer": "Навчальне замовлення f1e1c14873fd455bb489ee7524c8842e записане локально. Оплати та доставки немає.",
+      "events": [
+        {
+          "node": "planner",
+          "steps": [
+            "Замовити HP-101 (кількість 1) на адресу «Львів, Тестове відділення 7» з оплатою cod"
+          ]
+        },
+        {
+          "node": "executor",
+          "step": "Замовити HP-101 (кількість 1) на адресу «Львів, Тестове відділення 7» з оплатою cod"
+        },
+        {
+          "node": "llm",
+          "calls": [
+            "place_order"
+          ],
+          "step": 1,
+          "timestamp": "2026-12-15T11:33:09.378969+00:00",
+          "duration_sec": 2.1854
+        },
+        {
+          "node": "tools",
+          "name": "place_order",
+          "args": {
+            "product_id": "HP-101",
+            "quantity": 1,
+            "address": "Львів, Тестове відділення 7",
+            "payment_method": "cod",
+            "promo_code": "SOUND10"
+          },
+          "result": {
+            "data": {
+              "approval_required": true,
+              "order": {
+                "address": "Львів, Тестове відділення 7",
+                "discount_uah": 259,
+                "name": "Vira Air",
+                "payment_method": "cod",
+                "price": 2590,
+                "product_id": "HP-101",
+                "promo_code": "SOUND10",
+                "quantity": 1,
+                "shipping_uah": 80,
+                "store": "Audio",
+                "total_uah": 2411
+              }
+            },
+            "status": "ok"
+          },
+          "step": 1,
+          "timestamp": "2026-12-15T11:33:09.380212+00:00",
+          "duration_sec": 0.0005
+        },
+        {
+          "node": "react_end",
+          "stop": "approval",
+          "steps": 1,
+          "answer": ""
+        },
+        {
+          "node": "interrupt_before",
+          "next": "place_order",
+          "request_id": "f1e1c14873fd455bb489ee7524c8842e"
+        },
+        {
+          "node": "place_order",
+          "decision": {
+            "action": "approve",
+            "request_id": "f1e1c14873fd455bb489ee7524c8842e"
+          },
+          "result": {
+            "data": {
+              "order": {
+                "address": "Львів, Тестове відділення 7",
+                "discount_uah": 259,
+                "name": "Vira Air",
+                "payment_method": "cod",
+                "price": 2590,
+                "product_id": "HP-101",
+                "promo_code": "SOUND10",
+                "quantity": 1,
+                "shipping_uah": 80,
+                "store": "Audio",
+                "total_uah": 2411
+              },
+              "order_id": "f1e1c14873fd455bb489ee7524c8842e",
+              "result": "simulated_order"
+            },
+            "status": "ok"
+          }
+        },
+        {
+          "node": "finish",
+          "status": "simulated_order"
+        }
+      ],
+      "offers": [
+        {
+          "anc": true,
+          "codec": "AAC",
+          "from_uah": 2450,
+          "name": "Vira Air",
+          "product_id": "HP-101",
+          "rating": 92,
+          "wireless": true,
+          "store": "Audio",
+          "stock": 4,
+          "city": "Львів",
+          "price": 2590,
+          "shipping_uah": 80,
+          "total_uah": 2670
+        },
+        {
+          "anc": true,
+          "codec": "SBC",
+          "from_uah": 2290,
+          "name": "Orbi Flow",
+          "product_id": "HP-103",
+          "rating": 88,
+          "wireless": true,
+          "store": "City",
+          "stock": 1,
+          "city": "Львів",
+          "price": 2290,
+          "shipping_uah": 80,
+          "total_uah": 2370
+        },
+        {
+          "anc": false,
+          "codec": "AAC",
+          "from_uah": 1890,
+          "name": "Luno Mini",
+          "product_id": "HP-102",
+          "rating": 84,
+          "wireless": true,
+          "store": "Bit",
+          "stock": 3,
+          "city": "Львів",
+          "price": 1890,
+          "shipping_uah": 80,
+          "total_uah": 1970
+        }
+      ],
+      "proposal": {
+        "address": "Львів, Тестове відділення 7",
+        "discount_uah": 259,
+        "name": "Vira Air",
+        "payment_method": "cod",
+        "price": 2590,
+        "product_id": "HP-101",
+        "promo_code": "SOUND10",
+        "quantity": 1,
+        "shipping_uah": 80,
+        "store": "Audio",
+        "total_uah": 2411
+      },
+      "decision": {
+        "action": "approve",
+        "request_id": "f1e1c14873fd455bb489ee7524c8842e"
+      }
+    }
+  },
+  "comparison": [
+    {
+      "mode": "react",
+      "elapsed_s": 14.758,
+      "react_turns": 3,
+      "plan_steps": 1,
+      "tools": [
+        "product_search",
+        "price_compare",
+        "stock_check",
+        "shipping_cost"
+      ],
+      "products": [
+        "HP-101",
+        "HP-103",
+        "HP-102"
+      ]
+    },
+    {
+      "mode": "plan",
+      "elapsed_s": 23.773,
+      "react_turns": 8,
+      "plan_steps": 4,
+      "tools": [
+        "product_search",
+        "price_compare",
+        "stock_check",
+        "shipping_cost"
+      ],
+      "products": [
+        "HP-101",
+        "HP-103",
+        "HP-102"
+      ]
+    }
+  ],
+  "sqlite": {
+    "orders_after_reject": 0,
+    "orders_after_approve": 1,
+    "order_id": "f1e1c14873fd455bb489ee7524c8842e",
+    "integrity_check": "ok"
+  }
+}
