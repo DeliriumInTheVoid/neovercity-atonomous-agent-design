@@ -51,7 +51,7 @@ flowchart LR
 
 1. Коли агент обирає `search_knowledge`, він формулює запит англійською. Лише тоді [інструмент](knowledge.py) підключається до Qdrant. Для перегляду стану сесії або розрахунку маршруту цей сервіс не потрібен.
 2. FastEmbed локально кодує заголовок і текст кожного документа та пошуковий запит моделлю `sentence-transformers/all-MiniLM-L6-v2`. Для першого завантаження моделі потрібен інтернет. Кеш зберігається в `hw2_plan_and_execute/.runtime/models/`.
-3. Qdrant зберігає 384-вимірні вектори з метрикою `Cosine` та поля `id`, `title`, `text` і `source`. Назва колекції `hw2-road-trip-minilm-<хеш>` залежить від вмісту `knowledge.json` та назви моделі. CLI і Studio використовують спільну колекцію. Після зміни корпусу наступний запит створить нову версію. Попередні версії залишаться в томі.
+3. Qdrant зберігає 384-вимірні вектори з метрикою `Cosine` та поля `id`, `title`, `text` і `source`. Назва колекції `hw2-road-trip-minilm-<хеш>` залежить від вмісту `knowledge.json` та назви моделі. CLI і Studio використовують спільну колекцію. Після зміни корпусу наступний запит створить нову версію. Попередні версії залишаться в `.runtime/qdrant_storage/`.
 4. Для кожного з трьох результатів інструмент повертає `distance = 1 - score`. Менше значення означає більшу подібність до запиту. Мовна модель використовує знайдені довідки для відповіді українською.
 
 Для створення індексу достатньо запустити Qdrant і виконати перший пошук. Індекс будується з `knowledge.json`.
@@ -76,7 +76,9 @@ Invoke-RestMethod http://127.0.0.1:8087/readyz
 mise exec -- uv run --locked python -c "from hw2_plan_and_execute.knowledge import KnowledgeBase; print(KnowledgeBase().search_knowledge('what Green Card proves motor insurance abroad'))"
 ```
 
-REST API та [панель Qdrant](http://127.0.0.1:8087/dashboard) доступні на `127.0.0.1:8087`. Змінна `HW2_QDRANT_PORT` змінює порт для Compose й агента. Задайте її в одному середовищі перед запуском обох. Для іншого сервера задайте `HW2_QDRANT_URL` з повною адресою REST API. Вона має пріоритет у Python. Індекс зберігається в окремому томі `hw2-plan-and-execute_qdrant_storage`, змонтованому в `/qdrant/storage`.
+REST API та [панель Qdrant](http://127.0.0.1:8087/dashboard) доступні на `127.0.0.1:8087`. Змінна `HW2_QDRANT_PORT` змінює порт для Compose й агента. Задайте її в одному середовищі перед запуском обох. Для іншого сервера задайте `HW2_QDRANT_URL` з повною адресою REST API. Вона має пріоритет у Python. Індекс зберігається в `hw2_plan_and_execute/.runtime/qdrant_storage/`. Compose монтує цей каталог у `/qdrant/storage`.
+
+> На Windows із Docker Desktop Qdrant 1.18.2 повідомив `Unrecognized filesystem - cannot guarantee data safety`. Після перезапуску перевірено вектори й дані всіх 10 точок. Для цього навчального індексу джерелом є `knowledge.json`. Не зберігайте тут єдину копію важливих даних. [Пояснення Qdrant](https://qdrant.tech/documentation/common-errors/#incompatible-file-system)
 
 ### Маршрути та вебпошук
 
@@ -87,7 +89,7 @@ docker compose -f .\hw2_plan_and_execute\compose.yaml up -d ors
 docker compose -f .\hw2_plan_and_execute\compose.yaml up -d searxng
 ```
 
-Для ORS використовується порт `8085`, для SearXNG — `8086`. Їх можна змінити через `HW2_ORS_PORT` і `HW2_SEARXNG_PORT`. Для сервісів за іншими адресами задайте `HW2_ORS_BASE_URL` (із суфіксом `/ors`) і `HW2_SEARXNG_URL`. Проєкт `hw2-plan-and-execute` має власну мережу й окремі томи для графа ORS, кешу SearXNG та індексу Qdrant.
+Для ORS використовується порт `8085`, для SearXNG — `8086`. Їх можна змінити через `HW2_ORS_PORT` і `HW2_SEARXNG_PORT`. Для сервісів за іншими адресами задайте `HW2_ORS_BASE_URL` (із суфіксом `/ors`) і `HW2_SEARXNG_URL`. Проєкт `hw2-plan-and-execute` має власну мережу. У каталозі `.runtime/` цього ДЗ зберігаються граф ORS (`ors_graphs/`), конфігураційний каталог SearXNG (`searxng_config/`) і кеш (`searxng_cache/`). Спільний файл `settings.yml` підключено окремо лише для читання.
 
 ### Відновлення та вибір інструментів
 

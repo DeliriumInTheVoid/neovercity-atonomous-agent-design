@@ -1,0 +1,15 @@
+name: hw4-ecommerce-support
+
+services:
+  redis:
+    image: redis:8.2-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "127.0.0.1:${HW4_REDIS_PORT:-6384}:6379"
+    volumes:
+      - ./.runtime/redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 2s
+      retries: 10

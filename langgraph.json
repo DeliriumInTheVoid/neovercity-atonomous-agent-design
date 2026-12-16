@@ -4,7 +4,8 @@
   "graphs": {
     "hw_01": "hw1_react_agent.studio:make_graph",
     "hw_02": "hw2_plan_and_execute.studio:make_graph",
-    "hw_03": "hw3_react_and_plan_and_execute_agents.studio:make_graph"
+    "hw_03": "hw3_react_and_plan_and_execute_agents.studio:make_graph",
+    "hw_04": "hw4_mas_mcp_security_hardening.studio:make_graph"
   },
   "env": ".env"
 }

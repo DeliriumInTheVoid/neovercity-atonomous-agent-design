@@ -1,0 +1,32 @@
+{
+  "model": "Qwen3.8-27B-Q6_K",
+  "ticket": "Замовлення ORD-12345 не прийшло вчасно, я хочу повернення",
+  "simulated_replies": [
+    "refund",
+    "approve"
+  ],
+  "runs": {
+    "langgraph": {
+      "loc": 53,
+      "status": "processed",
+      "answer": "Оформлено навчальне повернення 1500 грн. Квитанція REF-ORD-12345.",
+      "tokens": {
+        "input_tokens": 390,
+        "output_tokens": 24,
+        "total_tokens": 414
+      },
+      "payment_after": "refunded"
+    },
+    "crewai": {
+      "loc": 79,
+      "status": "processed",
+      "answer": "Оформлено навчальне повернення 1500 грн. Квитанція REF-ORD-12345.",
+      "tokens": {
+        "input_tokens": 789,
+        "output_tokens": 39,
+        "total_tokens": 828
+      },
+      "payment_after": "refunded"
+    }
+  }
+}

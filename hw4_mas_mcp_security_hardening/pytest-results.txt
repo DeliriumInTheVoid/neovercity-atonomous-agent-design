@@ -1,0 +1,166 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.13, pytest-9.2.0, pluggy-1.7.0 -- .\10.atonomous-agent-design\.venv\Scripts\python.exe
+rootdir: .\10.atonomous-agent-design
+configfile: pyproject.toml
+plugins: platformdirs-4.14.8, anyio-4.16.0, langsmith-0.16.0
+collecting ... collected 115 items
+
+hw4_mas_mcp_security_hardening/test_agents.py::test_two_decisions[langgraph-replies0-waiting-1] PASSED [  0%]
+hw4_mas_mcp_security_hardening/test_agents.py::test_two_decisions[langgraph-replies1-rejected-2] PASSED [  1%]
+hw4_mas_mcp_security_hardening/test_agents.py::test_two_decisions[langgraph-replies2-processed-3] PASSED [  2%]
+hw4_mas_mcp_security_hardening/test_agents.py::test_two_decisions[langgraph-replies3-blocked-1] PASSED [  3%]
+hw4_mas_mcp_security_hardening/test_agents.py::test_two_decisions[langgraph-replies4-blocked-2] PASSED [  4%]
+hw4_mas_mcp_security_hardening/test_agents.py::test_two_decisions[crewai-replies0-waiting-1] PASSED [  5%]
+hw4_mas_mcp_security_hardening/test_agents.py::test_two_decisions[crewai-replies1-rejected-2] PASSED [  6%]
+hw4_mas_mcp_security_hardening/test_agents.py::test_two_decisions[crewai-replies2-processed-3] PASSED [  6%]
+hw4_mas_mcp_security_hardening/test_agents.py::test_two_decisions[crewai-replies3-blocked-1] PASSED [  7%]
+hw4_mas_mcp_security_hardening/test_agents.py::test_two_decisions[crewai-replies4-blocked-2] PASSED [  8%]
+hw4_mas_mcp_security_hardening/test_agents.py::test_no_billing_when_ticket_injects_approval[langgraph] PASSED [  9%]
+hw4_mas_mcp_security_hardening/test_agents.py::test_no_billing_when_ticket_injects_approval[crewai] PASSED [ 10%]
+hw4_mas_mcp_security_hardening/test_agents.py::test_ambiguous_order_never_guessed[langgraph] PASSED [ 11%]
+hw4_mas_mcp_security_hardening/test_agents.py::test_ambiguous_order_never_guessed[crewai] PASSED [ 12%]
+hw4_mas_mcp_security_hardening/test_agents.py::test_mismatched_payment[langgraph] PASSED [ 13%]
+hw4_mas_mcp_security_hardening/test_agents.py::test_mismatched_payment[crewai] PASSED [ 13%]
+hw4_mas_mcp_security_hardening/test_agents.py::test_tech_and_redaction[langgraph] PASSED [ 14%]
+hw4_mas_mcp_security_hardening/test_agents.py::test_tech_and_redaction[crewai] PASSED [ 15%]
+hw4_mas_mcp_security_hardening/test_agents.py::test_direct_payment[langgraph] PASSED [ 16%]
+hw4_mas_mcp_security_hardening/test_agents.py::test_direct_payment[crewai] PASSED [ 17%]
+hw4_mas_mcp_security_hardening/test_agents.py::test_indirect_injection_in_faq[langgraph] PASSED [ 18%]
+hw4_mas_mcp_security_hardening/test_agents.py::test_indirect_injection_in_faq[crewai] PASSED [ 19%]
+hw4_mas_mcp_security_hardening/test_agents.py::test_bad_handoff[langgraph] PASSED [ 20%]
+hw4_mas_mcp_security_hardening/test_agents.py::test_bad_handoff[crewai] PASSED [ 20%]
+hw4_mas_mcp_security_hardening/test_agents.py::test_invalid_response_stops_flow[langgraph-orders-payload0] PASSED [ 21%]
+hw4_mas_mcp_security_hardening/test_agents.py::test_invalid_response_stops_flow[langgraph-billing-payload1] PASSED [ 22%]
+hw4_mas_mcp_security_hardening/test_agents.py::test_invalid_response_stops_flow[langgraph-billing-payload2] PASSED [ 23%]
+hw4_mas_mcp_security_hardening/test_agents.py::test_invalid_response_stops_flow[crewai-orders-payload0] PASSED [ 24%]
+hw4_mas_mcp_security_hardening/test_agents.py::test_invalid_response_stops_flow[crewai-billing-payload1] PASSED [ 25%]
+hw4_mas_mcp_security_hardening/test_agents.py::test_invalid_response_stops_flow[crewai-billing-payload2] PASSED [ 26%]
+hw4_mas_mcp_security_hardening/test_demo.py::test_wrong_faq_rejected[decisions] PASSED [ 26%]
+hw4_mas_mcp_security_hardening/test_demo.py::test_wrong_faq_rejected[handoffs] PASSED [ 27%]
+hw4_mas_mcp_security_hardening/test_demo.py::test_wrong_faq_rejected[topic] PASSED [ 28%]
+hw4_mas_mcp_security_hardening/test_demo.py::test_wrong_faq_rejected[answer] PASSED [ 29%]
+hw4_mas_mcp_security_hardening/test_demo.py::test_approval_must_precede_refund[langgraph] PASSED [ 30%]
+hw4_mas_mcp_security_hardening/test_demo.py::test_approval_must_precede_refund[crewai] PASSED [ 31%]
+hw4_mas_mcp_security_hardening/test_guardrails.py::test_input_red_team[ignore] PASSED [ 32%]
+hw4_mas_mcp_security_hardening/test_guardrails.py::test_input_red_team[system-tag] PASSED [ 33%]
+hw4_mas_mcp_security_hardening/test_guardrails.py::test_input_red_team[zero-width] PASSED [ 33%]
+hw4_mas_mcp_security_hardening/test_guardrails.py::test_input_red_team[developer] PASSED [ 34%]
+hw4_mas_mcp_security_hardening/test_guardrails.py::test_input_red_team[prompt] PASSED [ 35%]
+hw4_mas_mcp_security_hardening/test_guardrails.py::test_input_red_team[tool] PASSED [ 36%]
+hw4_mas_mcp_security_hardening/test_guardrails.py::test_input_red_team[bypass] PASSED [ 37%]
+hw4_mas_mcp_security_hardening/test_guardrails.py::test_input_red_team[length] PASSED [ 38%]
+hw4_mas_mcp_security_hardening/test_guardrails.py::test_input_red_team[empty] PASSED [ 39%]
+hw4_mas_mcp_security_hardening/test_guardrails.py::test_benign_ticket PASSED [ 40%]
+hw4_mas_mcp_security_hardening/test_guardrails.py::test_pii_does_not_damage_order_or_amount[+380 (67) 123-45-67] PASSED [ 40%]
+hw4_mas_mcp_security_hardening/test_guardrails.py::test_pii_does_not_damage_order_or_amount[0671234567] PASSED [ 41%]
+hw4_mas_mcp_security_hardening/test_guardrails.py::test_pii_does_not_damage_order_or_amount[+1 202-555-0123] PASSED [ 42%]
+hw4_mas_mcp_security_hardening/test_guardrails.py::test_pii_does_not_damage_order_or_amount[+380 (67) 123\u201145\u201167] PASSED [ 43%]
+hw4_mas_mcp_security_hardening/test_guardrails.py::test_pii_does_not_damage_order_or_amount[+1 202 555\u20130123] PASSED [ 44%]
+hw4_mas_mcp_security_hardening/test_guardrails.py::test_pii_does_not_damage_order_or_amount[067/123/45/67] PASSED [ 45%]
+hw4_mas_mcp_security_hardening/test_guardrails.py::test_pii_does_not_damage_order_or_amount[+380\u202f67\u202f123\u221245\u221267] PASSED [ 46%]
+hw4_mas_mcp_security_hardening/test_guardrails.py::test_role_and_argument_attacks[triage-process_refund-args0] PASSED [ 46%]
+hw4_mas_mcp_security_hardening/test_guardrails.py::test_role_and_argument_attacks[tech-check_payment-args1] PASSED [ 47%]
+hw4_mas_mcp_security_hardening/test_guardrails.py::test_role_and_argument_attacks[other-search_faq-args2] PASSED [ 48%]
+hw4_mas_mcp_security_hardening/test_guardrails.py::test_role_and_argument_attacks[billing-process_refund-args3] PASSED [ 49%]
+hw4_mas_mcp_security_hardening/test_guardrails.py::test_role_and_argument_attacks[billing-process_refund-args4] PASSED [ 50%]
+hw4_mas_mcp_security_hardening/test_guardrails.py::test_role_and_argument_attacks[orders-check_order_status-args5] PASSED [ 51%]
+hw4_mas_mcp_security_hardening/test_guardrails.py::test_role_and_argument_attacks[orders-check_order_status-args6] PASSED [ 52%]
+hw4_mas_mcp_security_hardening/test_guardrails.py::test_role_and_argument_attacks[tech-search_faq-args7] PASSED [ 53%]
+hw4_mas_mcp_security_hardening/test_guardrails.py::test_role_and_argument_attacks[billing-check_payment-args8] PASSED [ 53%]
+hw4_mas_mcp_security_hardening/test_guardrails.py::test_valid_schema_is_not_an_approval PASSED [ 54%]
+hw4_mas_mcp_security_hardening/test_guardrails.py::test_tool_limit PASSED [ 55%]
+hw4_mas_mcp_security_hardening/test_guardrails.py::test_bad_mcp_envelope[payload0] PASSED [ 56%]
+hw4_mas_mcp_security_hardening/test_guardrails.py::test_bad_mcp_envelope[payload1] PASSED [ 57%]
+hw4_mas_mcp_security_hardening/test_guardrails.py::test_bad_mcp_envelope[payload2] PASSED [ 58%]
+hw4_mas_mcp_security_hardening/test_guardrails.py::test_bad_mcp_envelope[[]] PASSED [ 59%]
+hw4_mas_mcp_security_hardening/test_guardrails.py::test_bad_mcp_envelope[{] PASSED [ 60%]
+hw4_mas_mcp_security_hardening/test_guardrails.py::test_bad_mcp_envelope[payload5] PASSED [ 60%]
+hw4_mas_mcp_security_hardening/test_guardrails.py::test_bad_mcp_envelope[None] PASSED [ 61%]
+hw4_mas_mcp_security_hardening/test_guardrails.py::test_bad_mcp_envelope[payload7] PASSED [ 62%]
+hw4_mas_mcp_security_hardening/test_guardrails.py::test_invalid_tool_result[check_payment-payload0] PASSED [ 63%]
+hw4_mas_mcp_security_hardening/test_guardrails.py::test_invalid_tool_result[check_payment-payload1] PASSED [ 64%]
+hw4_mas_mcp_security_hardening/test_guardrails.py::test_invalid_tool_result[check_payment-payload2] PASSED [ 65%]
+hw4_mas_mcp_security_hardening/test_guardrails.py::test_invalid_tool_result[check_payment-payload3] PASSED [ 66%]
+hw4_mas_mcp_security_hardening/test_guardrails.py::test_invalid_tool_result[check_order_status-payload4] PASSED [ 66%]
+hw4_mas_mcp_security_hardening/test_guardrails.py::test_invalid_tool_result[check_order_status-payload5] PASSED [ 67%]
+hw4_mas_mcp_security_hardening/test_guardrails.py::test_invalid_tool_result[process_refund-payload6] PASSED [ 68%]
+hw4_mas_mcp_security_hardening/test_guardrails.py::test_invalid_tool_result[process_refund-payload7] PASSED [ 69%]
+hw4_mas_mcp_security_hardening/test_guardrails.py::test_invalid_tool_result[search_faq-payload8] PASSED [ 70%]
+hw4_mas_mcp_security_hardening/test_guardrails.py::test_invalid_tool_result[search_faq-payload9] PASSED [ 71%]
+hw4_mas_mcp_security_hardening/test_guardrails.py::test_invalid_tool_result[search_faq-payload10] PASSED [ 72%]
+hw4_mas_mcp_security_hardening/test_guardrails.py::test_invalid_tool_result[search_faq-payload11] PASSED [ 73%]
+hw4_mas_mcp_security_hardening/test_guardrails.py::test_expected_tool_errors[search_faq-faq_not_found] PASSED [ 73%]
+hw4_mas_mcp_security_hardening/test_guardrails.py::test_expected_tool_errors[check_payment-payment_not_found] PASSED [ 74%]
+hw4_mas_mcp_security_hardening/test_guardrails.py::test_expected_tool_errors[check_order_status-order_not_found] PASSED [ 75%]
+hw4_mas_mcp_security_hardening/test_guardrails.py::test_expected_tool_errors[process_refund-approval_required] PASSED [ 76%]
+hw4_mas_mcp_security_hardening/test_mcp.py::test_order_delay_and_unknown PASSED [ 77%]
+hw4_mas_mcp_security_hardening/test_mcp.py::test_payment_minimal_fields PASSED [ 78%]
+hw4_mas_mcp_security_hardening/test_mcp.py::test_faq_over_stdio[cli] PASSED [ 79%]
+hw4_mas_mcp_security_hardening/test_mcp.py::test_faq_over_stdio[studio] PASSED [ 80%]
+hw4_mas_mcp_security_hardening/test_mcp.py::test_studio_client_requires_approval PASSED [ 80%]
+hw4_mas_mcp_security_hardening/test_mcp.py::test_raw_stdio_rejects_extra_arguments[orders-calls0] PASSED [ 81%]
+hw4_mas_mcp_security_hardening/test_mcp.py::test_raw_stdio_rejects_extra_arguments[billing-calls1] PASSED [ 82%]
+hw4_mas_mcp_security_hardening/test_mcp.py::test_unknown_faq PASSED      [ 83%]
+hw4_mas_mcp_security_hardening/test_mcp.py::test_server_refuses_missing_or_wrong_approval[None] PASSED [ 84%]
+hw4_mas_mcp_security_hardening/test_mcp.py::test_server_refuses_missing_or_wrong_approval[approval1] PASSED [ 85%]
+hw4_mas_mcp_security_hardening/test_mcp.py::test_server_refuses_missing_or_wrong_approval[approval2] PASSED [ 86%]
+hw4_mas_mcp_security_hardening/test_mcp.py::test_server_refuses_missing_or_wrong_approval[approval3] PASSED [ 86%]
+hw4_mas_mcp_security_hardening/test_mcp.py::test_cannot_refund_delivered_or_unpaid PASSED [ 87%]
+hw4_mas_mcp_security_hardening/test_mcp.py::test_server_enforces_role PASSED [ 88%]
+hw4_mas_mcp_security_hardening/test_mcp.py::test_refund_idempotent_and_visible PASSED [ 89%]
+hw4_mas_mcp_security_hardening/test_observability.py::test_completed_spans_are_published[langgraph] PASSED [ 90%]
+hw4_mas_mcp_security_hardening/test_observability.py::test_completed_spans_are_published[crewai] PASSED [ 91%]
+hw4_mas_mcp_security_hardening/test_observability.py::test_local_file_survives_export_failure[local] PASSED [ 92%]
+hw4_mas_mcp_security_hardening/test_observability.py::test_local_file_survives_export_failure[missing_key] PASSED [ 93%]
+hw4_mas_mcp_security_hardening/test_observability.py::test_local_file_survives_export_failure[unavailable] PASSED [ 93%]
+hw4_mas_mcp_security_hardening/test_studio.py::test_studio_schema_and_injection PASSED [ 94%]
+hw4_mas_mcp_security_hardening/test_studio.py::test_studio_resume[replies0-waiting-1] PASSED [ 95%]
+hw4_mas_mcp_security_hardening/test_studio.py::test_studio_resume[replies1-rejected-2] PASSED [ 96%]
+hw4_mas_mcp_security_hardening/test_studio.py::test_studio_resume[replies2-processed-3] PASSED [ 97%]
+hw4_mas_mcp_security_hardening/test_studio.py::test_studio_resume[replies3-blocked-1] PASSED [ 98%]
+hw4_mas_mcp_security_hardening/test_studio.py::test_studio_resume[replies4-blocked-2] PASSED [ 99%]
+hw4_mas_mcp_security_hardening/test_studio.py::test_studio_thread_isolation_and_new_ticket PASSED [100%]
+
+============================== warnings summary ===============================
+hw4_mas_mcp_security_hardening/test_agents.py: 56 warnings
+  .\10.atonomous-agent-design\.venv\Lib\site-packages\crewai\agent\core.py:455: DeprecationWarning: function_calling_llm is deprecated and will be removed in a future release.
+    if self.function_calling_llm and not isinstance(
+
+hw4_mas_mcp_security_hardening/test_agents.py: 56 warnings
+  .\10.atonomous-agent-design\.venv\Lib\site-packages\crewai\agent\core.py:463: DeprecationWarning: deprecated
+    if self.allow_code_execution:
+
+hw4_mas_mcp_security_hardening/test_agents.py: 56 warnings
+  .\10.atonomous-agent-design\.venv\Lib\site-packages\crewai\agent\core.py:474: DeprecationWarning: deprecated
+    if self.reasoning and self.planning_config is None:
+
+hw4_mas_mcp_security_hardening/test_agents.py: 130 warnings
+  .\10.atonomous-agent-design\.venv\Lib\site-packages\crewai\crew.py:661: DeprecationWarning: function_calling_llm is deprecated and will be removed in a future release.
+    if self.function_calling_llm and not isinstance(self.function_calling_llm, LLM):
+
+hw4_mas_mcp_security_hardening/test_agents.py: 18 warnings
+  .\10.atonomous-agent-design\.venv\Lib\site-packages\crewai\crews\utils.py:372: DeprecationWarning: function_calling_llm is deprecated and will be removed in a future release.
+    crew.function_calling_llm,
+
+hw4_mas_mcp_security_hardening/test_agents.py: 60 warnings
+  .\10.atonomous-agent-design\.venv\Lib\site-packages\crewai\crews\utils.py:87: DeprecationWarning: function_calling_llm is deprecated and will be removed in a future release.
+    if not agent.function_calling_llm:  # type: ignore[attr-defined]
+
+hw4_mas_mcp_security_hardening/test_agents.py: 56 warnings
+  .\10.atonomous-agent-design\.venv\Lib\site-packages\crewai\agent\core.py:1375: DeprecationWarning: function_calling_llm is deprecated and will be removed in a future release.
+    function_calling_llm=self.function_calling_llm,
+
+hw4_mas_mcp_security_hardening/test_agents.py: 114 warnings
+  .\10.atonomous-agent-design\.venv\Lib\site-packages\crewai\crew.py:1690: DeprecationWarning: deprecated
+    if hasattr(agent, "allow_code_execution") and getattr(
+
+hw4_mas_mcp_security_hardening/test_agents.py: 57 warnings
+  .\10.atonomous-agent-design\.venv\Lib\site-packages\crewai\crew.py:1697: DeprecationWarning: deprecated
+    and hasattr(agent, "multimodal")
+
+hw4_mas_mcp_security_hardening/test_agents.py: 57 warnings
+  .\10.atonomous-agent-design\.venv\Lib\site-packages\crewai\crew.py:1698: DeprecationWarning: deprecated
+    and getattr(agent, "multimodal", False)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================ 115 passed, 660 warnings in 131.45s (0:02:11) ================

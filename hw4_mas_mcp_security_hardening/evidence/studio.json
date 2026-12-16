@@ -1,0 +1,40 @@
+{
+  "graphs": [
+    "hw_01",
+    "hw_02",
+    "hw_03",
+    "hw_04"
+  ],
+  "nodes": [
+    "__start__",
+    "input_guardrail",
+    "supervisor",
+    "orders",
+    "billing",
+    "tech",
+    "customer",
+    "operator",
+    "refund",
+    "__end__"
+  ],
+  "input_fields": [
+    "ticket"
+  ],
+  "blocked": "blocked",
+  "faq": "faq",
+  "transport": "FastMCP stdio",
+  "store": "Redis",
+  "client": "Agent Server HTTP API",
+  "model": "Qwen3.8-27B-Q6_K",
+  "server": "langgraph dev",
+  "customer_wait": "waiting",
+  "operator_reject": "rejected",
+  "payment_after_reject": "paid",
+  "operator_approve": "processed",
+  "tool_calls": 3,
+  "payment_after_approve": "refunded",
+  "same_thread": "already_processed",
+  "new_thread": "paid",
+  "cli_payment_unchanged": true,
+  "verified_at": "2026-12-16T17:16:46.519990+00:00"
+}

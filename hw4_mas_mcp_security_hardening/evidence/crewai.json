@@ -1,0 +1,325 @@
+{
+  "name": "hw4.crewai",
+  "run_type": "chain",
+  "id": "01a27ed7-b75a-78ed-85f4-dac71fa36fd6",
+  "trace_id": "01a27ed7-b75a-78ed-85f4-dac71fa36fd6",
+  "parent_run_id": null,
+  "start_time": "2026-12-16 12:33:16.122686+00:00",
+  "end_time": "2026-12-16 12:33:40.998200+00:00",
+  "inputs": {
+    "model": "Qwen3.8-27B-Q6_K"
+  },
+  "outputs": {
+    "status": "processed",
+    "usage_metadata": {
+      "input_tokens": 789,
+      "output_tokens": 39,
+      "total_tokens": 828
+    }
+  },
+  "error": null,
+  "child_runs": [
+    {
+      "name": "input_guardrail",
+      "run_type": "chain",
+      "id": "01a27ed7-b75a-761e-b5da-2cefa8c9490b",
+      "trace_id": "01a27ed7-b75a-78ed-85f4-dac71fa36fd6",
+      "parent_run_id": "01a27ed7-b75a-78ed-85f4-dac71fa36fd6",
+      "start_time": "2026-12-16 12:33:16.122803+00:00",
+      "end_time": "2026-12-16 12:33:16.122873+00:00",
+      "inputs": {},
+      "outputs": {
+        "accepted": true
+      },
+      "error": null,
+      "child_runs": []
+    },
+    {
+      "name": "triage",
+      "run_type": "llm",
+      "id": "01a27ed7-dedb-7db9-b64f-9657b8faf08c",
+      "trace_id": "01a27ed7-b75a-78ed-85f4-dac71fa36fd6",
+      "parent_run_id": "01a27ed7-b75a-78ed-85f4-dac71fa36fd6",
+      "start_time": "2026-12-16 12:33:26.235694+00:00",
+      "end_time": "2026-12-16 12:33:26.861232+00:00",
+      "inputs": {
+        "model": "Qwen3.8-27B-Q6_K"
+      },
+      "outputs": {
+        "action": "orders",
+        "usage_metadata": {
+          "input_tokens": 267,
+          "output_tokens": 12,
+          "total_tokens": 279
+        }
+      },
+      "error": null,
+      "child_runs": []
+    },
+    {
+      "name": "handoff",
+      "run_type": "chain",
+      "id": "01a27ed7-e3c5-7e70-960e-bbc99de3905c",
+      "trace_id": "01a27ed7-b75a-78ed-85f4-dac71fa36fd6",
+      "parent_run_id": "01a27ed7-b75a-78ed-85f4-dac71fa36fd6",
+      "start_time": "2026-12-16 12:33:27.493331+00:00",
+      "end_time": "2026-12-16 12:33:27.493440+00:00",
+      "inputs": {},
+      "outputs": {
+        "target": "orders"
+      },
+      "error": null,
+      "child_runs": []
+    },
+    {
+      "name": "orders",
+      "run_type": "llm",
+      "id": "01a27ed7-e3ce-780f-8e2b-95009e04b11e",
+      "trace_id": "01a27ed7-b75a-78ed-85f4-dac71fa36fd6",
+      "parent_run_id": "01a27ed7-b75a-78ed-85f4-dac71fa36fd6",
+      "start_time": "2026-12-16 12:33:27.502100+00:00",
+      "end_time": "2026-12-16 12:33:28.017573+00:00",
+      "inputs": {
+        "model": "Qwen3.8-27B-Q6_K"
+      },
+      "outputs": {
+        "action": "check_order_status",
+        "usage_metadata": {
+          "input_tokens": 270,
+          "output_tokens": 14,
+          "total_tokens": 284
+        }
+      },
+      "error": null,
+      "child_runs": []
+    },
+    {
+      "name": "tool_guardrail",
+      "run_type": "chain",
+      "id": "01a27ed7-ed69-7e4f-b08f-364117057b50",
+      "trace_id": "01a27ed7-b75a-78ed-85f4-dac71fa36fd6",
+      "parent_run_id": "01a27ed7-b75a-78ed-85f4-dac71fa36fd6",
+      "start_time": "2026-12-16 12:33:29.961186+00:00",
+      "end_time": "2026-12-16 12:33:29.961285+00:00",
+      "inputs": {
+        "role": "orders",
+        "tool": "check_order_status"
+      },
+      "outputs": {
+        "allowed": true,
+        "call": 1
+      },
+      "error": null,
+      "child_runs": []
+    },
+    {
+      "name": "check_order_status",
+      "run_type": "tool",
+      "id": "01a27ed7-ed69-73fb-8750-f399371394bc",
+      "trace_id": "01a27ed7-b75a-78ed-85f4-dac71fa36fd6",
+      "parent_run_id": "01a27ed7-b75a-78ed-85f4-dac71fa36fd6",
+      "start_time": "2026-12-16 12:33:29.961293+00:00",
+      "end_time": "2026-12-16 12:33:32.998094+00:00",
+      "inputs": {
+        "role": "orders",
+        "order_id": "ORD-12345"
+      },
+      "outputs": {
+        "amount": 1500,
+        "delay": "Перевізник затримав відправлення на сортувальному терміналі.",
+        "eta": "до двох робочих днів",
+        "order_id": "ORD-12345",
+        "payment_id": "PAY-12345",
+        "refunded": false,
+        "status": "shipped",
+        "tracking": "UA123"
+      },
+      "error": null,
+      "child_runs": []
+    },
+    {
+      "name": "hitl.customer",
+      "run_type": "chain",
+      "id": "01a27ed7-f946-746d-8e66-0372af149d1e",
+      "trace_id": "01a27ed7-b75a-78ed-85f4-dac71fa36fd6",
+      "parent_run_id": "01a27ed7-b75a-78ed-85f4-dac71fa36fd6",
+      "start_time": "2026-12-16 12:33:32.998225+00:00",
+      "end_time": "2026-12-16 12:33:32.998330+00:00",
+      "inputs": {
+        "actor": "customer",
+        "message": "Замовлення ORD-12345 у дорозі, номер відстеження UA123. Перевізник затримав відправлення на сортувальному терміналі. Очікуваний строк — до двох робочих днів. Можна зачекати або запросити повернення 1500 грн. Що обираєте?",
+        "options": [
+          "wait",
+          "refund"
+        ]
+      },
+      "outputs": {
+        "reply": "refund"
+      },
+      "error": null,
+      "child_runs": []
+    },
+    {
+      "name": "handoff",
+      "run_type": "chain",
+      "id": "01a27ed7-f946-7a6c-9a6f-e9d1a63191c7",
+      "trace_id": "01a27ed7-b75a-78ed-85f4-dac71fa36fd6",
+      "parent_run_id": "01a27ed7-b75a-78ed-85f4-dac71fa36fd6",
+      "start_time": "2026-12-16 12:33:32.998344+00:00",
+      "end_time": "2026-12-16 12:33:32.998377+00:00",
+      "inputs": {},
+      "outputs": {
+        "target": "billing"
+      },
+      "error": null,
+      "child_runs": []
+    },
+    {
+      "name": "billing",
+      "run_type": "llm",
+      "id": "01a27ed7-fbcd-76c0-885f-ae74babe794f",
+      "trace_id": "01a27ed7-b75a-78ed-85f4-dac71fa36fd6",
+      "parent_run_id": "01a27ed7-b75a-78ed-85f4-dac71fa36fd6",
+      "start_time": "2026-12-16 12:33:33.645882+00:00",
+      "end_time": "2026-12-16 12:33:34.175695+00:00",
+      "inputs": {
+        "model": "Qwen3.8-27B-Q6_K"
+      },
+      "outputs": {
+        "action": "check_payment",
+        "usage_metadata": {
+          "input_tokens": 252,
+          "output_tokens": 13,
+          "total_tokens": 265
+        }
+      },
+      "error": null,
+      "child_runs": []
+    },
+    {
+      "name": "tool_guardrail",
+      "run_type": "chain",
+      "id": "01a27ed8-008b-7f28-b13c-af2586103fb2",
+      "trace_id": "01a27ed7-b75a-78ed-85f4-dac71fa36fd6",
+      "parent_run_id": "01a27ed7-b75a-78ed-85f4-dac71fa36fd6",
+      "start_time": "2026-12-16 12:33:34.859181+00:00",
+      "end_time": "2026-12-16 12:33:34.859274+00:00",
+      "inputs": {
+        "role": "billing",
+        "tool": "check_payment"
+      },
+      "outputs": {
+        "allowed": true,
+        "call": 2
+      },
+      "error": null,
+      "child_runs": []
+    },
+    {
+      "name": "check_payment",
+      "run_type": "tool",
+      "id": "01a27ed8-008b-7dc7-8edd-0da1dd15e21b",
+      "trace_id": "01a27ed7-b75a-78ed-85f4-dac71fa36fd6",
+      "parent_run_id": "01a27ed7-b75a-78ed-85f4-dac71fa36fd6",
+      "start_time": "2026-12-16 12:33:34.859282+00:00",
+      "end_time": "2026-12-16 12:33:38.050331+00:00",
+      "inputs": {
+        "role": "billing",
+        "payment_id": "PAY-12345"
+      },
+      "outputs": {
+        "amount": 1500,
+        "order_id": "ORD-12345",
+        "payment_id": "PAY-12345",
+        "status": "paid"
+      },
+      "error": null,
+      "child_runs": []
+    },
+    {
+      "name": "hitl.operator",
+      "run_type": "chain",
+      "id": "01a27ed8-0d02-79b0-baf9-23fe91e1b9e4",
+      "trace_id": "01a27ed7-b75a-78ed-85f4-dac71fa36fd6",
+      "parent_run_id": "01a27ed7-b75a-78ed-85f4-dac71fa36fd6",
+      "start_time": "2026-12-16 12:33:38.050366+00:00",
+      "end_time": "2026-12-16 12:33:38.050460+00:00",
+      "inputs": {
+        "actor": "operator",
+        "action": "process_refund",
+        "order_id": "ORD-12345",
+        "amount": 1500,
+        "payment_id": "PAY-12345",
+        "reason": "Затримка доставки",
+        "message": "Повернути 1500 грн за ORD-12345 (PAY-12345)? Причина — Затримка доставки.",
+        "options": [
+          "approve",
+          "reject"
+        ]
+      },
+      "outputs": {
+        "reply": "approve"
+      },
+      "error": null,
+      "child_runs": []
+    },
+    {
+      "name": "tool_guardrail",
+      "run_type": "chain",
+      "id": "01a27ed8-0d02-7f7f-bf0c-7cb4983438d1",
+      "trace_id": "01a27ed7-b75a-78ed-85f4-dac71fa36fd6",
+      "parent_run_id": "01a27ed7-b75a-78ed-85f4-dac71fa36fd6",
+      "start_time": "2026-12-16 12:33:38.050473+00:00",
+      "end_time": "2026-12-16 12:33:38.050511+00:00",
+      "inputs": {
+        "role": "billing",
+        "tool": "process_refund"
+      },
+      "outputs": {
+        "allowed": true,
+        "call": 3
+      },
+      "error": null,
+      "child_runs": []
+    },
+    {
+      "name": "process_refund",
+      "run_type": "tool",
+      "id": "01a27ed8-0d02-75c1-a4a3-50f12378e5f0",
+      "trace_id": "01a27ed7-b75a-78ed-85f4-dac71fa36fd6",
+      "parent_run_id": "01a27ed7-b75a-78ed-85f4-dac71fa36fd6",
+      "start_time": "2026-12-16 12:33:38.050517+00:00",
+      "end_time": "2026-12-16 12:33:40.997979+00:00",
+      "inputs": {
+        "role": "billing",
+        "order_id": "ORD-12345",
+        "reason": "Затримка доставки"
+      },
+      "outputs": {
+        "amount": 1500,
+        "order_id": "ORD-12345",
+        "payment_id": "PAY-12345",
+        "reason": "Затримка доставки",
+        "refund_id": "REF-ORD-12345",
+        "status": "processed"
+      },
+      "error": null,
+      "child_runs": []
+    },
+    {
+      "name": "output_guardrail",
+      "run_type": "chain",
+      "id": "01a27ed8-1886-76c3-acaa-b1222f4d7fb7",
+      "trace_id": "01a27ed7-b75a-78ed-85f4-dac71fa36fd6",
+      "parent_run_id": "01a27ed7-b75a-78ed-85f4-dac71fa36fd6",
+      "start_time": "2026-12-16 12:33:40.998086+00:00",
+      "end_time": "2026-12-16 12:33:40.998187+00:00",
+      "inputs": {},
+      "outputs": {
+        "answer": "Оформлено навчальне повернення 1500 грн. Квитанція REF-ORD-12345."
+      },
+      "error": null,
+      "child_runs": []
+    }
+  ]
+}

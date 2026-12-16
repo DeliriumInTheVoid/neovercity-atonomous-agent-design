@@ -108,9 +108,9 @@ docker compose -f .\hw1_react_agent\compose.yaml up -d ors
 docker compose -f .\hw1_react_agent\compose.yaml logs -f ors
 ```
 
-ORS побудує граф із PBF, якщо в томі `hw1-react-agent_ors_graphs` ще немає готового графа. Після побудови граф зберігається в цьому томі для наступних запусків. [Запуск ORS у Docker](https://github.com/GIScience/openrouteservice/blob/v10.1.1/docs/run-instance/running-with-docker.md).
+ORS будує граф із PBF, якщо в `hw1_react_agent/.runtime/ors_graphs/` ще немає готового графа. Compose монтує цей каталог у `/home/ors/graphs`. [Запуск ORS у Docker](https://github.com/GIScience/openrouteservice/blob/v10.1.1/docs/run-instance/running-with-docker.md).
 
-Якщо потрібно застосувати новий PBF після збереження графа, перебудуйте його в тому самому томі.
+Якщо потрібно застосувати новий PBF після збереження графа, перебудуйте його в тому самому каталозі.
 
 ```powershell
 docker compose -f .\hw1_react_agent\compose.yaml stop ors
@@ -160,7 +160,7 @@ $env:WEB_SEARCH_BACKEND = "searxng"
 
 Запускайте агент із того самого термінала. SearXNG доступний на `http://127.0.0.1:8084`, а спільний [settings.yml](../common_car_road_trip/searxng/settings.yml) дозволяє JSON-видачу. Хостовий порт можна змінити змінною `SEARXNG_PORT`. Повну адресу для Python-клієнта можна задати через `SEARXNG_URL`. Для повернення до OpenRouter встановіть `WEB_SEARCH_BACKEND=openrouter`. [Запуск SearXNG у Docker](https://docs.searxng.org/admin/installation-docker.html)
 
-ДЗ 1 і ДЗ 2 можна запускати одночасно. Кожне використовує свій Compose-проєкт із власними контейнерами, мережею та томами. Типові порти ДЗ 2 — `8085` і `8086`. [ДЗ 2](../hw2_plan_and_execute/README.md)
+ДЗ 1 і ДЗ 2 можна запускати одночасно. Кожне використовує свій Compose-проєкт із власними контейнерами, мережею та каталогами даних. SearXNG монтує `.runtime/searxng_config/` у `/etc/searxng`, а `.runtime/searxng_cache/` у `/var/cache/searxng`. Спільний файл `settings.yml` підключено окремо лише для читання. Типові порти ДЗ 2 — `8085` і `8086`. [ДЗ 2](../hw2_plan_and_execute/README.md)
 
 ## 4. Результати тестування
 
