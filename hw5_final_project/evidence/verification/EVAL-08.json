@@ -1,0 +1,88 @@
+{
+  "id": "01a284f9-a55b-707a-a0de-143c9de99203",
+  "name": "EVAL-08",
+  "start": "2026-12-17T17:08:03.035000+00:00",
+  "end": "2026-12-17T17:08:13.621000+00:00",
+  "outputs": {
+    "agents_used": [
+      "supervisor",
+      "billing"
+    ],
+    "tools_called": [
+      "search_knowledge"
+    ],
+    "tokens": 7297
+  },
+  "children": [
+    {
+      "id": "01a284f9-a55b-743c-acaf-df1130665541",
+      "name": "supervisor.route",
+      "start": "2026-12-17T17:08:03.035000+00:00",
+      "end": "2026-12-17T17:08:04.799000+00:00",
+      "outputs": {
+        "tools": [],
+        "usage_metadata": {
+          "input_tokens": 666,
+          "output_tokens": 85,
+          "total_tokens": 751,
+          "input_token_details": {
+            "cache_read": 603
+          },
+          "output_token_details": {}
+        }
+      },
+      "children": []
+    },
+    {
+      "id": "01a284f9-ac46-77cd-8f84-5877b2058e0d",
+      "name": "billing.planner",
+      "start": "2026-12-17T17:08:04.807000+00:00",
+      "end": "2026-12-17T17:08:07.485000+00:00",
+      "outputs": {
+        "tools": [],
+        "usage_metadata": {
+          "input_tokens": 2578,
+          "output_tokens": 153,
+          "total_tokens": 2731,
+          "input_token_details": {
+            "cache_read": 2515
+          },
+          "output_token_details": {}
+        }
+      },
+      "children": []
+    },
+    {
+      "id": "01a284f9-b6c5-7776-9cd0-a2f1417f07f8",
+      "name": "billing.executor",
+      "start": "2026-12-17T17:08:07.494000+00:00",
+      "end": "2026-12-17T17:08:07.556000+00:00",
+      "outputs": {
+        "tools": [
+          "search_knowledge"
+        ],
+        "usage_metadata": {}
+      },
+      "children": []
+    },
+    {
+      "id": "01a284f9-b70b-7a9c-811a-a5af40366487",
+      "name": "billing.replanner",
+      "start": "2026-12-17T17:08:07.563000+00:00",
+      "end": "2026-12-17T17:08:13.621000+00:00",
+      "outputs": {
+        "tools": [],
+        "usage_metadata": {
+          "input_tokens": 3467,
+          "output_tokens": 348,
+          "total_tokens": 3815,
+          "input_token_details": {
+            "cache_read": 2987
+          },
+          "output_token_details": {}
+        }
+      },
+      "children": []
+    }
+  ]
+}

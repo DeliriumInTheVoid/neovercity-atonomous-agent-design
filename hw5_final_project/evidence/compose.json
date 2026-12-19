@@ -1,0 +1,37 @@
+{
+  "health": {
+    "chroma": 200,
+    "ors": 200,
+    "searxng": 200
+  },
+  "plan_route": {
+    "status": "ok",
+    "waypoints": [
+      {
+        "label": "Чоп",
+        "longitude": 22.2056,
+        "latitude": 48.4311
+      },
+      {
+        "label": "Захонь",
+        "longitude": 22.1744,
+        "latitude": 48.4094
+      }
+    ],
+    "distance_km": 5.4,
+    "duration_minutes": 10.5,
+    "source": "openrouteservice",
+    "countries": [
+      "UA",
+      "HU"
+    ],
+    "border_crossings": [
+      {
+        "from": "UA",
+        "to": "HU",
+        "longitude": 22.171518,
+        "latitude": 48.413548
+      }
+    ]
+  }
+}

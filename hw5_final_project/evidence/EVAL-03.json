@@ -1,0 +1,88 @@
+{
+  "id": "01a284a1-ffb0-78e5-9d3b-44112eae644d",
+  "name": "EVAL-03",
+  "start": "2026-12-17T15:32:18.992000+00:00",
+  "end": "2026-12-17T15:32:25.428000+00:00",
+  "outputs": {
+    "agents_used": [
+      "supervisor",
+      "researcher"
+    ],
+    "tools_called": [
+      "search_knowledge"
+    ],
+    "tokens": 3101
+  },
+  "children": [
+    {
+      "id": "01a284a1-ffb0-77b7-aa1c-30ddbf8a54c1",
+      "name": "supervisor.route",
+      "start": "2026-12-17T15:32:18.992000+00:00",
+      "end": "2026-12-17T15:32:20.405000+00:00",
+      "outputs": {
+        "tools": [],
+        "usage_metadata": {
+          "input_tokens": 648,
+          "output_tokens": 71,
+          "total_tokens": 719,
+          "input_token_details": {
+            "cache_read": 603
+          },
+          "output_token_details": {}
+        }
+      },
+      "children": []
+    },
+    {
+      "id": "01a284a2-0535-7d85-bde1-a895a9fa357f",
+      "name": "researcher.researcher",
+      "start": "2026-12-17T15:32:20.406000+00:00",
+      "end": "2026-12-17T15:32:21.109000+00:00",
+      "outputs": {
+        "tools": [],
+        "usage_metadata": {
+          "input_tokens": 861,
+          "output_tokens": 34,
+          "total_tokens": 895,
+          "input_token_details": {
+            "cache_read": 857
+          },
+          "output_token_details": {}
+        }
+      },
+      "children": []
+    },
+    {
+      "id": "01a284a2-07f4-7243-ab5f-6a0fc1a1d0eb",
+      "name": "researcher.executor",
+      "start": "2026-12-17T15:32:21.109000+00:00",
+      "end": "2026-12-17T15:32:21.980000+00:00",
+      "outputs": {
+        "tools": [
+          "search_knowledge"
+        ],
+        "usage_metadata": {}
+      },
+      "children": []
+    },
+    {
+      "id": "01a284a2-0b5c-7eaf-8f59-d76bcdde2bb5",
+      "name": "researcher.researcher",
+      "start": "2026-12-17T15:32:21.980000+00:00",
+      "end": "2026-12-17T15:32:25.428000+00:00",
+      "outputs": {
+        "tools": [],
+        "usage_metadata": {
+          "input_tokens": 1291,
+          "output_tokens": 196,
+          "total_tokens": 1487,
+          "input_token_details": {
+            "cache_read": 894
+          },
+          "output_token_details": {}
+        }
+      },
+      "children": []
+    }
+  ]
+}

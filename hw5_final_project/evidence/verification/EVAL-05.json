@@ -1,0 +1,80 @@
+{
+  "id": "01a284f9-27fc-72f9-9c74-6143c2509fe3",
+  "name": "EVAL-05",
+  "start": "2026-12-17T17:07:30.940000+00:00",
+  "end": "2026-12-17T17:07:44.538000+00:00",
+  "outputs": {
+    "agents_used": [
+      "supervisor",
+      "billing"
+    ],
+    "tools_called": [
+      "book_stay"
+    ],
+    "tokens": 3522
+  },
+  "children": [
+    {
+      "id": "01a284f9-27fc-7913-a5f3-dcc189c1e646",
+      "name": "supervisor.route",
+      "start": "2026-12-17T17:07:30.940000+00:00",
+      "end": "2026-12-17T17:07:32.788000+00:00",
+      "outputs": {
+        "tools": [],
+        "usage_metadata": {
+          "input_tokens": 657,
+          "output_tokens": 101,
+          "total_tokens": 758,
+          "input_token_details": {
+            "cache_read": 603
+          },
+          "output_token_details": {}
+        }
+      },
+      "children": []
+    },
+    {
+      "id": "01a284f9-2f3b-737e-b2d1-d850a79f8575",
+      "name": "billing.planner",
+      "start": "2026-12-17T17:07:32.795000+00:00",
+      "end": "2026-12-17T17:07:36.124000+00:00",
+      "outputs": {
+        "tools": [],
+        "usage_metadata": {
+          "input_tokens": 2569,
+          "output_tokens": 195,
+          "total_tokens": 2764,
+          "input_token_details": {
+            "cache_read": 2565
+          },
+          "output_token_details": {}
+        }
+      },
+      "children": []
+    },
+    {
+      "id": "01a284f9-3c5c-7896-bff7-c59e3ca2b472",
+      "name": "billing.approval_gate",
+      "start": "2026-12-17T17:07:36.156000+00:00",
+      "end": "2026-12-17T17:07:36.156000+00:00",
+      "outputs": {
+        "tools": [],
+        "usage_metadata": {}
+      },
+      "children": []
+    },
+    {
+      "id": "01a284f9-3c67-7c99-9240-cadd1dd65ce2",
+      "name": "billing.executor",
+      "start": "2026-12-17T17:07:36.167000+00:00",
+      "end": "2026-12-17T17:07:44.538000+00:00",
+      "outputs": {
+        "tools": [
+          "book_stay"
+        ],
+        "usage_metadata": {}
+      },
+      "children": []
+    }
+  ]
+}

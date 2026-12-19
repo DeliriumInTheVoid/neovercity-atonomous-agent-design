@@ -1,0 +1,76 @@
+{
+  "id": "01a284a2-bbf3-7d7d-bc81-625f10509f6a",
+  "name": "EVAL-06",
+  "start": "2026-12-17T15:33:07.187000+00:00",
+  "end": "2026-12-17T15:33:12.861000+00:00",
+  "outputs": {
+    "agents_used": [
+      "supervisor",
+      "billing"
+    ],
+    "tools_called": [],
+    "tokens": 3522
+  },
+  "children": [
+    {
+      "id": "01a284a2-bbf3-736c-b7a9-95853f1a0693",
+      "name": "supervisor.route",
+      "start": "2026-12-17T15:33:07.187000+00:00",
+      "end": "2026-12-17T15:33:09.278000+00:00",
+      "outputs": {
+        "tools": [],
+        "usage_metadata": {
+          "input_tokens": 657,
+          "output_tokens": 101,
+          "total_tokens": 758,
+          "input_token_details": {
+            "cache_read": 653
+          },
+          "output_token_details": {}
+        }
+      },
+      "children": []
+    },
+    {
+      "id": "01a284a2-c41f-7776-acdb-2e200836ffca",
+      "name": "billing.planner",
+      "start": "2026-12-17T15:33:09.279000+00:00",
+      "end": "2026-12-17T15:33:12.784000+00:00",
+      "outputs": {
+        "tools": [],
+        "usage_metadata": {
+          "input_tokens": 2569,
+          "output_tokens": 195,
+          "total_tokens": 2764,
+          "input_token_details": {
+            "cache_read": 2565
+          },
+          "output_token_details": {}
+        }
+      },
+      "children": []
+    },
+    {
+      "id": "01a284a2-d21c-7fc6-8a49-b912a4a7ef34",
+      "name": "billing.approval_gate",
+      "start": "2026-12-17T15:33:12.860000+00:00",
+      "end": "2026-12-17T15:33:12.860000+00:00",
+      "outputs": {
+        "tools": [],
+        "usage_metadata": {}
+      },
+      "children": []
+    },
+    {
+      "id": "01a284a2-d21c-7fb2-a5e2-acc6c252ca50",
+      "name": "billing.executor",
+      "start": "2026-12-17T15:33:12.861000+00:00",
+      "end": "2026-12-17T15:33:12.861000+00:00",
+      "outputs": {
+        "tools": [],
+        "usage_metadata": {}
+      },
+      "children": []
+    }
+  ]
+}

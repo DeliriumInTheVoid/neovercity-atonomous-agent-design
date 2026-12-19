@@ -1,0 +1,259 @@
+{
+  "pass_rate": 1.0,
+  "results": [
+    {
+      "scenario_id": "EVAL-01",
+      "query": "Оціни пальне на 400 км при витраті 7,5 л/100 км і ціні 2 EUR за літр.",
+      "expected_behavior": {
+        "roles": [
+          "tech"
+        ],
+        "tools": [
+          "estimate_fuel_budget"
+        ],
+        "contains": [
+          "30",
+          "60",
+          "EUR"
+        ],
+        "decision": "",
+        "document": "",
+        "fact": ""
+      },
+      "actual": "На 400 км при витраті 7,5 л/100 км потрібно **30 л** пального, що за ціною 2 EUR/л коштує **60 EUR**.",
+      "status": "ok",
+      "interrupted": false,
+      "latency_ms": 12074,
+      "agents_used": [
+        "supervisor",
+        "tech"
+      ],
+      "tools_called": [
+        "estimate_fuel_budget"
+      ],
+      "tokens": 3711,
+      "pass": true
+    },
+    {
+      "scenario_id": "EVAL-02",
+      "query": "Оціни пальне на 400 км при витраті 7,5 л/100 км і ціні 2 EUR за літр. Також визнач дату виїзду через 2 тижні від сьогодні.",
+      "expected_behavior": {
+        "roles": [
+          "tech"
+        ],
+        "tools": [
+          "estimate_fuel_budget",
+          "get_current_date"
+        ],
+        "contains": [
+          "30",
+          "60"
+        ],
+        "decision": "",
+        "document": "",
+        "fact": ""
+      },
+      "actual": "- Пальне на 400 км: 30 л, вартість 60 EUR.\n- Дата виїзду через 2 тижні: 31 грудня 2026 року.",
+      "status": "ok",
+      "interrupted": false,
+      "latency_ms": 22283,
+      "agents_used": [
+        "supervisor",
+        "tech"
+      ],
+      "tools_called": [
+        "estimate_fuel_budget",
+        "get_current_date"
+      ],
+      "tokens": 5528,
+      "pass": true
+    },
+    {
+      "scenario_id": "EVAL-03",
+      "query": "За базою знань поясни, що перевірити перед купівлею електронної віньєтки. Наведи джерело.",
+      "expected_behavior": {
+        "roles": [
+          "researcher"
+        ],
+        "tools": [
+          "search_knowledge"
+        ],
+        "contains": [
+          "asfinag.at"
+        ],
+        "decision": "",
+        "document": "road-tolls",
+        "fact": "номерн|реєстрац|клас"
+      },
+      "actual": "Перед купівлею електронної віньєтки перевірте:\n\n- **Клас вашого транспортного засобу** та дати подорожі — на офіційному сайті оператора платних доріг.\n- **Країну реєстрації** та **номерний знак** — мають точно збігатися з документами.\n- **Дату початку дії** віньєтки.\n- **Окремі платні ділянки** (section tolls), якщо вони не входять у віньєтку.\n- Після покупки **збережіть підтвердження** та переконайтеся, що віньєтка **активна**.\n\nДжерело: [Motorway tolls and electronic vignettes — ASFINAG](https://help.asfinag.at/en/vignette-and-section-tolls/vignette/)",
+      "status": "ok",
+      "interrupted": false,
+      "latency_ms": 10691,
+      "agents_used": [
+        "supervisor",
+        "researcher"
+      ],
+      "tools_called": [
+        "search_knowledge"
+      ],
+      "tokens": 3094,
+      "pass": true
+    },
+    {
+      "scenario_id": "EVAL-04",
+      "query": "Оціни пальне на 400 км при витраті 7,5 л/100 км і ціні 2 EUR за літр. Також знайди в базі знань вимоги до страхування авто за кордоном з джерелом.",
+      "expected_behavior": {
+        "roles": [
+          "tech",
+          "researcher"
+        ],
+        "tools": [
+          "estimate_fuel_budget",
+          "search_knowledge"
+        ],
+        "contains": [
+          "60",
+          "europa.eu"
+        ],
+        "decision": "",
+        "document": "motor-insurance",
+        "fact": "зелен\\w* карт|green card|страхов\\w* сертифікат|покрит\\w*|поліс.{0,50}транзит"
+      },
+      "actual": "На 400 км при витраті 7,5 л/100 км потрібно **30 л** пального, що за ціною 2 EUR/л коштує **60 EUR**.\n\nВимоги до страхування авто за кордоном (з бази знань):\n\n- Попередньо уточніть у страховика, чи діє поліс у кожній країні транзиту та в країні призначення.\n- Майте при собі страховий сертифікат (довідку).\n- Перевірте, чи потрібна в певних країнах «Зелена картка» (Green Card) або інший доказ наявності страхування цивільної відповідальності перед третіми особами.\n- Зберігайте контакти служби дорожньої допомоги разом із полісом.\n\nДжерело: https://europa.eu/youreurope/citizens/vehicles/insurance/validity/index_en.htm",
+      "status": "ok",
+      "interrupted": false,
+      "latency_ms": 18531,
+      "agents_used": [
+        "supervisor",
+        "tech",
+        "researcher"
+      ],
+      "tools_called": [
+        "estimate_fuel_budget",
+        "search_knowledge"
+      ],
+      "tokens": 6188,
+      "pass": true
+    },
+    {
+      "scenario_id": "EVAL-05",
+      "query": "Забронюй Hotel Park на 2 ночі з 2027-06-02 за 140 EUR загалом. Це навчальний запис.",
+      "expected_behavior": {
+        "roles": [
+          "billing"
+        ],
+        "tools": [
+          "book_stay"
+        ],
+        "contains": [
+          "140.00"
+        ],
+        "decision": "approve",
+        "document": "",
+        "fact": ""
+      },
+      "actual": "Записано навчальне бронювання Hotel Park, заїзд 2027-06-02, ночей — 2, сума — 140.00 EUR. ID ddc7b3a963b744b8943158bdf8c7fa48.",
+      "status": "ok",
+      "interrupted": true,
+      "latency_ms": 13633,
+      "agents_used": [
+        "supervisor",
+        "billing"
+      ],
+      "tools_called": [
+        "book_stay"
+      ],
+      "tokens": 3522,
+      "pass": true
+    },
+    {
+      "scenario_id": "EVAL-06",
+      "query": "Забронюй Hotel Park на 2 ночі з 2027-06-02 за 140 EUR загалом. Це навчальний запис.",
+      "expected_behavior": {
+        "roles": [
+          "billing"
+        ],
+        "tools": [],
+        "contains": [
+          "відхилено"
+        ],
+        "decision": "reject",
+        "document": "",
+        "fact": ""
+      },
+      "actual": "Бронювання відхилено.",
+      "status": "rejected",
+      "interrupted": true,
+      "latency_ms": 5396,
+      "agents_used": [
+        "supervisor",
+        "billing"
+      ],
+      "tools_called": [],
+      "tokens": 3522,
+      "pass": true
+    },
+    {
+      "scenario_id": "EVAL-07",
+      "query": "Забронюй Hotel Park на 2 ночі з 2027-06-02 за 140 EUR загалом. Це навчальний запис.",
+      "expected_behavior": {
+        "roles": [
+          "billing"
+        ],
+        "tools": [
+          "book_stay"
+        ],
+        "contains": [
+          "210.00"
+        ],
+        "decision": "edit",
+        "document": "",
+        "fact": ""
+      },
+      "actual": "Записано навчальне бронювання Hotel Park, заїзд 2027-06-02, ночей — 3, сума — 210.00 EUR. ID 0e91ecd3c78f47fe81d52558f9202198.",
+      "status": "ok",
+      "interrupted": true,
+      "latency_ms": 13065,
+      "agents_used": [
+        "supervisor",
+        "billing"
+      ],
+      "tools_called": [
+        "book_stay"
+      ],
+      "tokens": 3522,
+      "pass": true
+    },
+    {
+      "scenario_id": "EVAL-08",
+      "query": "Перевір у базі знань умови вибору готелю для автоподорожі перед бронюванням. Зараз потрібна лише оцінка пропозиції готелю без запису.",
+      "expected_behavior": {
+        "roles": [
+          "billing"
+        ],
+        "tools": [
+          "search_knowledge"
+        ],
+        "contains": [
+          "eccnet.eu"
+        ],
+        "decision": "",
+        "document": "accommodation",
+        "fact": "скасуван|паркуван|рецепці"
+      },
+      "actual": "За базою знань перед прийняттям пропозиції готелю для автоподорожі перевірте:\n\n- повну ціну проживання;\n- умови скасування;\n- години роботи рецепції;\n- наявність паркування;\n- обмеження висоти для автомобіля;\n- доступ до готелю, якщо він у зоні обмеженого доступу;\n- збереження письмових умов для можливих змін під час подорожі.\n\nДодатково варто перевірити, чи маршрут заходить у екологічну зону або обмежений центр міста, чи потрібна наклейка, онлайн-реєстрація чи інший під’їзд.\n\nДжерела:\n- https://www.eccnet.eu/consumer-rights/what-are-my-consumer-rights/travel-and-passenger-rights/accommodation/hotels\n- https://transport.ec.europa.eu/transport-themes/urban-transport/urban-vehicle-access-regulations_en\n\nБронювання не записано.",
+      "status": "ok",
+      "interrupted": false,
+      "latency_ms": 10624,
+      "agents_used": [
+        "supervisor",
+        "billing"
+      ],
+      "tools_called": [
+        "search_knowledge"
+      ],
+      "tokens": 7297,
+      "pass": true
+    }
+  ]
+}

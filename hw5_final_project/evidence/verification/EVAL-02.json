@@ -1,0 +1,121 @@
+{
+  "id": "01a284f8-5eca-7fda-84df-3b498e4695d6",
+  "name": "EVAL-02",
+  "start": "2026-12-17T17:06:39.434000+00:00",
+  "end": "2026-12-17T17:07:01.680000+00:00",
+  "outputs": {
+    "agents_used": [
+      "supervisor",
+      "tech"
+    ],
+    "tools_called": [
+      "estimate_fuel_budget",
+      "get_current_date"
+    ],
+    "tokens": 5528
+  },
+  "children": [
+    {
+      "id": "01a284f8-5eca-75e4-8245-a995280afd32",
+      "name": "supervisor.route",
+      "start": "2026-12-17T17:06:39.434000+00:00",
+      "end": "2026-12-17T17:06:40.994000+00:00",
+      "outputs": {
+        "tools": [],
+        "usage_metadata": {
+          "input_tokens": 667,
+          "output_tokens": 82,
+          "total_tokens": 749,
+          "input_token_details": {
+            "cache_read": 603
+          },
+          "output_token_details": {}
+        }
+      },
+      "children": []
+    },
+    {
+      "id": "01a284f8-64ec-7682-857b-10fefc3ed1aa",
+      "name": "tech.tech",
+      "start": "2026-12-17T17:06:41.004000+00:00",
+      "end": "2026-12-17T17:06:42.541000+00:00",
+      "outputs": {
+        "tools": [],
+        "usage_metadata": {
+          "input_tokens": 1373,
+          "output_tokens": 80,
+          "total_tokens": 1453,
+          "input_token_details": {
+            "cache_read": 1309
+          },
+          "output_token_details": {}
+        }
+      },
+      "children": []
+    },
+    {
+      "id": "01a284f8-6af4-73b4-820a-cc00a68df893",
+      "name": "tech.executor",
+      "start": "2026-12-17T17:06:42.549000+00:00",
+      "end": "2026-12-17T17:06:50.570000+00:00",
+      "outputs": {
+        "tools": [
+          "estimate_fuel_budget"
+        ],
+        "usage_metadata": {}
+      },
+      "children": []
+    },
+    {
+      "id": "01a284f8-8a52-78d5-b6a8-dad2f3decd37",
+      "name": "tech.tech",
+      "start": "2026-12-17T17:06:50.578000+00:00",
+      "end": "2026-12-17T17:06:51.488000+00:00",
+      "outputs": {
+        "tools": [],
+        "usage_metadata": {
+          "input_tokens": 1538,
+          "output_tokens": 39,
+          "total_tokens": 1577,
+          "input_token_details": {
+            "cache_read": 1452
+          },
+          "output_token_details": {}
+        }
+      },
+      "children": []
+    },
+    {
+      "id": "01a284f8-8de8-7961-ac0a-6e35f4fd7c64",
+      "name": "tech.executor",
+      "start": "2026-12-17T17:06:51.496000+00:00",
+      "end": "2026-12-17T17:07:00.536000+00:00",
+      "outputs": {
+        "tools": [
+          "get_current_date"
+        ],
+        "usage_metadata": {}
+      },
+      "children": []
+    },
+    {
+      "id": "01a284f8-b142-70b6-875c-abcb709c41bd",
+      "name": "tech.tech",
+      "start": "2026-12-17T17:07:00.546000+00:00",
+      "end": "2026-12-17T17:07:01.680000+00:00",
+      "outputs": {
+        "tools": [],
+        "usage_metadata": {
+          "input_tokens": 1698,
+          "output_tokens": 51,
+          "total_tokens": 1749,
+          "input_token_details": {
+            "cache_read": 1576
+          },
+          "output_token_details": {}
+        }
+      },
+      "children": []
+    }
+  ]
+}

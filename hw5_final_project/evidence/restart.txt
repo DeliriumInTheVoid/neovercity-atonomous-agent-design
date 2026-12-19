@@ -1,0 +1,2 @@
+{"status": "planned", "answer": "", "pending": [{"action": "book_stay", "args": {"hotel": "Hotel Park", "check_in": "2027-06-02", "nights": 2, "total_eur": 140.0}, "message": "Підтвердьте, відхиліть або відредагуйте запис навчального бронювання.", "effect": "Створюється запис у локальному журналі. Звернень до готелю та оплати немає."}]}
+{"thread": "hw5-resume-check", "status": "ok", "answer": "Записано навчальне бронювання Hotel Park, заїзд 2027-06-02, ночей — 3, сума — 210.00 EUR. ID f63e610127bb4e9e83e5ed88997e4a01.", "pending": []}

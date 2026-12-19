@@ -1,0 +1,141 @@
+{
+  "id": "01a284f8-df9d-7ec5-b2f3-95357b278deb",
+  "name": "EVAL-04",
+  "start": "2026-12-17T17:07:12.413000+00:00",
+  "end": "2026-12-17T17:07:30.905000+00:00",
+  "outputs": {
+    "agents_used": [
+      "supervisor",
+      "tech",
+      "researcher"
+    ],
+    "tools_called": [
+      "estimate_fuel_budget",
+      "search_knowledge"
+    ],
+    "tokens": 6188
+  },
+  "children": [
+    {
+      "id": "01a284f8-df9d-7562-b520-fed8668121d9",
+      "name": "supervisor.route",
+      "start": "2026-12-17T17:07:12.413000+00:00",
+      "end": "2026-12-17T17:07:15.763000+00:00",
+      "outputs": {
+        "tools": [],
+        "usage_metadata": {
+          "input_tokens": 678,
+          "output_tokens": 195,
+          "total_tokens": 873,
+          "input_token_details": {
+            "cache_read": 603
+          },
+          "output_token_details": {}
+        }
+      },
+      "children": []
+    },
+    {
+      "id": "01a284f8-ecbd-7504-9b3f-001080483ac7",
+      "name": "tech.tech",
+      "start": "2026-12-17T17:07:15.774000+00:00",
+      "end": "2026-12-17T17:07:17.266000+00:00",
+      "outputs": {
+        "tools": [],
+        "usage_metadata": {
+          "input_tokens": 1356,
+          "output_tokens": 80,
+          "total_tokens": 1436,
+          "input_token_details": {
+            "cache_read": 1309
+          },
+          "output_token_details": {}
+        }
+      },
+      "children": []
+    },
+    {
+      "id": "01a284f8-f298-7588-998f-1c07f6293c6a",
+      "name": "tech.executor",
+      "start": "2026-12-17T17:07:17.273000+00:00",
+      "end": "2026-12-17T17:07:26.158000+00:00",
+      "outputs": {
+        "tools": [
+          "estimate_fuel_budget"
+        ],
+        "usage_metadata": {}
+      },
+      "children": []
+    },
+    {
+      "id": "01a284f9-1558-713e-853d-f833d98bf4bd",
+      "name": "tech.tech",
+      "start": "2026-12-17T17:07:26.169000+00:00",
+      "end": "2026-12-17T17:07:27.209000+00:00",
+      "outputs": {
+        "tools": [],
+        "usage_metadata": {
+          "input_tokens": 1521,
+          "output_tokens": 47,
+          "total_tokens": 1568,
+          "input_token_details": {
+            "cache_read": 1435
+          },
+          "output_token_details": {}
+        }
+      },
+      "children": []
+    },
+    {
+      "id": "01a284f9-1970-7948-9ed2-0896a5eb231d",
+      "name": "researcher.researcher",
+      "start": "2026-12-17T17:07:27.217000+00:00",
+      "end": "2026-12-17T17:07:27.918000+00:00",
+      "outputs": {
+        "tools": [],
+        "usage_metadata": {
+          "input_tokens": 855,
+          "output_tokens": 31,
+          "total_tokens": 886,
+          "input_token_details": {
+            "cache_read": 816
+          },
+          "output_token_details": {}
+        }
+      },
+      "children": []
+    },
+    {
+      "id": "01a284f9-1c37-7608-b6a5-4058ae609ec6",
+      "name": "researcher.executor",
+      "start": "2026-12-17T17:07:27.927000+00:00",
+      "end": "2026-12-17T17:07:27.980000+00:00",
+      "outputs": {
+        "tools": [
+          "search_knowledge"
+        ],
+        "usage_metadata": {}
+      },
+      "children": []
+    },
+    {
+      "id": "01a284f9-1c73-72ee-8f53-5dd9a610acdd",
+      "name": "researcher.researcher",
+      "start": "2026-12-17T17:07:27.987000+00:00",
+      "end": "2026-12-17T17:07:30.905000+00:00",
+      "outputs": {
+        "tools": [],
+        "usage_metadata": {
+          "input_tokens": 1257,
+          "output_tokens": 168,
+          "total_tokens": 1425,
+          "input_token_details": {
+            "cache_read": 885
+          },
+          "output_token_details": {}
+        }
+      },
+      "children": []
+    }
+  ]
+}

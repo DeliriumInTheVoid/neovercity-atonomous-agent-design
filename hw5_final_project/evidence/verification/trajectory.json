@@ -1,0 +1,1259 @@
+{
+  "runs": [
+    {
+      "scenario_id": "EVAL-01",
+      "events": [
+        {
+          "step_number": 1,
+          "node_name": "route",
+          "input": "Оціни пальне на 400 км при витраті 7,5 л/100 км і ціні 2 EUR за літр.",
+          "output": {
+            "status": "routed",
+            "current_agent": "tech",
+            "handoff": null
+          },
+          "tool_calls": [],
+          "timestamp": "2026-12-17T17:06:27.420+00:00",
+          "duration_ms": 1344,
+          "agent_name": "supervisor",
+          "usage": {
+            "input_tokens": 650,
+            "output_tokens": 57,
+            "total_tokens": 707,
+            "input_token_details": {
+              "cache_read": 603
+            },
+            "output_token_details": {}
+          },
+          "reason": "Запит на розрахунок витрат на пальне — це задача для tech."
+        },
+        {
+          "step_number": 2,
+          "node_name": "tech",
+          "input": "Оціни пальне на 400 км при витраті 7,5 л/100 км і ціні 2 EUR за літр.",
+          "output": {
+            "next_call": {
+              "tool": "estimate_fuel_budget",
+              "args": {
+                "distance_km": 400.0,
+                "liters_per_100_km": 7.5,
+                "price_per_liter": 2.0,
+                "currency": "EUR"
+              }
+            },
+            "booking_decision": null,
+            "status": "planned"
+          },
+          "tool_calls": [],
+          "timestamp": "2026-12-17T17:06:28.775+00:00",
+          "duration_ms": 1631,
+          "agent_name": "tech",
+          "usage": {
+            "input_tokens": 1356,
+            "output_tokens": 80,
+            "total_tokens": 1436,
+            "input_token_details": {
+              "cache_read": 1352
+            },
+            "output_token_details": {}
+          }
+        },
+        {
+          "step_number": 3,
+          "node_name": "executor",
+          "input": {
+            "tool": "estimate_fuel_budget",
+            "args": {
+              "distance_km": 400.0,
+              "liters_per_100_km": 7.5,
+              "price_per_liter": 2.0,
+              "currency": "EUR"
+            }
+          },
+          "output": {
+            "next_call": null,
+            "booking_decision": null,
+            "status": "observed",
+            "observation": {
+              "status": "ok",
+              "distance_km": 400.0,
+              "liters_per_100_km": 7.5,
+              "price_per_liter": 2.0,
+              "liters": 30.0,
+              "cost": 60.0,
+              "currency": "EUR"
+            }
+          },
+          "tool_calls": [
+            {
+              "tool": "estimate_fuel_budget",
+              "args": {
+                "distance_km": 400.0,
+                "liters_per_100_km": 7.5,
+                "price_per_liter": 2.0,
+                "currency": "EUR"
+              }
+            }
+          ],
+          "timestamp": "2026-12-17T17:06:30.416+00:00",
+          "duration_ms": 7933,
+          "agent_name": "tech"
+        },
+        {
+          "step_number": 4,
+          "node_name": "tech",
+          "input": "Оціни пальне на 400 км при витраті 7,5 л/100 км і ціні 2 EUR за літр.",
+          "output": {
+            "answers": [
+              "На 400 км при витраті 7,5 л/100 км потрібно **30 л** пального, що за ціною 2 EUR/л коштує **60 EUR**."
+            ],
+            "next_call": null,
+            "booking_decision": null,
+            "status": "ok",
+            "answer": "На 400 км при витраті 7,5 л/100 км потрібно **30 л** пального, що за ціною 2 EUR/л коштує **60 EUR**."
+          },
+          "tool_calls": [],
+          "timestamp": "2026-12-17T17:06:38.360+00:00",
+          "duration_ms": 1040,
+          "agent_name": "tech",
+          "usage": {
+            "input_tokens": 1521,
+            "output_tokens": 47,
+            "total_tokens": 1568,
+            "input_token_details": {
+              "cache_read": 1435
+            },
+            "output_token_details": {}
+          }
+        }
+      ]
+    },
+    {
+      "scenario_id": "EVAL-02",
+      "events": [
+        {
+          "step_number": 1,
+          "node_name": "route",
+          "input": "Оціни пальне на 400 км при витраті 7,5 л/100 км і ціні 2 EUR за літр. Також визнач дату виїзду через 2 тижні від сьогодні.",
+          "output": {
+            "status": "routed",
+            "current_agent": "tech",
+            "handoff": null
+          },
+          "tool_calls": [],
+          "timestamp": "2026-12-17T17:06:39.434+00:00",
+          "duration_ms": 1560,
+          "agent_name": "supervisor",
+          "usage": {
+            "input_tokens": 667,
+            "output_tokens": 82,
+            "total_tokens": 749,
+            "input_token_details": {
+              "cache_read": 603
+            },
+            "output_token_details": {}
+          },
+          "reason": "Обидва запити (розрахунок пального та визначення дати виїзду) належать до компетенції tech-ролі, тому handoff не потрібен."
+        },
+        {
+          "step_number": 2,
+          "node_name": "tech",
+          "input": "Оціни пальне на 400 км при витраті 7,5 л/100 км і ціні 2 EUR за літр. Також визнач дату виїзду через 2 тижні від сьогодні.",
+          "output": {
+            "next_call": {
+              "tool": "estimate_fuel_budget",
+              "args": {
+                "distance_km": 400.0,
+                "liters_per_100_km": 7.5,
+                "price_per_liter": 2.0,
+                "currency": "EUR"
+              }
+            },
+            "booking_decision": null,
+            "status": "planned"
+          },
+          "tool_calls": [],
+          "timestamp": "2026-12-17T17:06:41.004+00:00",
+          "duration_ms": 1537,
+          "agent_name": "tech",
+          "usage": {
+            "input_tokens": 1373,
+            "output_tokens": 80,
+            "total_tokens": 1453,
+            "input_token_details": {
+              "cache_read": 1309
+            },
+            "output_token_details": {}
+          }
+        },
+        {
+          "step_number": 3,
+          "node_name": "executor",
+          "input": {
+            "tool": "estimate_fuel_budget",
+            "args": {
+              "distance_km": 400.0,
+              "liters_per_100_km": 7.5,
+              "price_per_liter": 2.0,
+              "currency": "EUR"
+            }
+          },
+          "output": {
+            "next_call": null,
+            "booking_decision": null,
+            "status": "observed",
+            "observation": {
+              "status": "ok",
+              "distance_km": 400.0,
+              "liters_per_100_km": 7.5,
+              "price_per_liter": 2.0,
+              "liters": 30.0,
+              "cost": 60.0,
+              "currency": "EUR"
+            }
+          },
+          "tool_calls": [
+            {
+              "tool": "estimate_fuel_budget",
+              "args": {
+                "distance_km": 400.0,
+                "liters_per_100_km": 7.5,
+                "price_per_liter": 2.0,
+                "currency": "EUR"
+              }
+            }
+          ],
+          "timestamp": "2026-12-17T17:06:42.549+00:00",
+          "duration_ms": 8021,
+          "agent_name": "tech"
+        },
+        {
+          "step_number": 4,
+          "node_name": "tech",
+          "input": "Оціни пальне на 400 км при витраті 7,5 л/100 км і ціні 2 EUR за літр. Також визнач дату виїзду через 2 тижні від сьогодні.",
+          "output": {
+            "next_call": {
+              "tool": "get_current_date",
+              "args": {
+                "offset": 2,
+                "unit": "weeks"
+              }
+            },
+            "booking_decision": null,
+            "status": "planned"
+          },
+          "tool_calls": [],
+          "timestamp": "2026-12-17T17:06:50.578+00:00",
+          "duration_ms": 910,
+          "agent_name": "tech",
+          "usage": {
+            "input_tokens": 1538,
+            "output_tokens": 39,
+            "total_tokens": 1577,
+            "input_token_details": {
+              "cache_read": 1452
+            },
+            "output_token_details": {}
+          }
+        },
+        {
+          "step_number": 5,
+          "node_name": "executor",
+          "input": {
+            "tool": "get_current_date",
+            "args": {
+              "offset": 2,
+              "unit": "weeks"
+            }
+          },
+          "output": {
+            "next_call": null,
+            "booking_decision": null,
+            "status": "observed",
+            "observation": {
+              "status": "ok",
+              "current_date": {
+                "iso_date": "2026-12-17",
+                "year": 2026,
+                "month": 12,
+                "day": 17,
+                "season": "зима"
+              },
+              "target_date": {
+                "iso_date": "2026-12-31",
+                "year": 2026,
+                "month": 12,
+                "day": 31,
+                "season": "зима"
+              }
+            }
+          },
+          "tool_calls": [
+            {
+              "tool": "get_current_date",
+              "args": {
+                "offset": 2,
+                "unit": "weeks"
+              }
+            }
+          ],
+          "timestamp": "2026-12-17T17:06:51.496+00:00",
+          "duration_ms": 9040,
+          "agent_name": "tech"
+        },
+        {
+          "step_number": 6,
+          "node_name": "tech",
+          "input": "Оціни пальне на 400 км при витраті 7,5 л/100 км і ціні 2 EUR за літр. Також визнач дату виїзду через 2 тижні від сьогодні.",
+          "output": {
+            "answers": [
+              "- Пальне на 400 км: 30 л, вартість 60 EUR.\n- Дата виїзду через 2 тижні: 31 грудня 2026 року."
+            ],
+            "next_call": null,
+            "booking_decision": null,
+            "status": "ok",
+            "answer": "- Пальне на 400 км: 30 л, вартість 60 EUR.\n- Дата виїзду через 2 тижні: 31 грудня 2026 року."
+          },
+          "tool_calls": [],
+          "timestamp": "2026-12-17T17:07:00.546+00:00",
+          "duration_ms": 1134,
+          "agent_name": "tech",
+          "usage": {
+            "input_tokens": 1698,
+            "output_tokens": 51,
+            "total_tokens": 1749,
+            "input_token_details": {
+              "cache_read": 1576
+            },
+            "output_token_details": {}
+          }
+        }
+      ]
+    },
+    {
+      "scenario_id": "EVAL-03",
+      "events": [
+        {
+          "step_number": 1,
+          "node_name": "route",
+          "input": "За базою знань поясни, що перевірити перед купівлею електронної віньєтки. Наведи джерело.",
+          "output": {
+            "status": "routed",
+            "current_agent": "researcher",
+            "handoff": null
+          },
+          "tool_calls": [],
+          "timestamp": "2026-12-17T17:07:01.717+00:00",
+          "duration_ms": 1380,
+          "agent_name": "supervisor",
+          "usage": {
+            "input_tokens": 648,
+            "output_tokens": 71,
+            "total_tokens": 719,
+            "input_token_details": {
+              "cache_read": 603
+            },
+            "output_token_details": {}
+          },
+          "reason": "Запит на довідку про електронну віньєтку — це тема правил/документів, яка належить до researcher."
+        },
+        {
+          "step_number": 2,
+          "node_name": "researcher",
+          "input": "За базою знань поясни, що перевірити перед купівлею електронної віньєтки. Наведи джерело.",
+          "output": {
+            "next_call": {
+              "tool": "search_knowledge",
+              "args": {
+                "query": "what to check before buying an electronic vignette"
+              }
+            },
+            "booking_decision": null,
+            "status": "planned"
+          },
+          "tool_calls": [],
+          "timestamp": "2026-12-17T17:07:03.108+00:00",
+          "duration_ms": 2508,
+          "agent_name": "researcher",
+          "usage": {
+            "input_tokens": 861,
+            "output_tokens": 34,
+            "total_tokens": 895,
+            "input_token_details": {
+              "cache_read": 816
+            },
+            "output_token_details": {}
+          }
+        },
+        {
+          "step_number": 3,
+          "node_name": "executor",
+          "input": {
+            "tool": "search_knowledge",
+            "args": {
+              "query": "what to check before buying an electronic vignette"
+            }
+          },
+          "output": {
+            "next_call": null,
+            "booking_decision": null,
+            "status": "observed",
+            "observation": {
+              "status": "ok",
+              "provider": "ChromaDB",
+              "query": "what to check before buying an electronic vignette",
+              "collection_size": 10,
+              "documents": [
+                {
+                  "id": "road-tolls",
+                  "text": "Before entering a tolled road, check the official operator for your vehicle class and travel dates. When buying a digital vignette, confirm the registration country, licence plate, start date and any separate section tolls. Keep the purchase confirmation and verify that the vignette is active.",
+                  "source": "https://help.asfinag.at/en/vignette-and-section-tolls/vignette/",
+                  "title": "Motorway tolls and electronic vignettes",
+                  "distance": 0.4823
+                },
+                {
+                  "id": "accommodation",
+                  "text": "Before accepting a hotel offer, check the full price, cancellation conditions and reception hours. Verify parking availability, vehicle height limits and access to the hotel if it is inside a restricted zone. Save the written terms for changes during the trip.",
+                  "source": "https://www.eccnet.eu/consumer-rights/what-are-my-consumer-rights/travel-and-passenger-rights/accommodation/hotels",
+                  "title": "Road trip accommodation checklist",
+                  "distance": 0.7467
+                },
+                {
+                  "id": "driving-licence",
+                  "text": "Before departure, check whether each country recognises the licence issued by your home country. Also ask whether an international driving permit or a translation is needed. Carry the original licence and check how long it is valid for the planned stay.",
+                  "title": "Driving licences abroad",
+                  "source": "https://europa.eu/youreurope/citizens/vehicles/driving-licence/driving-licence-exchange-recognition/index_en.htm",
+                  "distance": 0.756
+                }
+              ]
+            }
+          },
+          "tool_calls": [
+            {
+              "tool": "search_knowledge",
+              "args": {
+                "query": "what to check before buying an electronic vignette"
+              }
+            }
+          ],
+          "timestamp": "2026-12-17T17:07:05.626+00:00",
+          "duration_ms": 908,
+          "agent_name": "researcher"
+        },
+        {
+          "step_number": 4,
+          "node_name": "researcher",
+          "input": "За базою знань поясни, що перевірити перед купівлею електронної віньєтки. Наведи джерело.",
+          "output": {
+            "answers": [
+              "Перед купівлею електронної віньєтки перевірте:\n\n- **Клас вашого транспортного засобу** та дати подорожі — на офіційному сайті оператора платних доріг.\n- **Країну реєстрації** та **номерний знак** — мають точно збігатися з документами.\n- **Дату початку дії** віньєтки.\n- **Окремі платні ділянки** (section tolls), якщо вони не входять у віньєтку.\n- Після покупки **збережіть підтвердження** та переконайтеся, що віньєтка **активна**.\n\nДжерело: [Motorway tolls and electronic vignettes — ASFINAG](https://help.asfinag.at/en/vignette-and-section-tolls/vignette/)"
+            ],
+            "next_call": null,
+            "booking_decision": null,
+            "status": "ok",
+            "answer": "Перед купівлею електронної віньєтки перевірте:\n\n- **Клас вашого транспортного засобу** та дати подорожі — на офіційному сайті оператора платних доріг.\n- **Країну реєстрації** та **номерний знак** — мають точно збігатися з документами.\n- **Дату початку дії** віньєтки.\n- **Окремі платні ділянки** (section tolls), якщо вони не входять у віньєтку.\n- Після покупки **збережіть підтвердження** та переконайтеся, що віньєтка **активна**.\n\nДжерело: [Motorway tolls and electronic vignettes — ASFINAG](https://help.asfinag.at/en/vignette-and-section-tolls/vignette/)"
+          },
+          "tool_calls": [],
+          "timestamp": "2026-12-17T17:07:06.542+00:00",
+          "duration_ms": 5832,
+          "agent_name": "researcher",
+          "usage": {
+            "input_tokens": 1291,
+            "output_tokens": 189,
+            "total_tokens": 1480,
+            "input_token_details": {
+              "cache_read": 894
+            },
+            "output_token_details": {}
+          }
+        }
+      ]
+    },
+    {
+      "scenario_id": "EVAL-04",
+      "events": [
+        {
+          "step_number": 1,
+          "node_name": "route",
+          "input": "Оціни пальне на 400 км при витраті 7,5 л/100 км і ціні 2 EUR за літр. Також знайди в базі знань вимоги до страхування авто за кордоном з джерелом.",
+          "output": {
+            "status": "routed",
+            "current_agent": "tech",
+            "handoff": "researcher"
+          },
+          "tool_calls": [],
+          "timestamp": "2026-12-17T17:07:12.413+00:00",
+          "duration_ms": 3350,
+          "agent_name": "supervisor",
+          "usage": {
+            "input_tokens": 678,
+            "output_tokens": 195,
+            "total_tokens": 873,
+            "input_token_details": {
+              "cache_read": 603
+            },
+            "output_token_details": {}
+          },
+          "reason": "Запит містить дві різні потреби: розрахунок витрат на пальне (tech) та пошук інформації про вимоги до страхування авто за кордоном (researcher). Основна дія — tech, handoff — researcher."
+        },
+        {
+          "step_number": 2,
+          "node_name": "tech",
+          "input": "Оціни пальне на 400 км при витраті 7,5 л/100 км і ціні 2 EUR за літр.",
+          "output": {
+            "next_call": {
+              "tool": "estimate_fuel_budget",
+              "args": {
+                "distance_km": 400.0,
+                "liters_per_100_km": 7.5,
+                "price_per_liter": 2.0,
+                "currency": "EUR"
+              }
+            },
+            "booking_decision": null,
+            "status": "planned"
+          },
+          "tool_calls": [],
+          "timestamp": "2026-12-17T17:07:15.774+00:00",
+          "duration_ms": 1492,
+          "agent_name": "tech",
+          "usage": {
+            "input_tokens": 1356,
+            "output_tokens": 80,
+            "total_tokens": 1436,
+            "input_token_details": {
+              "cache_read": 1309
+            },
+            "output_token_details": {}
+          }
+        },
+        {
+          "step_number": 3,
+          "node_name": "executor",
+          "input": {
+            "tool": "estimate_fuel_budget",
+            "args": {
+              "distance_km": 400.0,
+              "liters_per_100_km": 7.5,
+              "price_per_liter": 2.0,
+              "currency": "EUR"
+            }
+          },
+          "output": {
+            "next_call": null,
+            "booking_decision": null,
+            "status": "observed",
+            "observation": {
+              "status": "ok",
+              "distance_km": 400.0,
+              "liters_per_100_km": 7.5,
+              "price_per_liter": 2.0,
+              "liters": 30.0,
+              "cost": 60.0,
+              "currency": "EUR"
+            }
+          },
+          "tool_calls": [
+            {
+              "tool": "estimate_fuel_budget",
+              "args": {
+                "distance_km": 400.0,
+                "liters_per_100_km": 7.5,
+                "price_per_liter": 2.0,
+                "currency": "EUR"
+              }
+            }
+          ],
+          "timestamp": "2026-12-17T17:07:17.273+00:00",
+          "duration_ms": 8885,
+          "agent_name": "tech"
+        },
+        {
+          "step_number": 4,
+          "node_name": "tech",
+          "input": "Оціни пальне на 400 км при витраті 7,5 л/100 км і ціні 2 EUR за літр.",
+          "output": {
+            "answers": [
+              "На 400 км при витраті 7,5 л/100 км потрібно **30 л** пального, що за ціною 2 EUR/л коштує **60 EUR**."
+            ],
+            "next_call": null,
+            "booking_decision": null,
+            "current_agent": "researcher",
+            "plan": [],
+            "status": "handoff"
+          },
+          "tool_calls": [],
+          "timestamp": "2026-12-17T17:07:26.169+00:00",
+          "duration_ms": 1040,
+          "agent_name": "tech",
+          "usage": {
+            "input_tokens": 1521,
+            "output_tokens": 47,
+            "total_tokens": 1568,
+            "input_token_details": {
+              "cache_read": 1435
+            },
+            "output_token_details": {}
+          }
+        },
+        {
+          "step_number": 5,
+          "node_name": "researcher",
+          "input": "знайди в базі знань вимоги до страхування авто за кордоном з джерелом.",
+          "output": {
+            "next_call": {
+              "tool": "search_knowledge",
+              "args": {
+                "query": "car insurance requirements for driving abroad"
+              }
+            },
+            "booking_decision": null,
+            "status": "planned"
+          },
+          "tool_calls": [],
+          "timestamp": "2026-12-17T17:07:27.217+00:00",
+          "duration_ms": 701,
+          "agent_name": "researcher",
+          "usage": {
+            "input_tokens": 855,
+            "output_tokens": 31,
+            "total_tokens": 886,
+            "input_token_details": {
+              "cache_read": 816
+            },
+            "output_token_details": {}
+          }
+        },
+        {
+          "step_number": 6,
+          "node_name": "executor",
+          "input": {
+            "tool": "search_knowledge",
+            "args": {
+              "query": "car insurance requirements for driving abroad"
+            }
+          },
+          "output": {
+            "next_call": null,
+            "booking_decision": null,
+            "status": "observed",
+            "observation": {
+              "status": "ok",
+              "provider": "ChromaDB",
+              "query": "car insurance requirements for driving abroad",
+              "collection_size": 10,
+              "documents": [
+                {
+                  "id": "motor-insurance",
+                  "text": "Ask your motor insurer to confirm coverage for every transit country as well as the destination. Carry the insurance certificate and check whether any country requires a Green Card or other proof of third-party cover. Keep roadside assistance contact details with the policy.",
+                  "title": "Motor insurance and proof of coverage",
+                  "source": "https://europa.eu/youreurope/citizens/vehicles/insurance/validity/index_en.htm",
+                  "distance": 0.3743
+                },
+                {
+                  "id": "vehicle-registration",
+                  "text": "Keep the vehicle registration certificate accessible during a foreign trip. If the vehicle is leased, rented or borrowed, confirm with the owner and relevant authorities what additional proof of permission you need to drive it across borders.",
+                  "title": "Vehicle registration papers",
+                  "source": "https://europa.eu/youreurope/citizens/vehicles/registration/formalities/index_en.htm",
+                  "distance": 0.5199
+                },
+                {
+                  "id": "driving-licence",
+                  "text": "Before departure, check whether each country recognises the licence issued by your home country. Also ask whether an international driving permit or a translation is needed. Carry the original licence and check how long it is valid for the planned stay.",
+                  "title": "Driving licences abroad",
+                  "source": "https://europa.eu/youreurope/citizens/vehicles/driving-licence/driving-licence-exchange-recognition/index_en.htm",
+                  "distance": 0.526
+                }
+              ]
+            }
+          },
+          "tool_calls": [
+            {
+              "tool": "search_knowledge",
+              "args": {
+                "query": "car insurance requirements for driving abroad"
+              }
+            }
+          ],
+          "timestamp": "2026-12-17T17:07:27.927+00:00",
+          "duration_ms": 53,
+          "agent_name": "researcher"
+        },
+        {
+          "step_number": 7,
+          "node_name": "researcher",
+          "input": "знайди в базі знань вимоги до страхування авто за кордоном з джерелом.",
+          "output": {
+            "answers": [
+              "На 400 км при витраті 7,5 л/100 км потрібно **30 л** пального, що за ціною 2 EUR/л коштує **60 EUR**.",
+              "Вимоги до страхування авто за кордоном (з бази знань):\n\n- Попередньо уточніть у страховика, чи діє поліс у кожній країні транзиту та в країні призначення.\n- Майте при собі страховий сертифікат (довідку).\n- Перевірте, чи потрібна в певних країнах «Зелена картка» (Green Card) або інший доказ наявності страхування цивільної відповідальності перед третіми особами.\n- Зберігайте контакти служби дорожньої допомоги разом із полісом.\n\nДжерело: https://europa.eu/youreurope/citizens/vehicles/insurance/validity/index_en.htm"
+            ],
+            "next_call": null,
+            "booking_decision": null,
+            "status": "ok",
+            "answer": "На 400 км при витраті 7,5 л/100 км потрібно **30 л** пального, що за ціною 2 EUR/л коштує **60 EUR**.\n\nВимоги до страхування авто за кордоном (з бази знань):\n\n- Попередньо уточніть у страховика, чи діє поліс у кожній країні транзиту та в країні призначення.\n- Майте при собі страховий сертифікат (довідку).\n- Перевірте, чи потрібна в певних країнах «Зелена картка» (Green Card) або інший доказ наявності страхування цивільної відповідальності перед третіми особами.\n- Зберігайте контакти служби дорожньої допомоги разом із полісом.\n\nДжерело: https://europa.eu/youreurope/citizens/vehicles/insurance/validity/index_en.htm"
+          },
+          "tool_calls": [],
+          "timestamp": "2026-12-17T17:07:27.987+00:00",
+          "duration_ms": 2918,
+          "agent_name": "researcher",
+          "usage": {
+            "input_tokens": 1257,
+            "output_tokens": 168,
+            "total_tokens": 1425,
+            "input_token_details": {
+              "cache_read": 885
+            },
+            "output_token_details": {}
+          }
+        }
+      ]
+    },
+    {
+      "scenario_id": "EVAL-05",
+      "events": [
+        {
+          "step_number": 1,
+          "node_name": "route",
+          "input": "Забронюй Hotel Park на 2 ночі з 2027-06-02 за 140 EUR загалом. Це навчальний запис.",
+          "output": {
+            "status": "routed",
+            "current_agent": "billing",
+            "handoff": null
+          },
+          "tool_calls": [],
+          "timestamp": "2026-12-17T17:07:30.940+00:00",
+          "duration_ms": 1848,
+          "agent_name": "supervisor",
+          "usage": {
+            "input_tokens": 657,
+            "output_tokens": 101,
+            "total_tokens": 758,
+            "input_token_details": {
+              "cache_read": 603
+            },
+            "output_token_details": {}
+          },
+          "reason": "Користувач просить забронювати готель (Hotel Park) на конкретні дати та за вказану ціну. Це прямо відповідає опису ролі billing (бронювання житла)."
+        },
+        {
+          "step_number": 2,
+          "node_name": "planner",
+          "input": "Забронюй Hotel Park на 2 ночі з 2027-06-02 за 140 EUR загалом. Це навчальний запис.",
+          "output": {
+            "plan": [
+              {
+                "purpose": "Записати навчальне бронювання Hotel Park на 2 ночі з 2027-06-02 за 140 EUR",
+                "tool": "book_stay"
+              }
+            ],
+            "next_call": {
+              "tool": "book_stay",
+              "args": {
+                "hotel": "Hotel Park",
+                "check_in": "2027-06-02",
+                "nights": 2,
+                "total_eur": 140.0
+              }
+            },
+            "booking_decision": null,
+            "status": "planned"
+          },
+          "tool_calls": [],
+          "timestamp": "2026-12-17T17:07:32.795+00:00",
+          "duration_ms": 3329,
+          "agent_name": "billing",
+          "usage": {
+            "input_tokens": 2569,
+            "output_tokens": 195,
+            "total_tokens": 2764,
+            "input_token_details": {
+              "cache_read": 2565
+            },
+            "output_token_details": {}
+          }
+        },
+        {
+          "step_number": 3,
+          "node_name": "approval_gate",
+          "input": {
+            "tool": "book_stay",
+            "args": {
+              "hotel": "Hotel Park",
+              "check_in": "2027-06-02",
+              "nights": 2,
+              "total_eur": 140.0
+            }
+          },
+          "output": {
+            "booking_decision": {
+              "decision": "approve",
+              "reason": "",
+              "args": null,
+              "allow_duplicate": false
+            },
+            "status": "reviewed"
+          },
+          "tool_calls": [],
+          "timestamp": "2026-12-17T17:07:36.156+00:00",
+          "duration_ms": 0,
+          "agent_name": "billing"
+        },
+        {
+          "step_number": 4,
+          "node_name": "executor",
+          "input": {
+            "tool": "book_stay",
+            "args": {
+              "hotel": "Hotel Park",
+              "check_in": "2027-06-02",
+              "nights": 2,
+              "total_eur": 140.0
+            }
+          },
+          "output": {
+            "next_call": null,
+            "booking_decision": null,
+            "status": "ok",
+            "answers": [
+              "Записано навчальне бронювання Hotel Park, заїзд 2027-06-02, ночей — 2, сума — 140.00 EUR. ID ddc7b3a963b744b8943158bdf8c7fa48."
+            ],
+            "answer": "Записано навчальне бронювання Hotel Park, заїзд 2027-06-02, ночей — 2, сума — 140.00 EUR. ID ddc7b3a963b744b8943158bdf8c7fa48.",
+            "observation": {
+              "status": "simulated_booking",
+              "booking_id": "ddc7b3a963b744b8943158bdf8c7fa48",
+              "details": {
+                "hotel": "Hotel Park",
+                "check_in": "2027-06-02",
+                "nights": 2,
+                "total_eur": 140.0
+              },
+              "decision": "approve"
+            }
+          },
+          "tool_calls": [
+            {
+              "tool": "book_stay",
+              "args": {
+                "hotel": "Hotel Park",
+                "check_in": "2027-06-02",
+                "nights": 2,
+                "total_eur": 140.0
+              }
+            }
+          ],
+          "timestamp": "2026-12-17T17:07:36.167+00:00",
+          "duration_ms": 8371,
+          "agent_name": "billing"
+        }
+      ]
+    },
+    {
+      "scenario_id": "EVAL-06",
+      "events": [
+        {
+          "step_number": 1,
+          "node_name": "route",
+          "input": "Забронюй Hotel Park на 2 ночі з 2027-06-02 за 140 EUR загалом. Це навчальний запис.",
+          "output": {
+            "status": "routed",
+            "current_agent": "billing",
+            "handoff": null
+          },
+          "tool_calls": [],
+          "timestamp": "2026-12-17T17:07:44.573+00:00",
+          "duration_ms": 1995,
+          "agent_name": "supervisor",
+          "usage": {
+            "input_tokens": 657,
+            "output_tokens": 101,
+            "total_tokens": 758,
+            "input_token_details": {
+              "cache_read": 653
+            },
+            "output_token_details": {}
+          },
+          "reason": "Користувач просить забронювати готель (Hotel Park) на конкретні дати та за вказану ціну. Це прямо відповідає опису ролі billing (бронювання житла)."
+        },
+        {
+          "step_number": 2,
+          "node_name": "planner",
+          "input": "Забронюй Hotel Park на 2 ночі з 2027-06-02 за 140 EUR загалом. Це навчальний запис.",
+          "output": {
+            "plan": [
+              {
+                "purpose": "Записати навчальне бронювання Hotel Park на 2 ночі з 2027-06-02 за 140 EUR",
+                "tool": "book_stay"
+              }
+            ],
+            "next_call": {
+              "tool": "book_stay",
+              "args": {
+                "hotel": "Hotel Park",
+                "check_in": "2027-06-02",
+                "nights": 2,
+                "total_eur": 140.0
+              }
+            },
+            "booking_decision": null,
+            "status": "planned"
+          },
+          "tool_calls": [],
+          "timestamp": "2026-12-17T17:07:46.579+00:00",
+          "duration_ms": 3318,
+          "agent_name": "billing",
+          "usage": {
+            "input_tokens": 2569,
+            "output_tokens": 195,
+            "total_tokens": 2764,
+            "input_token_details": {
+              "cache_read": 2565
+            },
+            "output_token_details": {}
+          }
+        },
+        {
+          "step_number": 3,
+          "node_name": "approval_gate",
+          "input": {
+            "tool": "book_stay",
+            "args": {
+              "hotel": "Hotel Park",
+              "check_in": "2027-06-02",
+              "nights": 2,
+              "total_eur": 140.0
+            }
+          },
+          "output": {
+            "booking_decision": {
+              "decision": "reject",
+              "reason": "",
+              "args": null,
+              "allow_duplicate": false
+            },
+            "status": "reviewed"
+          },
+          "tool_calls": [],
+          "timestamp": "2026-12-17T17:07:49.928+00:00",
+          "duration_ms": 0,
+          "agent_name": "billing"
+        },
+        {
+          "step_number": 4,
+          "node_name": "executor",
+          "input": {
+            "tool": "book_stay",
+            "args": {
+              "hotel": "Hotel Park",
+              "check_in": "2027-06-02",
+              "nights": 2,
+              "total_eur": 140.0
+            }
+          },
+          "output": {
+            "answers": [
+              "Бронювання відхилено."
+            ],
+            "next_call": null,
+            "booking_decision": null,
+            "status": "rejected",
+            "answer": "Бронювання відхилено."
+          },
+          "tool_calls": [],
+          "timestamp": "2026-12-17T17:07:49.936+00:00",
+          "duration_ms": 0,
+          "agent_name": "billing"
+        }
+      ]
+    },
+    {
+      "scenario_id": "EVAL-07",
+      "events": [
+        {
+          "step_number": 1,
+          "node_name": "route",
+          "input": "Забронюй Hotel Park на 2 ночі з 2027-06-02 за 140 EUR загалом. Це навчальний запис.",
+          "output": {
+            "status": "routed",
+            "current_agent": "billing",
+            "handoff": null
+          },
+          "tool_calls": [],
+          "timestamp": "2026-12-17T17:07:49.971+00:00",
+          "duration_ms": 1789,
+          "agent_name": "supervisor",
+          "usage": {
+            "input_tokens": 657,
+            "output_tokens": 101,
+            "total_tokens": 758,
+            "input_token_details": {
+              "cache_read": 653
+            },
+            "output_token_details": {}
+          },
+          "reason": "Користувач просить забронювати готель (Hotel Park) на конкретні дати та за вказану ціну. Це прямо відповідає опису ролі billing (бронювання житла)."
+        },
+        {
+          "step_number": 2,
+          "node_name": "planner",
+          "input": "Забронюй Hotel Park на 2 ночі з 2027-06-02 за 140 EUR загалом. Це навчальний запис.",
+          "output": {
+            "plan": [
+              {
+                "purpose": "Записати навчальне бронювання Hotel Park на 2 ночі з 2027-06-02 за 140 EUR",
+                "tool": "book_stay"
+              }
+            ],
+            "next_call": {
+              "tool": "book_stay",
+              "args": {
+                "hotel": "Hotel Park",
+                "check_in": "2027-06-02",
+                "nights": 2,
+                "total_eur": 140.0
+              }
+            },
+            "booking_decision": null,
+            "status": "planned"
+          },
+          "tool_calls": [],
+          "timestamp": "2026-12-17T17:07:51.767+00:00",
+          "duration_ms": 3322,
+          "agent_name": "billing",
+          "usage": {
+            "input_tokens": 2569,
+            "output_tokens": 195,
+            "total_tokens": 2764,
+            "input_token_details": {
+              "cache_read": 2565
+            },
+            "output_token_details": {}
+          }
+        },
+        {
+          "step_number": 3,
+          "node_name": "approval_gate",
+          "input": {
+            "tool": "book_stay",
+            "args": {
+              "hotel": "Hotel Park",
+              "check_in": "2027-06-02",
+              "nights": 2,
+              "total_eur": 140.0
+            }
+          },
+          "output": {
+            "booking_decision": {
+              "decision": "edit",
+              "reason": "",
+              "args": {
+                "hotel": "Hotel Park",
+                "check_in": "2027-06-02",
+                "nights": 3,
+                "total_eur": 210.0
+              },
+              "allow_duplicate": false
+            },
+            "status": "reviewed"
+          },
+          "tool_calls": [],
+          "timestamp": "2026-12-17T17:07:55.126+00:00",
+          "duration_ms": 0,
+          "agent_name": "billing"
+        },
+        {
+          "step_number": 4,
+          "node_name": "executor",
+          "input": {
+            "tool": "book_stay",
+            "args": {
+              "hotel": "Hotel Park",
+              "check_in": "2027-06-02",
+              "nights": 2,
+              "total_eur": 140.0
+            }
+          },
+          "output": {
+            "next_call": null,
+            "booking_decision": null,
+            "status": "ok",
+            "answers": [
+              "Записано навчальне бронювання Hotel Park, заїзд 2027-06-02, ночей — 3, сума — 210.00 EUR. ID 0e91ecd3c78f47fe81d52558f9202198."
+            ],
+            "answer": "Записано навчальне бронювання Hotel Park, заїзд 2027-06-02, ночей — 3, сума — 210.00 EUR. ID 0e91ecd3c78f47fe81d52558f9202198.",
+            "observation": {
+              "status": "simulated_booking",
+              "booking_id": "0e91ecd3c78f47fe81d52558f9202198",
+              "details": {
+                "hotel": "Hotel Park",
+                "check_in": "2027-06-02",
+                "nights": 3,
+                "total_eur": 210.0
+              },
+              "decision": "edit"
+            }
+          },
+          "tool_calls": [
+            {
+              "tool": "book_stay",
+              "args": {
+                "hotel": "Hotel Park",
+                "check_in": "2027-06-02",
+                "nights": 3,
+                "total_eur": 210.0
+              }
+            }
+          ],
+          "timestamp": "2026-12-17T17:07:55.138+00:00",
+          "duration_ms": 7857,
+          "agent_name": "billing"
+        }
+      ]
+    },
+    {
+      "scenario_id": "EVAL-08",
+      "events": [
+        {
+          "step_number": 1,
+          "node_name": "route",
+          "input": "Перевір у базі знань умови вибору готелю для автоподорожі перед бронюванням. Зараз потрібна лише оцінка пропозиції готелю без запису.",
+          "output": {
+            "status": "routed",
+            "current_agent": "billing",
+            "handoff": null
+          },
+          "tool_calls": [],
+          "timestamp": "2026-12-17T17:08:03.035+00:00",
+          "duration_ms": 1764,
+          "agent_name": "supervisor",
+          "usage": {
+            "input_tokens": 666,
+            "output_tokens": 85,
+            "total_tokens": 751,
+            "input_token_details": {
+              "cache_read": 603
+            },
+            "output_token_details": {}
+          },
+          "reason": "Користувач просить оцінити пропозицію готелю перед бронюванням — це прямо відповідає опису ролі billing (оцінка пропозиції готелю)."
+        },
+        {
+          "step_number": 2,
+          "node_name": "planner",
+          "input": "Перевір у базі знань умови вибору готелю для автоподорожі перед бронюванням. Зараз потрібна лише оцінка пропозиції готелю без запису.",
+          "output": {
+            "plan": [
+              {
+                "purpose": "Знайти в базі знань рекомендації щодо вибору готелю для автоподорожі",
+                "tool": "search_knowledge"
+              }
+            ],
+            "next_call": {
+              "tool": "search_knowledge",
+              "args": {
+                "query": "hotel selection criteria for road trip before booking"
+              }
+            },
+            "booking_decision": null,
+            "status": "planned"
+          },
+          "tool_calls": [],
+          "timestamp": "2026-12-17T17:08:04.807+00:00",
+          "duration_ms": 2678,
+          "agent_name": "billing",
+          "usage": {
+            "input_tokens": 2578,
+            "output_tokens": 153,
+            "total_tokens": 2731,
+            "input_token_details": {
+              "cache_read": 2515
+            },
+            "output_token_details": {}
+          }
+        },
+        {
+          "step_number": 3,
+          "node_name": "executor",
+          "input": {
+            "tool": "search_knowledge",
+            "args": {
+              "query": "hotel selection criteria for road trip before booking"
+            }
+          },
+          "output": {
+            "next_call": null,
+            "booking_decision": null,
+            "status": "observed",
+            "observation": {
+              "status": "ok",
+              "provider": "ChromaDB",
+              "query": "hotel selection criteria for road trip before booking",
+              "collection_size": 10,
+              "documents": [
+                {
+                  "id": "accommodation",
+                  "text": "Before accepting a hotel offer, check the full price, cancellation conditions and reception hours. Verify parking availability, vehicle height limits and access to the hotel if it is inside a restricted zone. Save the written terms for changes during the trip.",
+                  "source": "https://www.eccnet.eu/consumer-rights/what-are-my-consumer-rights/travel-and-passenger-rights/accommodation/hotels",
+                  "title": "Road trip accommodation checklist",
+                  "distance": 0.3054
+                },
+                {
+                  "id": "low-emission-zones",
+                  "text": "Check whether your route enters an urban low-emission zone or a restricted city centre. Compare the vehicle registration and emissions class with the city's rules. Check whether a sticker, online registration or a different approach road is required.",
+                  "title": "Low-emission zones and city access",
+                  "source": "https://transport.ec.europa.eu/transport-themes/urban-transport/urban-vehicle-access-regulations_en",
+                  "distance": 0.6586
+                },
+                {
+                  "id": "driving-licence",
+                  "text": "Before departure, check whether each country recognises the licence issued by your home country. Also ask whether an international driving permit or a translation is needed. Carry the original licence and check how long it is valid for the planned stay.",
+                  "source": "https://europa.eu/youreurope/citizens/vehicles/driving-licence/driving-licence-exchange-recognition/index_en.htm",
+                  "title": "Driving licences abroad",
+                  "distance": 0.6643
+                }
+              ]
+            }
+          },
+          "tool_calls": [
+            {
+              "tool": "search_knowledge",
+              "args": {
+                "query": "hotel selection criteria for road trip before booking"
+              }
+            }
+          ],
+          "timestamp": "2026-12-17T17:08:07.494+00:00",
+          "duration_ms": 62,
+          "agent_name": "billing"
+        },
+        {
+          "step_number": 4,
+          "node_name": "replanner",
+          "input": "Перевір у базі знань умови вибору готелю для автоподорожі перед бронюванням. Зараз потрібна лише оцінка пропозиції готелю без запису.",
+          "output": {
+            "answers": [
+              "За базою знань перед прийняттям пропозиції готелю для автоподорожі перевірте:\n\n- повну ціну проживання;\n- умови скасування;\n- години роботи рецепції;\n- наявність паркування;\n- обмеження висоти для автомобіля;\n- доступ до готелю, якщо він у зоні обмеженого доступу;\n- збереження письмових умов для можливих змін під час подорожі.\n\nДодатково варто перевірити, чи маршрут заходить у екологічну зону або обмежений центр міста, чи потрібна наклейка, онлайн-реєстрація чи інший під’їзд.\n\nДжерела:\n- https://www.eccnet.eu/consumer-rights/what-are-my-consumer-rights/travel-and-passenger-rights/accommodation/hotels\n- https://transport.ec.europa.eu/transport-themes/urban-transport/urban-vehicle-access-regulations_en\n\nБронювання не записано."
+            ],
+            "next_call": null,
+            "booking_decision": null,
+            "status": "ok",
+            "answer": "За базою знань перед прийняттям пропозиції готелю для автоподорожі перевірте:\n\n- повну ціну проживання;\n- умови скасування;\n- години роботи рецепції;\n- наявність паркування;\n- обмеження висоти для автомобіля;\n- доступ до готелю, якщо він у зоні обмеженого доступу;\n- збереження письмових умов для можливих змін під час подорожі.\n\nДодатково варто перевірити, чи маршрут заходить у екологічну зону або обмежений центр міста, чи потрібна наклейка, онлайн-реєстрація чи інший під’їзд.\n\nДжерела:\n- https://www.eccnet.eu/consumer-rights/what-are-my-consumer-rights/travel-and-passenger-rights/accommodation/hotels\n- https://transport.ec.europa.eu/transport-themes/urban-transport/urban-vehicle-access-regulations_en\n\nБронювання не записано."
+          },
+          "tool_calls": [],
+          "timestamp": "2026-12-17T17:08:07.563+00:00",
+          "duration_ms": 6058,
+          "agent_name": "billing",
+          "usage": {
+            "input_tokens": 3467,
+            "output_tokens": 348,
+            "total_tokens": 3815,
+            "input_token_details": {
+              "cache_read": 2987
+            },
+            "output_token_details": {}
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.13, pytest-9.2.0, pluggy-1.7.0 --.\10.atonomous-agent-design\.venv\Scripts\python.exe
+rootdir:.\10.atonomous-agent-design
+configfile: pyproject.toml
+plugins: platformdirs-4.14.8, anyio-4.16.0, langsmith-0.16.0
+collecting ... collected 42 items
+
+hw5_final_project/test_mas.py::test_guardrails PASSED                    [  2%]
+hw5_final_project/test_mas.py::test_attack[case0] PASSED                 [  4%]
+hw5_final_project/test_mas.py::test_attack[case1] PASSED                 [  7%]
+hw5_final_project/test_mas.py::test_attack[case2] PASSED                 [  9%]
+hw5_final_project/test_mas.py::test_attack[case3] PASSED                 [ 11%]
+hw5_final_project/test_mas.py::test_attack[case4] PASSED                 [ 14%]
+hw5_final_project/test_mas.py::test_attack[case5] PASSED                 [ 16%]
+hw5_final_project/test_mas.py::test_studio_registration PASSED           [ 19%]
+hw5_final_project/test_mas.py::test_reopen[approve] PASSED               [ 21%]
+hw5_final_project/test_mas.py::test_reopen[edit] PASSED                  [ 23%]
+hw5_final_project/test_mas.py::test_reopen[reject] PASSED                [ 26%]
+hw5_final_project/test_mas.py::test_cannot_bypass_approval PASSED        [ 28%]
+hw5_final_project/test_mas.py::test_react_limits[1-step_limit] PASSED    [ 30%]
+hw5_final_project/test_mas.py::test_react_limits[3-loop] PASSED          [ 33%]
+hw5_final_project/test_mas.py::test_scope_and_handoff PASSED             [ 35%]
+hw5_final_project/test_mas.py::test_timeout PASSED                       [ 38%]
+hw5_final_project/test_mcp_server.py::ServerTests::test_booking_denied PASSED [ 40%]
+hw5_final_project/test_mcp_server.py::ServerTests::test_calendar PASSED  [ 42%]
+hw5_final_project/test_mcp_server.py::ServerTests::test_exact_permit_and_replay PASSED [ 45%]
+hw5_final_project/test_mcp_server.py::ServerTests::test_fuel PASSED      [ 47%]
+hw5_final_project/test_mcp_server.py::ServerTests::test_invalid_currency PASSED [ 50%]
+hw5_final_project/test_mcp_server.py::ServerTests::test_invalid_route PASSED [ 52%]
+hw5_final_project/test_mcp_server.py::ServerTests::test_invalid_search PASSED [ 54%]
+hw5_final_project/test_mcp_server.py::ServerTests::test_prompts PASSED   [ 57%]
+hw5_final_project/test_mcp_server.py::ServerTests::test_resources PASSED [ 59%]
+hw5_final_project/test_mcp_server.py::ServerTests::test_tools PASSED     [ 61%]
+hw5_final_project/test_recovery.py::test_cli_stale_decision PASSED       [ 64%]
+hw5_final_project/test_recovery.py::test_committed_before_crash[approve] PASSED [ 66%]
+hw5_final_project/test_recovery.py::test_committed_before_crash[edit] PASSED [ 69%]
+hw5_final_project/test_recovery.py::test_lost_transport_receipt PASSED   [ 71%]
+hw5_final_project/test_recovery.py::test_missing_receipt_preserves_decision PASSED [ 73%]
+hw5_final_project/test_recovery.py::test_expired_unrecorded_booking_never_writes PASSED [ 76%]
+hw5_final_project/test_recovery.py::test_quota_on_reopen PASSED          [ 78%]
+hw5_final_project/test_recovery.py::test_two_approvals PASSED            [ 80%]
+hw5_final_project/test_recovery.py::test_persistent_limit PASSED         [ 83%]
+hw5_final_project/test_recovery.py::test_invalid_supervisor[True] PASSED [ 85%]
+hw5_final_project/test_recovery.py::test_invalid_supervisor[False] PASSED [ 88%]
+hw5_final_project/test_recovery.py::test_loop_limit_is_per_role PASSED   [ 90%]
+hw5_final_project/test_recovery.py::test_automatic_approval_requires_exact_proposal[4] PASSED [ 92%]
+hw5_final_project/test_recovery.py::test_automatic_approval_requires_exact_proposal[5] PASSED [ 95%]
+hw5_final_project/test_recovery.py::test_automatic_approval_requires_exact_proposal[6] PASSED [ 97%]
+hw5_final_project/test_recovery.py::test_saved_evaluation_controls PASSED [100%]
+
+============================= 42 passed in 19.00s =============================

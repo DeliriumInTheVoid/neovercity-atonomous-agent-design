@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 834" width="1120" height="834" role="img" aria-labelledby="title">
+<title id="title">Траси LangSmith — передача запиту й редагування бронювання</title>
+<style>text{font-family:'Segoe UI',sans-serif;fill:#152e42;font-size:16px;font-variant-numeric:tabular-nums}.small{fill:#435e72;font-size:14px}.label{font-weight:600;font-size:20px}.mono{font-family:Consolas,monospace;font-size:14px;fill:#365064}</style>
+<rect width="1120" height="834" fill="#eff4f7"/>
+<text x="36" y="42" style="font-size:26px;font-weight:700">Автоподорожі   /   Від запиту до відповіді</text>
+<text x="36" y="70" class="small">Збережені дерева LangSmith RunTree   ·   17.12.2026   ·   Час кожного вузла від початку запиту</text>
+<rect x="24" y="90" width="1072" height="416" rx="12" fill="#fff"/>
+<text x="46" y="124" class="label">EVAL-04   ·   Пальне та страхування</text>
+<text x="1070" y="124" text-anchor="end" class="label">17,920 с   /   6175 токенів</text>
+<text x="46" y="150" class="mono">01a284a2-1938-78d6-aef3-f9cf553a3442</text>
+<text x="46" y="181" class="small">Агент і вузол</text><text x="286" y="181" class="small">Інструмент</text>
+<text x="908" y="181" text-anchor="end" class="small">Тривалість</text><text x="1070" y="181" text-anchor="end" class="small">Токени</text>
+<path d="M500 191v294" stroke="#d9e5ed"/><text x="500" y="181" class="small" text-anchor="middle">0 с</text>
+<path d="M572 191v294" stroke="#d9e5ed"/><text x="572" y="181" class="small" text-anchor="middle">5 с</text>
+<path d="M644 191v294" stroke="#d9e5ed"/><text x="644" y="181" class="small" text-anchor="middle">10 с</text>
+<path d="M716 191v294" stroke="#d9e5ed"/><text x="716" y="181" class="small" text-anchor="middle">15 с</text>
+<path d="M788 191v294" stroke="#d9e5ed"/><text x="788" y="181" class="small" text-anchor="middle">20 с</text>
+<path d="M46 191h1024" stroke="#e1eaf0"/>
+<text x="46" y="216" style="fill:#5c60b9;font-weight:600">supervisor.route</text>
+<text x="286" y="216" class="mono">—</text>
+<rect x="500" y="202" width="49.1616" height="16" rx="2" fill="#5c60b9"/>
+<text x="908" y="216" text-anchor="end">3,414 с</text><text x="1070" y="216" text-anchor="end">873</text>
+<path d="M46 233h1024" stroke="#e1eaf0"/>
+<text x="46" y="258" style="fill:#087c83;font-weight:600">tech.tech</text>
+<text x="286" y="258" class="mono">—</text>
+<rect x="549.176" y="244" width="22.7088" height="16" rx="2" fill="#087c83"/>
+<text x="908" y="258" text-anchor="end">1,577 с</text><text x="1070" y="258" text-anchor="end">1436</text>
+<path d="M46 275h1024" stroke="#e1eaf0"/>
+<text x="46" y="300" style="fill:#087c83;font-weight:600">tech.executor</text>
+<text x="286" y="300" class="mono">estimate_fuel_budget</text>
+<rect x="571.8848" y="286" width="118.54079999999999" height="16" rx="2" fill="#087c83"/>
+<text x="908" y="300" text-anchor="end">8,232 с</text><text x="1070" y="300" text-anchor="end">—</text>
+<path d="M46 317h1024" stroke="#e1eaf0"/>
+<text x="46" y="342" style="fill:#087c83;font-weight:600">tech.tech</text>
+<text x="286" y="342" class="mono">—</text>
+<rect x="690.44" y="328" width="15.494399999999999" height="16" rx="2" fill="#087c83"/>
+<text x="908" y="342" text-anchor="end">1,076 с</text><text x="1070" y="342" text-anchor="end">1568</text>
+<path d="M46 359h1024" stroke="#e1eaf0"/>
+<text x="46" y="384" style="fill:#2167ad;font-weight:600">researcher.researcher</text>
+<text x="286" y="384" class="mono">—</text>
+<rect x="705.9488" y="370" width="10.728" height="16" rx="2" fill="#2167ad"/>
+<text x="908" y="384" text-anchor="end">0,745 с</text><text x="1070" y="384" text-anchor="end">886</text>
+<path d="M46 401h1024" stroke="#e1eaf0"/>
+<text x="46" y="426" style="fill:#2167ad;font-weight:600">researcher.executor</text>
+<text x="286" y="426" class="mono">search_knowledge</text>
+<rect x="716.6768" y="412" width="2" height="16" rx="2" fill="#2167ad"/>
+<text x="908" y="426" text-anchor="end">0,051 с</text><text x="1070" y="426" text-anchor="end">—</text>
+<path d="M46 443h1024" stroke="#e1eaf0"/>
+<text x="46" y="468" style="fill:#2167ad;font-weight:600">researcher.researcher</text>
+<text x="286" y="468" class="mono">—</text>
+<rect x="717.4256" y="454" width="40.6224" height="16" rx="2" fill="#2167ad"/>
+<text x="908" y="468" text-anchor="end">2,821 с</text><text x="1070" y="468" text-anchor="end">1412</text>
+<rect x="24" y="518" width="1072" height="290" rx="12" fill="#fff"/>
+<text x="46" y="552" class="label">EVAL-07   ·   Редагування бронювання</text>
+<text x="1070" y="552" text-anchor="end" class="label">18,751 с   /   3522 токенів</text>
+<text x="46" y="578" class="mono">01a284a2-d2e8-7146-a569-3a5d9c229787</text>
+<text x="46" y="609" class="small">Агент і вузол</text><text x="286" y="609" class="small">Інструмент</text>
+<text x="908" y="609" text-anchor="end" class="small">Тривалість</text><text x="1070" y="609" text-anchor="end" class="small">Токени</text>
+<path d="M500 619v168" stroke="#d9e5ed"/><text x="500" y="609" class="small" text-anchor="middle">0 с</text>
+<path d="M572 619v168" stroke="#d9e5ed"/><text x="572" y="609" class="small" text-anchor="middle">5 с</text>
+<path d="M644 619v168" stroke="#d9e5ed"/><text x="644" y="609" class="small" text-anchor="middle">10 с</text>
+<path d="M716 619v168" stroke="#d9e5ed"/><text x="716" y="609" class="small" text-anchor="middle">15 с</text>
+<path d="M788 619v168" stroke="#d9e5ed"/><text x="788" y="609" class="small" text-anchor="middle">20 с</text>
+<path d="M46 619h1024" stroke="#e1eaf0"/>
+<text x="46" y="644" style="fill:#5c60b9;font-weight:600">supervisor.route</text>
+<text x="286" y="644" class="mono">—</text>
+<rect x="500" y="630" width="27.2304" height="16" rx="2" fill="#5c60b9"/>
+<text x="908" y="644" text-anchor="end">1,891 с</text><text x="1070" y="644" text-anchor="end">758</text>
+<path d="M46 661h1024" stroke="#e1eaf0"/>
+<text x="46" y="686" style="fill:#9e4c17;font-weight:600">billing.planner</text>
+<text x="286" y="686" class="mono">—</text>
+<rect x="527.2304" y="672" width="49.536" height="16" rx="2" fill="#9e4c17"/>
+<text x="908" y="686" text-anchor="end">3,440 с</text><text x="1070" y="686" text-anchor="end">2764</text>
+<path d="M46 703h1024" stroke="#e1eaf0"/>
+<text x="46" y="728" style="fill:#9e4c17;font-weight:600">billing.approval_gate</text>
+<text x="286" y="728" class="mono">—</text>
+<rect x="577.904" y="714" width="2" height="16" rx="2" fill="#9e4c17"/>
+<text x="908" y="728" text-anchor="end">0,000 с</text><text x="1070" y="728" text-anchor="end">—</text>
+<path d="M46 745h1024" stroke="#e1eaf0"/>
+<text x="46" y="770" style="fill:#9e4c17;font-weight:600">billing.executor</text>
+<text x="286" y="770" class="mono">book_stay</text>
+<rect x="577.9328" y="756" width="192.0816" height="16" rx="2" fill="#9e4c17"/>
+<text x="908" y="770" text-anchor="end">13,339 с</text><text x="1070" y="770" text-anchor="end">—</text>
+</svg>

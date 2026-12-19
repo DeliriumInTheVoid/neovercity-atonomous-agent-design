@@ -1,0 +1,88 @@
+{
+  "id": "01a284f8-2fdc-7102-b376-cb91a48c1fc6",
+  "name": "EVAL-01",
+  "start": "2026-12-17T17:06:27.420000+00:00",
+  "end": "2026-12-17T17:06:39.400000+00:00",
+  "outputs": {
+    "agents_used": [
+      "supervisor",
+      "tech"
+    ],
+    "tools_called": [
+      "estimate_fuel_budget"
+    ],
+    "tokens": 3711
+  },
+  "children": [
+    {
+      "id": "01a284f8-2fdc-758a-8e19-aeb70913afb0",
+      "name": "supervisor.route",
+      "start": "2026-12-17T17:06:27.420000+00:00",
+      "end": "2026-12-17T17:06:28.764000+00:00",
+      "outputs": {
+        "tools": [],
+        "usage_metadata": {
+          "input_tokens": 650,
+          "output_tokens": 57,
+          "total_tokens": 707,
+          "input_token_details": {
+            "cache_read": 603
+          },
+          "output_token_details": {}
+        }
+      },
+      "children": []
+    },
+    {
+      "id": "01a284f8-3527-761c-92b9-f91b1212f450",
+      "name": "tech.tech",
+      "start": "2026-12-17T17:06:28.775000+00:00",
+      "end": "2026-12-17T17:06:30.406000+00:00",
+      "outputs": {
+        "tools": [],
+        "usage_metadata": {
+          "input_tokens": 1356,
+          "output_tokens": 80,
+          "total_tokens": 1436,
+          "input_token_details": {
+            "cache_read": 1352
+          },
+          "output_token_details": {}
+        }
+      },
+      "children": []
+    },
+    {
+      "id": "01a284f8-3b90-7c11-a7e1-50648659abf4",
+      "name": "tech.executor",
+      "start": "2026-12-17T17:06:30.416000+00:00",
+      "end": "2026-12-17T17:06:38.349000+00:00",
+      "outputs": {
+        "tools": [
+          "estimate_fuel_budget"
+        ],
+        "usage_metadata": {}
+      },
+      "children": []
+    },
+    {
+      "id": "01a284f8-5a98-7edf-8e86-3f9c4802ffe9",
+      "name": "tech.tech",
+      "start": "2026-12-17T17:06:38.360000+00:00",
+      "end": "2026-12-17T17:06:39.400000+00:00",
+      "outputs": {
+        "tools": [],
+        "usage_metadata": {
+          "input_tokens": 1521,
+          "output_tokens": 47,
+          "total_tokens": 1568,
+          "input_token_details": {
+            "cache_read": 1435
+          },
+          "output_token_details": {}
+        }
+      },
+      "children": []
+    }
+  ]
+}
