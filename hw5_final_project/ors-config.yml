@@ -1,0 +1,13 @@
+ors:
+  engine:
+    profile_default:
+      graph_path: /home/ors/graphs
+      build:
+        source_file: /data/region.osm.pbf
+    profiles:
+      driving-car:
+        enabled: true
+        service:
+          # Для міжнародних маршрутів. Відстані задаються в метрах.
+          maximum_distance: 3000000
+          maximum_distance_dynamic_weights: 3000000
